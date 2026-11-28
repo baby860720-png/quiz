@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理財型房貸自我評估｜Vincent 財商筆記</title>
+<meta name="description" content="輸入房子和收入條件，先看理財型房貸大概有多少空間、每月利息多少、負債比會不會太高。">
+<meta property="og:title" content="理財型房貸自我評估">
+<meta property="og:description" content="你的房子增值，能不能變成每個月的現金流？先自己評估一次｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:14.5px;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.35}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.big{text-align:center;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;padding:14px 8px;background:var(--card2)}
+.big small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+.big b{font-family:var(--serif);font-size:28px;white-space:nowrap}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 9px 20px;font-size:15px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜理財型房貸</div>
+      <h1>理財型房貸<br><em>自我評估</em></h1>
+      <p>房子這幾年漲了，帳面增值能不能變成每個月的現金流？先看三件事：大概有多少空間、每個月利息多少、你的收入撐不撐得住。</p>
+      <div class="meta">約 1 分鐘・不會收集你的資料</div>
+    </div>
+
+    <div class="card">
+      <div class="qno">開始評估</div>
+      <label for="value">房子現在大概值多少</label>
+      <p class="hint">用附近類似物件的成交價估就好；銀行鑑價通常會比市價保守</p>
+      <div class="inp"><input id="value" inputmode="numeric" placeholder="例如 15000000"><span>元</span></div>
+
+      <label for="owe">房貸還剩多少沒還</label>
+      <p class="hint">沒有房貸就填 0</p>
+      <div class="inp"><input id="owe" inputmode="numeric" placeholder="例如 6000000"><span>元</span></div>
+
+      <label for="income">每月收入（稅後）</label>
+      <p class="hint">如果是夫妻一起申請，可以填兩人加起來</p>
+      <div class="inp"><input id="income" inputmode="numeric" placeholder="例如 60000"><span>元／月</span></div>
+
+      <label for="pay">現在每月要繳的貸款</label>
+      <p class="hint">房貸、信貸、車貸、分期全部加起來</p>
+      <div class="inp"><input id="pay" inputmode="numeric" placeholder="例如 25000"><span>元／月</span></div>
+
+      <label for="age">年齡</label>
+      <div class="inp"><input id="age" inputmode="numeric" placeholder="例如 40"><span>歲</span></div>
+
+      <label>房子登記在誰名下</label>
+      <div class="seg" id="own"><button data-v="me" class="on">全部在<br>我名下</button><button data-v="share">跟家人<br>共同持分</button><button data-v="other">在家人<br>名下</button></div>
+
+      <label for="rate">預估年利率</label>
+      <p class="hint">不確定就用預設值，實際看銀行核定</p>
+      <div class="inp"><input id="rate" inputmode="decimal" value="2.8"><span>%</span></div>
+
+      <button class="btn btn-gold" id="calc" style="margin-top:20px">看評估結果</button>
+    </div>
+    <p class="note">評估只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">粗估可動用空間</span>
+      <div class="rtitle" id="rtitle"></div>
+      <div class="big"><small>以房價 7～8 成、扣掉剩餘房貸估算</small><b id="room"></b></div>
+      <div class="row"><span>以 <span id="useLabel"></span> 估算，每月利息約</span><b id="int"></b></div>
+      <div class="row"><span>利率多 0.5%，每月利息再多</span><b id="up"></b></div>
+      <div class="row"><span>加上原本的貸款，月付佔收入</span><b id="dbr"></b></div>
+      <div id="lv"></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">銀行會看的地方</span>
+      <ul class="list" style="margin-top:12px" id="todo"></ul>
+    </div>
+
+    <div class="card">
+      <span class="rtag">規劃前一定要先想清楚</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>利息是固定成本</b>：動用多少就付多少利息，不管這筆錢拿去做什麼，每個月都要繳。</li>
+        <li><b>利率會變動</b>：理財型房貸多半是機動利率，升息時利息會跟著變多。</li>
+        <li><b>期數和寬限要看審核</b>：能拿到幾年、多長的只繳息期間，依銀行和個人條件而定，到期前要先確認接下來怎麼還。</li>
+        <li><b>投資有波動</b>：如果搭配投資，配息不是固定的，本金也可能下跌，要算進最壞的情況。</li>
+      </ul>
+    </div>
+
+    <div class="card cta">
+      <p>這只是粗估。實際能不能做、適合做多少，要看你的房子、收入和家裡的安排。把你算出來的結果私訊給我，我幫你一起看。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新評估</button>
+    </div>
+    <p class="note">本頁為一般理財觀念試算，以房價 7～8 成估算額度、利率不變估算利息，未計手續費、設定費與保險；實際額度、利率、期數依銀行鑑價與核貸結果為準。貸款有利息成本，投資有風險，配息不固定、本金可能虧損，請依自身財務狀況審慎評估。</p>
+  </section>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+const wan = (n) => Math.abs(n) >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString("zh-TW") + " 萬" : fmt(n);
+let own = "me";
+$("own").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; own = b.dataset.v; [...$("own").children].forEach((x) => x.classList.toggle("on", x === b)); };
+["value", "owe", "income", "pay"].forEach((id) => $(id).addEventListener("input", (e) => {
+  const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : "";
+}));
+$("calc").onclick = () => {
+  const V = num("value"), owe = num("owe"), inc = num("income"), pay = num("pay"), age = num("age"), rate = num("rate") / 100;
+  if (!V) { alert("請填「房子現在大概值多少」"); return; }
+  if (!inc) { alert("請填「每月收入」"); return; }
+  const lo = Math.max(0, V * 0.7 - owe), hi = Math.max(0, V * 0.8 - owe);
+  const use = (lo + hi) / 2;
+  const interest = use * rate / 12, up = use * 0.005 / 12;
+  const dbr = (pay + interest) / inc;
+  $("room").textContent = hi <= 0 ? "目前空間不大" : (lo <= 0 ? `最多約 ${wan(hi)}` : `約 ${wan(lo)}～${wan(hi)}`);
+  $("useLabel").textContent = hi <= 0 ? "0" : wan(use);
+  $("int").textContent = fmt(interest); $("up").textContent = fmt(up);
+  $("dbr").textContent = Math.round(dbr * 100) + "%";
+  let cls, title, msg;
+  if (hi < 500000) { cls = "r"; title = "目前空間<br>比較有限"; msg = "房價扣掉剩餘房貸後，能動用的空間不多。先把房貸再還一些，或等房價、收入條件改變，再評估會比較實際。"; }
+  else if (dbr > 0.6) { cls = "r"; title = "空間有<br>但負擔偏重"; msg = `就算只算利息，月付也會佔收入 ${Math.round(dbr * 100)}%，銀行通常會覺得負擔偏重，你自己的生活也會很緊。建議先整理現有的貸款，再談動用額度。`; }
+  else if (dbr > 0.45 || own !== "me" || age >= 55) { cls = "y"; title = "有機會<br>但要先處理細節"; msg = "房子有空間，但有些條件會影響銀行核貸和你能拿到的年限，見下面「銀行會看的地方」。先把這幾點弄清楚，再決定要不要做、做多少。"; }
+  else { cls = "g"; title = "條件看起來<br>有機會"; msg = `房子有空間，月付佔收入 ${Math.round(dbr * 100)}% 也還在可以談的範圍。下一步是確認銀行實際鑑價、利率和期數，再算清楚這筆錢要怎麼用、最壞情況撐不撐得住。`; }
+  $("rtitle").innerHTML = title;
+  $("lv").innerHTML = `<div class="lv ${cls}">${msg}</div>`;
+  const items = [];
+  items.push(`<b>鑑價</b>：銀行用自己的鑑價，不是你看到的成交價，實際額度可能比這裡算的少。`);
+  items.push(`<b>收入和負債比</b>：你現在每月貸款 ${fmt(pay)}，加上新的利息約 ${fmt(interest)}，佔收入 ${Math.round(dbr * 100)}%。收入證明越完整，越好談。`);
+  if (own === "share") items.push(`<b>共同持分</b>：房子跟家人共有，通常需要其他持分人一起同意、簽名，先跟家人溝通好。`);
+  if (own === "other") items.push(`<b>房子在家人名下</b>：要由所有權人申請，或請家人擔任借款人、保證人，這件事要先跟家人好好談。`);
+  if (age >= 55) items.push(`<b>年齡</b>：銀行會看「年齡＋貸款年限」，${age} 歲申請，能拿到的年限可能比較短。`);
+  else if (age) items.push(`<b>年齡</b>：${age} 歲，年限上比較有空間，但銀行還是會看到期時你幾歲。`);
+  items.push(`<b>信用紀錄</b>：信用卡、貸款有沒有遲繳，會影響額度和利率。`);
+  $("todo").innerHTML = items.map((x) => `<li>${x}</li>`).join("");
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>

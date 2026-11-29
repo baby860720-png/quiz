@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>育兒補助總表｜Vincent 財商筆記</title>
+<meta name="description" content="2026 生育補助、育兒津貼、托育補助一次看，選胎次和照顧方式，算出你家能領多少。">
+<meta property="og:title" content="育兒補助總表｜生一個小孩，政府給多少？">
+<meta property="og:description" content="2026 育兒補助試算：生育補助、育兒津貼、托育補助一次算｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:17px;font-family:var(--sans);color:var(--text)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.s2{grid-template-columns:repeat(2,1fr)}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:14px;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.35}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.step{font-family:var(--serif);font-size:17px;margin:24px 0 2px;color:#8a5a12}
+.step:first-child{margin-top:0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.nav a{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--text);text-decoration:none;background:var(--card2)}
+.big{text-align:center;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;padding:14px 8px;background:var(--card2)}
+.big small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+.big b{font-family:var(--serif);font-size:30px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:18px;white-space:nowrap}
+.lv{border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:15px;line-height:1.7;background:#fbf0dc;border-left:4px solid #b07a1e}
+.list li{margin:0 0 9px 20px;font-size:15px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;line-height:1.55}
+th{color:#8a5a12;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card2)}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p{font-size:14.5px;line-height:1.7}
+.soon{border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:15px;line-height:1.7;color:var(--dim)}
+.links a{display:block;margin:8px 0;font-size:15px;color:#8a5a12;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜育兒補助系列</div>
+    <h1>育兒補助<br><em>總表</em></h1>
+    <p>生一個小孩，政府到底給多少？從出生的生育補助，到 0～5 歲的育兒津貼、托育補助，一次整理、一次算。</p>
+    <div class="nav"><a href="#y2026">① 2026 試算</a><a href="#compare">② 2026 vs 2027</a><a href="#y2027">③ 2027 準備清單</a></div>
+    <div class="meta">資料整理至 2026/11/29・不會收集你的資料</div>
+  </div>
+
+  <section id="y2026">
+    <div class="card">
+      <span class="rtag">① 2026 育兒補助試算</span>
+      <div class="step" style="margin-top:14px">1｜這個孩子</div>
+      <label>這是第幾個孩子</label>
+      <div class="seg" id="order"><button data-v="1" class="on">第 1 胎</button><button data-v="2">第 2 胎</button><button data-v="3">第 3 胎以上</button></div>
+      <label for="twins">這次生幾個</label>
+      <div class="inp"><input id="twins" inputmode="numeric" value="1"><span>個（雙胞胎填 2）</span></div>
+
+      <div class="step">2｜未滿 2 歲怎麼照顧</div>
+      <div class="seg" id="care1"><button data-v="home" class="on">自己或<br>家人帶</button><button data-v="pub">送公共化<br>托育</button><button data-v="quasi">送準公共<br>托育</button></div>
+      <p class="hint" style="margin-top:8px">公共化：公設民營托嬰中心、社區公共托育家園；準公共：跟政府簽約的托嬰中心、居家保母</p>
+
+      <div class="step">3｜2～5 歲怎麼照顧</div>
+      <div class="seg s2" id="care2"><button data-v="home" class="on">自己帶或<br>讀一般私幼</button><button data-v="school">讀公幼、非營利<br>或準公共幼兒園</button></div>
+
+      <button class="btn btn-gold" id="calc" style="margin-top:22px">算我家能領多少</button>
+
+      <div id="res" class="hide" style="margin-top:18px">
+        <div class="big"><small>到 5 歲前，中央補助合計最多約</small><b id="total"></b></div>
+        <div class="row"><span>生育補助</span><b id="r1"></b></div>
+        <div class="row"><span id="l2">0～2 歲</span><b id="r2"></b></div>
+        <div class="row"><span id="l3">2～5 歲</span><b id="r3"></b></div>
+        <div class="lv" id="note"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">2026 能領的有哪些</span>
+      <table>
+        <tr><th>項目</th><th>金額</th><th>重點</th></tr>
+        <tr><td><b>生育補助</b></td><td>每胎合計 10 萬</td><td>2026/1/1 起分娩或早產，符合資格者適用。有勞保、國保的，生育給付不足 10 萬的部分由政府補足；生母沒有參加社會保險、新生兒在國內辦出生登記的，直接領 10 萬。雙胞胎按比例 20 萬。</td></tr>
+        <tr><td><b>育兒津貼</b></td><td>每月 5,000／6,000／7,000</td><td>依子女排行。未滿 2 歲自己或家人照顧；2 歲到 5 歲前（依學年度計算）自己帶，或讀沒加入準公共的私立幼兒園。不看家庭收入。<b>出生 60 天內申請</b>，才能從出生月開始領。</td></tr>
+        <tr><td><b>托育補助</b></td><td>公共化 7,000 起<br>準公共 13,000 起</td><td>未滿 2 歲送政府簽約的公共化或準公共托育，第 2、3 名子女再多 1,000、2,000。同一個月跟育兒津貼二選一。滿 2 歲續托，可延到 3 歲前。低收、中低收另有加碼；實付托育費比補助低時，按實付補助。</td></tr>
+        <tr><td><b>縣市生育津貼</b></td><td>各縣市不同</td><td>依戶籍地，從幾千到幾萬元不等，可跟中央的補助一起領，查戶籍地公所或社會局。</td></tr>
+        <tr><td><b>租金補貼加碼</b></td><td>最高 3 倍</td><td>有在租屋的，2026 年起出生的新生兒，租金補貼加碼 2～3 倍。</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="rtag">怎麼申請</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>生育補助</b>：有勞保的，照常向勞保局申請生育給付，補助會一起發，不用另外申請；生產隔天起 5 年內都能申請。國保或沒有保險的，可以在戶政事務所辦出生登記時一起申請，或用勞保局 e 化服務、郵寄、臨櫃。擇一就好，不要重複送件。</li>
+        <li><b>育兒津貼</b>：未滿 2 歲向戶籍地鄉鎮市區公所申請，很多地方辦出生登記時就能一起辦，<b>出生 60 天內申請</b>才能追溯到出生月；2 歲以上改由教育部的系統接續。讀公幼、非營利或準公共幼兒園的，改適用平價教保。</li>
+        <li><b>托育補助</b>：送托時，由托嬰中心或保母協助申請，先確認對方是公共化或準公共。</li>
+        <li><b>縣市生育津貼</b>：通常辦出生登記時在戶政事務所一起申請，有設籍時間等條件，各縣市不同。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="card">
+      <span class="rtag">② 2026 vs 2027 差在哪</span>
+      <div class="soon" style="margin-top:12px">系列第 2 集整理中，會更新在這裡。</div>
+    </div>
+  </section>
+
+  <section id="y2027">
+    <div class="card">
+      <span class="rtag">③ 2027 育兒新制準備清單</span>
+      <div class="soon" style="margin-top:12px">系列第 3 集整理中，2027 新制正式公告後也會更新。</div>
+    </div>
+  </section>
+
+  <div class="card">
+    <span class="rtag">官方查詢</span>
+    <div class="links" style="margin-top:10px">
+      <a href="https://events.bli.gov.tw/Activities/202601_04/" target="_blank" rel="noopener">→ 勞保局｜生育補助每胎 10 萬說明</a>
+      <a href="https://dep.mohw.gov.tw/DOSI/cp-3544-86293-102.html" target="_blank" rel="noopener">→ 衛福部｜國保、未投保者生育補助</a>
+      <a href="https://www.sfaa.gov.tw/" target="_blank" rel="noopener">→ 衛福部社家署｜育兒津貼、托育補助</a>
+    </div>
+  </div>
+
+  <div class="card cta">
+    <p>身邊有準爸媽、新手爸媽，把這頁傳給他們。每一筆都是該領的錢，別因為不知道而漏掉。</p>
+    <button class="btn btn-gold" id="share">分享給新手爸媽</button>
+    <a class="btn btn-ghost" href="https://www.instagram.com/vincent781022/">追蹤 Vincent 財商筆記，看系列下一集</a>
+  </div>
+  <p class="note">本頁依衛福部、勞保局、教育部公開資訊整理（2026/11/29），僅供參考，非官方網站。試算未含縣市加碼、低收中低收加碼與幼兒園就學補助，實際資格與金額以主管機關審核為準。</p>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const pick = {};
+["order", "care1", "care2"].forEach((g) => { pick[g] = $(g).querySelector(".on").dataset.v;
+  $(g).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick[g] = b.dataset.v; [...$(g).children].forEach((x) => x.classList.toggle("on", x === b)); }; });
+const w = (n) => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString("zh-TW") + " 萬" : Math.round(n).toLocaleString("zh-TW") + " 元";
+$("calc").onclick = () => {
+  const o = +pick.order - 1, n = Math.max(1, Math.round(+String($("twins").value).replace(/[^\d]/g, "") || 1));
+  const allow = [5000, 6000, 7000][o], pub = [7000, 8000, 9000][o], quasi = [13000, 14000, 15000][o];
+  const birth = 100000 * n;
+  let m1, l2;
+  if (pick.care1 === "home") { m1 = allow; l2 = `0～2 歲育兒津貼 ${allow.toLocaleString()} × 24 個月`; }
+  else if (pick.care1 === "pub") { m1 = pub; l2 = `0～2 歲公共化托育補助 ${pub.toLocaleString()} × 24 個月`; }
+  else { m1 = quasi; l2 = `0～2 歲準公共托育補助 ${quasi.toLocaleString()} × 24 個月`; }
+  const p2 = m1 * 24 * n;
+  const p3 = pick.care2 === "home" ? allow * 36 * n : 0;
+  const l3 = pick.care2 === "home" ? `2～5 歲育兒津貼 ${allow.toLocaleString()} × 36 個月` : "2～5 歲改領幼兒園就學補助（本頁未試算）";
+  $("r1").textContent = w(birth); $("l2").textContent = l2 + (n > 1 ? ` × ${n}` : ""); $("r2").textContent = w(p2);
+  $("l3").textContent = l3 + (n > 1 && p3 ? ` × ${n}` : ""); $("r3").textContent = p3 ? w(p3) : "另計";
+  $("total").textContent = w(birth + p2 + p3);
+  $("note").innerHTML = "這是以「出生 60 天內申請、每個月都符合資格、按 2026 標準」估算的上限，年齡依學年度計算，實際月數可能不同。另外還有<b>縣市生育津貼</b>、<b>低收中低收加碼</b>、<b>租金補貼育兒加碼</b>沒算進來，記得查戶籍地的規定。";
+  $("res").classList.remove("hide"); $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("share").onclick = async () => {
+  const data = { title: "育兒補助總表", text: "生一個小孩，政府給多少？2026 育兒補助一次算", url: location.href.split("#")[0] };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.text + " " + data.url); alert("已複製連結，可以貼給朋友"); } } catch (e) {}
+};
+</script>
+</body>
+</html>

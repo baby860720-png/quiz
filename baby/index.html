@@ -125,8 +125,50 @@ details p{font-size:14.5px;line-height:1.7}
 
   <section id="y2027">
     <div class="card">
-      <span class="rtag">③ 2027 育兒新制準備清單</span>
-      <div class="soon" style="margin-top:12px">系列第 3 集整理中，2027 新制正式公告後也會更新。</div>
+      <span class="rtag">③ 2027 新制準備清單</span>
+      <div class="lv" style="margin-top:12px">修法已三讀，<b>施行日待行政院指定</b>（政府目標 2027/1/1）。下面 3 件事現在就能做，官方公告後這份清單會更新。</div>
+
+      <div class="step">第 1 件｜先問公司這 3 題</div>
+      <ol class="list" style="padding:0;margin:8px 0 0">
+        <li><b>減工時不扣薪</b>：公司會不會辦「每天少 1 小時、薪資照給」？這項補助已公告 2027/1/1 生效，由公司申請，每名符合條件的員工，公司每年最高可申請 4.5 萬。</li>
+        <li><b>育兒假</b>：按天請的育兒假，公司有沒有給薪？符合資格的，津貼怎麼申請？</li>
+        <li><b>請假流程</b>：新制上路後，要提前幾天申請、交哪些資料？</li>
+      </ol>
+      <p class="hint">可以直接複製下面這段，傳給人資：</p>
+      <div class="soon" id="askhr" style="color:var(--text)">您好，想請教 2027 育兒新制上路後的安排：1. 公司是否會辦理「育兒減工時不扣薪」方案？2. 育兒假按日請時，公司是否給薪？津貼要怎麼申請？3. 產假、育嬰留停、育兒假要提前幾天申請、需要準備哪些資料？謝謝！</div>
+      <button class="btn btn-ghost" id="copyhr" style="margin-top:10px">複製這段話</button>
+
+      <div class="step">第 2 件｜算好留停期間少領多少</div>
+      <label for="sal">你的月薪</label>
+      <div class="inp"><input id="sal" inputmode="numeric" value="40000"><span>元</span></div>
+      <label for="ins">勞保／就保月投保薪資</label>
+      <p class="hint">看勞保局 App 或 e 化服務；不確定就先填跟月薪一樣（例如月薪 4 萬，實際級距是 40,100），超過現行上限 45,800 會自動套上限</p>
+      <div class="inp"><input id="ins" inputmode="numeric" value="40100"><span>元</span></div>
+      <label>打算請幾個月留停津貼</label>
+      <div class="seg" id="mon"><button data-v="3">3 個月</button><button data-v="6" class="on">6 個月</button><button data-v="9">9 個月<br><small>雙親都領滿 6 個月</small></button></div>
+      <button class="btn btn-gold" id="calc2" style="margin-top:18px">算我的津貼</button>
+      <div id="res2" class="hide" style="margin-top:14px">
+        <div class="big"><small>每月留停津貼約</small><b id="m1"></b></div>
+        <div class="row"><span>比上班時每月少領</span><b id="m2"></b></div>
+        <div class="row"><span id="m3l">整段留停少領</span><b id="m3"></b></div>
+        <div class="lv" id="note2"></div>
+      </div>
+
+      <div class="step">第 3 件｜跨年的假先排好</div>
+      <ul class="list" style="padding:0;margin:8px 0 0">
+        <li><b>產假</b>：依勞動部說明，施行當天還在休原本 8 週產假的（包含第 8 週最後一天），可延長到 14 週。</li>
+        <li><b>陪產檢及陪產假</b>：施行當天還在可請期間、原本 7 天還有剩，才適用新制合計 14 天。</li>
+        <li><b>明年要請留停</b>：先確認孩子年齡（新制放寬到未滿 9 歲）和剩下的 2 年額度，再依正式施行日排開始日；雙親想各領到 9 個月津貼，兩人都要先領滿 6 個月。</li>
+      </ul>
+
+      <div class="step">還有一筆｜0～18 歲成長津貼</div>
+      <table>
+        <tr><th>年齡</th><th>政府規劃</th></tr>
+        <tr><td>未滿 6 歲</td><td>每月 5,000，全額入申請人帳戶</td></tr>
+        <tr><td>滿 6 歲～未滿 18 歲</td><td>每月 5,000：一半（2,500）可運用、一半（2,500）存進兒少成長津貼專戶</td></tr>
+      </table>
+      <p class="hint" style="margin-top:8px">目前是政府規劃，申辦方式還沒公告，以衛福部正式公告為準。</p>
+      <div class="lv">⚠️ 防詐提醒：申辦方式<b>還沒公告</b>。有人要你先登記、提供身分證、存摺、網銀密碼，或先繳手續費才能「搶先申請」，先打 165 或向衛福部查證。</div>
     </div>
   </section>
 
@@ -137,6 +179,8 @@ details p{font-size:14.5px;line-height:1.7}
       <a href="https://dep.mohw.gov.tw/DOSI/cp-3544-86293-102.html" target="_blank" rel="noopener">→ 衛福部｜國保、未投保者生育補助</a>
       <a href="https://www.sfaa.gov.tw/" target="_blank" rel="noopener">→ 衛福部社家署｜育兒津貼、托育補助</a>
       <a href="https://www.mol.gov.tw/1607/28162/28166/90735/100097/" target="_blank" rel="noopener">→ 勞動部｜性平法修法問答</a>
+      <a href="https://www.bli.gov.tw/" target="_blank" rel="noopener">→ 勞保局｜查投保薪資、育嬰留停津貼</a>
+      <a href="https://165.npa.gov.tw/" target="_blank" rel="noopener">→ 165 全民防騙網</a>
     </div>
   </div>
 
@@ -170,6 +214,19 @@ $("calc").onclick = () => {
   $("total").textContent = w(birth + p2 + p3);
   $("note").innerHTML = "這是以「出生 60 天內申請、每個月都符合資格、按 2026 標準」估算的上限，年齡依學年度計算，實際月數可能不同。另外還有<b>縣市生育津貼</b>、<b>低收中低收加碼</b>、<b>租金補貼育兒加碼</b>沒算進來，記得查戶籍地的規定。";
   $("res").classList.remove("hide"); $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("copyhr").onclick = async () => { try { await navigator.clipboard.writeText($("askhr").innerText); $("copyhr").textContent = "已複製，可以貼給人資"; } catch (e) {} };
+pick.mon = "6";
+$("mon").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick.mon = b.dataset.v; [...$("mon").children].forEach((x) => x.classList.toggle("on", x === b)); };
+const num = (id) => +String($(id).value).replace(/[^\d]/g, "") || 0;
+$("calc2").onclick = () => {
+  const sal = num("sal"), ins = Math.min(num("ins") || sal, 45800), m = +pick.mon;
+  const ben = Math.round(ins * 0.8), gap = Math.max(0, sal - ben);
+  $("m1").textContent = ben.toLocaleString("zh-TW") + " 元";
+  $("m2").textContent = gap.toLocaleString("zh-TW") + " 元";
+  $("m3l").textContent = `${m} 個月合計少領`; $("m3").textContent = w(gap * m);
+  $("note2").innerHTML = "以「留停前 6 個月平均月投保薪資 × 8 成」估算（就保 6 成＋政府補助 2 成），按現行投保上限 45,800 試算；新制級距與實際金額以勞保局公告、核定為準。留停期間的<b>房貸、保費、生活費</b>照樣要付，先把這段缺口排進預算。" + (num("ins") > 45800 ? "<br>你填的投保薪資超過上限，已用 45,800 計算。" : "");
+  $("res2").classList.remove("hide");
 };
 $("share").onclick = async () => {
   const data = { title: "育兒補助總表", text: "生一個小孩，政府給多少？2026 育兒補助一次算", url: location.href.split("#")[0] };

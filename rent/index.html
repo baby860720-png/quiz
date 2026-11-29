@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>租金補貼申請攻略｜Vincent 財商筆記</title>
+<meta name="description" content="115 年中央擴大租金補貼 12/31 截止：1 分鐘檢查資格、試算每月能領多少，附申請步驟與官方連結。">
+<meta property="og:title" content="租金補貼申請攻略｜12/31 截止">
+<meta property="og:description" content="1 分鐘檢查資格、算出每月能領多少，申請步驟一次看完｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input,select{flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:17px;font-family:var(--sans);color:var(--text)}
+select{appearance:auto}
+.inp input:focus,select:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:14.5px;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.35}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.step{font-family:var(--serif);font-size:17px;margin:24px 0 2px;color:#8a5a12}
+.step:first-child{margin-top:0}
+.count{display:inline-block;margin-top:10px;background:#fdecea;color:#a93226;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.big{text-align:center;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;padding:14px 8px;background:var(--card2)}
+.big small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+.big b{font-family:var(--serif);font-size:30px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:18px;white-space:nowrap}
+.lv{border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.chk li{list-style:none;margin:0 0 8px;font-size:15px;line-height:1.65;padding-left:26px;position:relative}
+.chk li i{position:absolute;left:0;font-style:normal}
+.list li{margin:0 0 9px 20px;font-size:15px;line-height:1.7}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card2)}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p,details li{font-size:14.5px;line-height:1.7}
+.links a{display:block;margin:8px 0;font-size:15px;color:#8a5a12;font-weight:700;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜政府補助</div>
+      <h1>租金補貼<br><em>申請攻略</em></h1>
+      <p>115 年度中央擴大租金補貼，12/31 下午 5 點截止。已經在租屋的人，補貼從送出申請那天開始算，越早送越好。先花 1 分鐘，看看你符不符合、每個月大概能領多少。</p>
+      <div class="count" id="count"></div>
+      <div class="meta">約 1 分鐘・不會收集你的資料</div>
+    </div>
+
+    <div class="card">
+      <div class="step">1｜你的租屋處</div>
+      <label for="area">租的房子在哪裡</label>
+      <select id="area"></select>
+      <details><summary>不確定在哪一區？看分區表</summary><div id="areaList"></div></details>
+
+      <label for="rent">每月實際租金</label>
+      <p class="hint">補貼不會超過你實際付的租金</p>
+      <div class="inp"><input id="rent" inputmode="numeric" placeholder="例如 12000"><span>元／月</span></div>
+
+      <label>是頂樓加蓋或違建嗎？</label>
+      <div class="seg s3" id="legal"><button data-v="no" class="on">不是</button><button data-v="yes">是</button><button data-v="unsure">不確定</button></div>
+
+      <div class="step">2｜你的家庭</div>
+      <label for="n">家庭成員有幾人</label>
+      <p class="hint">只算你、配偶、未成年子女（含胎兒），不算爸媽、兄弟姊妹</p>
+      <div class="inp"><input id="n" inputmode="numeric" value="1"><span>人</span></div>
+
+      <label for="age">你的年齡</label>
+      <div class="inp"><input id="age" inputmode="numeric" placeholder="例如 30"><span>歲</span></div>
+
+      <label for="inc">家庭成員一年的所得加起來</label>
+      <p class="hint">看 114 年度綜所稅的各類所得總額（薪水、利息、股利、租金都算），不是實拿</p>
+      <div class="inp"><input id="inc" inputmode="numeric" placeholder="例如 600000"><span>元／年</span></div>
+
+      <label>你或家庭成員有自己的房子嗎？</label>
+      <p class="hint">爸媽的房子不算；跟非家人共有、你持分不到 40 平方公尺，也可能不算</p>
+      <div class="seg" id="own"><button data-v="no" class="on">沒有</button><button data-v="yes">有</button></div>
+
+      <label>現在有住社宅，或領其他政府住宅補貼嗎？</label>
+      <div class="seg" id="other"><button data-v="no" class="on">沒有</button><button data-v="yes">有</button></div>
+
+      <div class="step">3｜可以加碼的身分</div>
+      <label for="mar">婚姻</label>
+      <select id="mar"><option value="0">不適用</option><option value="1.3">新婚，114 年（2025）底前登記</option><option value="1.5">新婚，115 年（2026）起登記</option></select>
+      <p class="hint">新婚指申請前 2 年內結婚</p>
+
+      <label for="kidOld">114 年底前就有的未成年子女（含胎兒）</label>
+      <div class="inp"><input id="kidOld" inputmode="numeric" value="0"><span>人</span></div>
+      <label for="kidNew">115 年起出生的新生兒</label>
+      <div class="inp"><input id="kidNew" inputmode="numeric" value="0"><span>人</span></div>
+
+      <label for="weak">弱勢身分</label>
+      <select id="weak"><option value="none">沒有</option><option value="low">低收入戶</option><option value="mid">中低收入戶</option><option value="social">社會弱勢（身障、65 歲以上、原住民、特殊境遇家庭等）</option></select>
+
+      <button class="btn btn-gold" id="calc" style="margin-top:22px">看我能領多少</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">試算結果</span>
+      <div class="rtitle" id="rtitle"></div>
+      <div class="big"><small id="bigLabel">每月約可領</small><b id="amt"></b></div>
+      <div class="row"><span>基本額度</span><b id="base"></b></div>
+      <div class="row"><span>加碼倍數</span><b id="mult"></b></div>
+      <div class="row"><span>一年約可領</span><b id="year"></b></div>
+      <div id="notes"></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">資格檢查</span>
+      <ul class="chk" style="margin-top:12px;padding:0" id="checks"></ul>
+    </div>
+
+    <div class="card">
+      <span class="rtag">怎麼申請：3 步驟</span>
+      <div class="step">1｜準備文件</div>
+      <ul class="list">
+        <li><b>租約影本</b>：申請人要是租約上的承租人。租約要寫房東姓名、你的姓名和身分證字號、地址、租金、租期。起租日要在申請日之前或申請後 60 天內，而且不能晚於今年（116 年才起租的租約，不能申請今年度）。</li>
+        <li><b>你本人的存摺封面</b>：補貼會撥進這個帳戶。</li>
+        <li>有懷孕、弱勢身分的，附證明影本。線上申請不用另外附申請書。</li>
+      </ul>
+      <div class="step">2｜上網申請</div>
+      <ul class="list">
+        <li>到國土管理署「300 億元中央擴大租金補貼線上申請」，用身分證字號和健保卡號登入，照步驟填寫、上傳文件。</li>
+        <li><b>最後一定要按「送出」</b>，只存檔不算申請。送出後就不能改，只能補件，送出前把租屋地址、帳號再看一次。</li><li>去年就核定的人，先登入查是否已經自動帶入，避免重複申請。</li>
+        <li>不方便上網，也可以郵寄或到租屋所在地的縣市政府臨櫃申請。</li>
+      </ul>
+      <div class="step">3｜等核定、按月撥款</div>
+      <ul class="list">
+        <li>原則上 3 個月內審查，案件多或要補件可能更久，記得留意補件通知。核定後按月撥款。</li><li>租約已經起租的，從申請日起算；申請時還沒起租的，從起租日起算；不滿一個月按天數算。</li>
+        <li>搬家、換租約，要記得補新租約，不然可能停撥或要繳回。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="rtag">常見問題</span>
+      <details><summary>需要房東同意嗎？</summary><p>不需要房東同意，房東也不能禁止你申請。不過房東可能會從稅單或公益出租人的認定知道，事先跟房東說一聲比較好。房東如果被認定為公益出租人，租金收入也有稅賦優惠。</p></details>
+      <details><summary>頂樓加蓋、違建可以申請嗎？</summary><p>今年新申請的租屋處，要有房屋稅籍，還要有建物保存登記或合法建物證明，並作為住宅使用，頂樓加蓋、違建審不過。不確定的話，可以先用地政的「地籍圖資網路便民服務系統」查門牌有沒有建號，或打官方專線問。去年就核定、同一地址續租的舊戶有過渡規定，換地址就要重新符合。</p></details>
+      <details><summary>去年有領，今年要重新申請嗎？</summary><p>114 年度核定戶，在 114 年 8 月到 12 月間有撥款紀錄的，或 114 年 9 月到 12 月申請並審查合格的，系統會直接帶入，不用重新申請，但入帳可能比較晚。不確定的話，登入線上系統查進度。</p></details>
+      <details><summary>學生可以申請嗎？</summary><p>已成年、自己承租就可以。但校內宿舍補貼和租金補貼只能選一個，重複領會被追回。</p></details>
+      <details><summary>跟室友分租可以嗎？</summary><p>租約上要寫明你承租的範圍（例如房間編號）和你付的租金，就可以自己申請。</p></details>
+    </div>
+
+    <div class="card">
+      <span class="rtag">官方連結</span>
+      <div class="links" style="margin-top:10px">
+        <a href="https://has.nlma.gov.tw/subsidyOnline/house300e/" target="_blank" rel="noopener">→ 線上申請（國土管理署）</a>
+        <a href="https://pip.moi.gov.tw/Publicize/Info/B1021" target="_blank" rel="noopener">→ 官方資格檢視與金額試算</a>
+        <a href="https://pip.moi.gov.tw/Publicize/Info/B1020" target="_blank" rel="noopener">→ 300 億元中央擴大租金補貼專區</a>
+        <a href="tel:0277298003">→ 諮詢專線 (02) 7729-8003（週一至週五 8:00～18:00）</a>
+      </div>
+    </div>
+
+    <div class="card cta">
+      <p>身邊有在租屋的朋友、剛出社會的弟妹，把這頁傳給他們，12/31 前送出申請，每個月都是實實在在省下來的錢。</p>
+      <button class="btn btn-gold" id="share">分享給租屋的朋友</button>
+      <a class="btn btn-ghost" href="https://www.instagram.com/vincent781022/">追蹤 Vincent 財商筆記</a>
+      <button class="btn btn-ghost" id="again">重新試算</button>
+    </div>
+    <p class="note">本頁依內政部「115 年 300 億元中央擴大租金補貼」專區公告整理（2026/11/29），僅供參考，非官方網站。資格、金額與撥款時間以主管機關審核結果為準。</p>
+  </section>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+const INC = { tp: [61137, 71327], ntp: [50700, 59150], ty: [50304, 58688], tc: [48231, 56270], tn: [46545, 54303], ks: [48120, 56140], km: [43023, 50194], other: [46545, 54303] };
+const AREAS = [
+  ["台北市", [8000, 5000, 3000], "tp", "全市"],
+  ["新北市（板橋、中和、新莊等 18 區）", [5000, 4000, 2400], "ntp", "三重、土城、中和、永和、汐止、板橋、新店、新莊、蘆洲、八里、三峽、五股、林口、泰山、淡水、深坑、樹林、鶯歌"],
+  ["新北市（瑞芳、三芝、烏來等 11 區）", [3600, 3200, 2000], "ntp", "三芝、平溪、石門、石碇、坪林、金山、烏來、貢寮、瑞芳、萬里、雙溪"],
+  ["桃園市", [5000, 4000, 2400], "ty", "全市"],
+  ["新竹縣、新竹市", [5000, 4000, 2400], "other", "全縣市"],
+  ["台中市（西屯、北屯、大里等 17 區）", [5000, 4000, 2400], "tc", "中、北、北屯、西、西屯、東、南、南屯、大里、大雅、潭子、龍井、豐原、大甲、太平、沙鹿、烏日"],
+  ["台中市（清水、霧峰、東勢等 12 區）", [3600, 3200, 2000], "tc", "東勢、神岡、大安、大肚、外埔、石岡、后里、和平、梧棲、清水、新社、霧峰"],
+  ["台南市（永康、安南、東區等 19 區）", [4000, 3600, 2200], "tn", "中西、北、安平、東、南、永康、善化、新市、安南、仁德、安定、西港、佳里、柳營、麻豆、新化、新營、歸仁、鹽水"],
+  ["台南市（白河、玉井、關廟等 18 區）", [3600, 3200, 2000], "tn", "下營、將軍、學甲、關廟、七股、大內、山上、六甲、北門、左鎮、玉井、白河、官田、東山、南化、後壁、楠西、龍崎"],
+  ["高雄市（三民、鳳山、左營等 30 區）", [4000, 3600, 2200], "ks", "小港、旗津、大社、大寮、大樹、仁武、岡山、林園、梓官、鳥松、茄萣、湖內、路竹、旗山、鳳山、橋頭、燕巢、三民、左營、前金、前鎮、苓雅、新興、楠梓、鼓山、鹽埕、永安、阿蓮、美濃、彌陀"],
+  ["高雄市（六龜、甲仙、內門等 8 區）", [3600, 3200, 2000], "ks", "內門、六龜、田寮、甲仙、杉林、那瑪夏、茂林、桃源"],
+  ["金門縣、連江縣", [3600, 3200, 2000], "km", "全縣"],
+  ["其他縣市（基隆、宜蘭、彰化、屏東等）", [3600, 3200, 2000], "other", "宜蘭縣、嘉義市、基隆市、臺東縣、花蓮縣、澎湖縣、苗栗縣、彰化縣、雲林縣、南投縣、嘉義縣、屏東縣"],
+];
+$("area").innerHTML = AREAS.map((a, i) => `<option value="${i}">${a[0]}</option>`).join("");
+$("areaList").innerHTML = AREAS.map((a) => `<p><b>${a[0].replace(/（.*）/, "")}</b>：${a[3]}｜每月上限 ${a[1].map((x) => x.toLocaleString()).join("／")}</p>`).join("") + `<p style="color:var(--dim)">三個數字依序是第一級／第二級／第三級。</p>`;
+const pick = {};
+["legal", "own", "other"].forEach((g) => { pick[g] = $(g).querySelector(".on").dataset.v;
+  $(g).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick[g] = b.dataset.v; [...$(g).children].forEach((x) => x.classList.toggle("on", x === b)); }; });
+["rent", "inc"].forEach((id) => $(id).addEventListener("input", (e) => { const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : ""; }));
+const end = new Date("2026-12-31T17:00:00+08:00");
+const left = Math.ceil((end - Date.now()) / 86400000);
+$("count").textContent = left > 0 ? `距離截止還有 ${left} 天` : "115 年度已截止，請留意下一年度公告";
+
+$("calc").onclick = () => {
+  const a = AREAS[+$("area").value], rent = num("rent"), n = Math.max(1, Math.round(num("n"))), age = num("age"), inc = num("inc");
+  const mar = +$("mar").value, kOld = Math.round(num("kidOld")), kNew = Math.round(num("kidNew")), weak = $("weak").value;
+  if (!rent) { alert("請填「每月實際租金」"); return; }
+  if (!age) { alert("請填「你的年齡」"); return; }
+  // 分級
+  let tier = 2;
+  if ((n >= 2 && weak === "low") || (n >= 3 && weak === "mid")) tier = 1;
+  else if (n === 1 && age < 40 && weak === "none") tier = 3;
+  const base = a[1][tier - 1];
+  // 加碼倍數（擇高、不連乘）
+  const cand = [[1, "無加碼"]];
+  if (n === 1 && age >= 18 && age < 40) cand.push([1.2, "單身青年"]);
+  if (mar) cand.push([mar, "新婚家庭"]);
+  if (kOld > 0) cand.push([1.4 + 0.2 * (kOld - 1), `未成年子女 ${kOld} 人`]);
+  if (kNew > 0) cand.push([2 + 0.5 * (kNew - 1), `115 年起新生兒 ${kNew} 人`]);
+  if (weak === "low" || weak === "mid") cand.push([1.4, "經濟弱勢"]);
+  if (weak === "social") cand.push([1.2, "社會弱勢"]);
+  const best = cand.reduce((x, y) => (y[0] > x[0] ? y : x));
+  const raw = base * best[0], amt = Math.min(raw, rent);
+  // 資格
+  const fam = mar > 0 || kOld + kNew > 0;
+  const lim = INC[a[2]][fam ? 1 : 0], avg = inc / 12 / n;
+  const checks = []; let bad = 0, warn = 0;
+  const ok = (t) => checks.push(`<li><i>✅</i>${t}</li>`), no = (t) => { bad++; checks.push(`<li><i>❌</i>${t}</li>`); }, wa = (t) => { warn++; checks.push(`<li><i>⚠️</i>${t}</li>`); };
+  age >= 18 ? ok("已成年") : no("未成年原則上不能自己申請（少數例外，請洽官方專線）");
+  pick.own === "no" ? ok("家庭成員都沒有自有房屋") : no("家庭成員有自有房屋，原則上不符合（少數例外，例如持分不到 40 平方公尺且共有人非家人）");
+  pick.other === "no" ? ok("沒有接受其他政府住宅補貼") : wa("正在住社宅或領其他住宅補貼：要切結放棄原本的補貼，才能改領租金補貼，先比較哪個划算");
+  if (!inc) wa(`沒有填所得：你的門檻是平均每人每月低於 ${fmt(lim)}`);
+  else avg < lim ? ok(`平均每人每月所得約 ${fmt(avg)}，低於門檻 ${fmt(lim)}`) : no(`平均每人每月所得約 ${fmt(avg)}，超過門檻 ${fmt(lim)}`);
+  if (pick.legal === "yes") wa("頂樓加蓋或違建：今年新申請的租屋處要是合法建物，通常審不過；去年已核定、同址續租的舊戶有過渡規定");
+  else if (pick.legal === "unsure") wa("不確定是不是合法建物：先查門牌有沒有建號，或打官方專線問");
+  else ok("租屋處不是頂加或違建");
+  if (raw > rent) wa(`補貼不能超過實際租金，所以以租金 ${fmt(rent)} 為上限`);
+  $("checks").innerHTML = checks.join("");
+  $("amt").textContent = bad ? "可能不符合" : fmt(amt);
+  $("bigLabel").textContent = bad ? "依你填的條件" : "每月約可領";
+  $("base").textContent = `第${["一", "二", "三"][tier - 1]}級 ${fmt(base)}`;
+  $("mult").textContent = `${best[0].toFixed(1)} 倍（${best[1]}）`;
+  $("year").textContent = bad ? "－" : fmt(amt * 12);
+  $("rtitle").innerHTML = bad ? "有條件<br>可能不符合" : warn ? "有機會<br>但要先確認細節" : "看起來<br>可以申請";
+  $("notes").innerHTML = bad ? `<div class="lv r">上面有打 ❌ 的條件，可能讓你申請不過。如果是填錯或有例外情況，可以用官方試算再確認一次。</div>`
+    : `<div class="lv ${warn ? "y" : "g"}">已經起租的，補貼從送出申請那天開始算，${left > 0 ? `距離 12/31 截止還有 ${left} 天，` : ""}越早送出，就越早開始領。${warn ? "先把上面打 ⚠️ 的地方確認好。" : ""}</div>`;
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+$("share").onclick = async () => {
+  const data = { title: "租金補貼申請攻略", text: "租金補貼 12/31 截止，1 分鐘看你能領多少", url: location.href };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.text + " " + data.url); alert("已複製連結，可以貼給朋友"); } } catch (e) {}
+};
+</script>
+</body>
+</html>

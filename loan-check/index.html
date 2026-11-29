@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貸款壓力檢查表｜Vincent 財商筆記</title>
+<meta name="description" content="盤點每月還款、現金預備金和追繳條款，看看你的貸款在股市大跌或收入中斷時撐不撐得住。">
+<meta property="og:title" content="貸款壓力檢查表">
+<meta property="og:description" content="有房貸，又有股票質借？先盤點 3 件事，看你的貸款撐不撐得住｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:14.5px;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.35}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.sub{border-left:3px solid var(--line);padding-left:12px;margin-top:6px}
+.step{font-family:var(--serif);font-size:17px;margin:22px 0 2px;color:#8a5a12}
+.step:first-child{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.lv{border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 9px 20px;font-size:15px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜貸款盤點</div>
+      <h1>貸款壓力<br><em>檢查表</em></h1>
+      <p>股市大跌、收入突然中斷，你的貸款撐不撐得住？先盤點 3 件事：每月還款、現金預備金、會不會被追繳。</p>
+      <div class="meta">約 2 分鐘・不會收集你的資料</div>
+    </div>
+
+    <div class="card">
+      <div class="step">第 1 件事｜每個月要繳多少</div>
+      <label for="income">每月收入（稅後）</label>
+      <p class="hint">夫妻一起負擔貸款，可以填兩人加起來</p>
+      <div class="inp"><input id="income" inputmode="numeric" placeholder="例如 60000"><span>元／月</span></div>
+
+      <label for="pay">每月所有貸款要繳的錢</label>
+      <p class="hint">房貸、信貸、車貸、分期，本金加利息全部加起來；有寬限期的，也想一下到期後會變多少</p>
+      <div class="inp"><input id="pay" inputmode="numeric" placeholder="例如 28000"><span>元／月</span></div>
+
+      <label for="life">每月必要生活費</label>
+      <p class="hint">吃飯、交通、房租、保費、孩子、孝親費這些省不掉的</p>
+      <div class="inp"><input id="life" inputmode="numeric" placeholder="例如 22000"><span>元／月</span></div>
+
+      <div class="step">第 2 件事｜現金能撐幾個月</div>
+      <label for="cash">隨時能動用的現金</label>
+      <p class="hint">活存、定存這類不會跌、隨時領得出來的錢；股票、基金不算</p>
+      <div class="inp"><input id="cash" inputmode="numeric" placeholder="例如 150000"><span>元</span></div>
+
+      <div class="step">第 3 件事｜會不會被追繳</div>
+      <label>有沒有拿股票、基金或保單去借錢？</label>
+      <p class="hint">例如股票質借、保單借款，這類借款在擔保品跌價時，可能被要求補錢</p>
+      <div class="seg" id="hasPledge"><button data-v="0" class="on">沒有</button><button data-v="1">有</button></div>
+
+      <div class="sub hide" id="pledgeBox">
+        <label for="borrow">這筆借款借了多少</label>
+        <div class="inp"><input id="borrow" inputmode="numeric" placeholder="例如 500000"><span>元</span></div>
+        <label for="coll">拿去擔保的股票（或保單價值）現在值多少</label>
+        <div class="inp"><input id="coll" inputmode="numeric" placeholder="例如 1200000"><span>元</span></div>
+        <label for="thr">契約的追繳門檻（維持率）</label>
+        <p class="hint">每家、每種借款規定不同，請看你的契約；不確定就先用 130%</p>
+        <div class="inp"><input id="thr" inputmode="decimal" value="130"><span>%</span></div>
+      </div>
+
+      <button class="btn btn-gold" id="calc" style="margin-top:22px">看檢查結果</button>
+    </div>
+    <p class="note">計算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">檢查結果</span>
+      <div class="rtitle" id="rtitle"></div>
+
+      <div class="step">1｜每月還款</div>
+      <div class="row"><span>貸款佔收入</span><b id="dbr"></b></div>
+      <div class="row"><span>繳完貸款和生活費，每月剩下</span><b id="left"></b></div>
+      <div id="lv1"></div>
+
+      <div class="step">2｜現金預備金</div>
+      <div class="row"><span>收入停了，現金能撐</span><b id="months"></b></div>
+      <div id="lv2"></div>
+
+      <div class="step">3｜追繳條款</div>
+      <div id="pledgeRes"></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">先做這幾件事</span>
+      <ul class="list" style="margin-top:12px" id="todo"></ul>
+    </div>
+
+    <div class="card">
+      <span class="rtag">要先知道的事</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>借款有還款義務</b>：不管這筆錢拿去做什麼，本金和利息都要按時繳。</li>
+        <li><b>利率可能變動</b>：很多貸款是機動利率，升息時每月要繳的會變多。</li>
+        <li><b>追繳規則看契約</b>：股票質借、保單借款的維持率、通知方式、補繳期限，每家規定不同，以你的契約為準。</li>
+        <li><b>投資有波動</b>：股票、基金可能下跌，配息不是固定的，本金也可能虧損。</li>
+      </ul>
+    </div>
+
+    <div class="card cta">
+      <p>這只是粗略盤點。每個人的收入、貸款條件和家裡安排都不一樣，把你的結果私訊給我，我幫你一起看哪一塊要先調整。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新檢查</button>
+    </div>
+    <p class="note">本頁為一般理財觀念試算，未計利率變動、手續費與稅費；追繳門檻、補繳期限以借款契約為準。借款有利息成本與還款義務，投資有風險，配息不固定、本金可能虧損，請依自身財務狀況審慎評估。</p>
+  </section>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => (n < 0 ? "-" : "") + Math.round(Math.abs(n)).toLocaleString("zh-TW") + " 元";
+const pct = (x) => Math.round(x * 100) + "%";
+let pledge = false;
+$("hasPledge").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pledge = b.dataset.v === "1";
+  [...$("hasPledge").children].forEach((x) => x.classList.toggle("on", x === b)); $("pledgeBox").classList.toggle("hide", !pledge); };
+["income", "pay", "life", "cash", "borrow", "coll"].forEach((id) => $(id).addEventListener("input", (e) => {
+  const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : "";
+}));
+const box = (c, t) => `<div class="lv ${c}">${t}</div>`;
+$("calc").onclick = () => {
+  const inc = num("income"), pay = num("pay"), life = num("life"), cash = num("cash");
+  if (!inc) { alert("請填「每月收入」"); return; }
+  if (!pay) { alert("請填「每月所有貸款要繳的錢」"); return; }
+  const dbr = pay / inc, left = inc - pay - life, out = pay + life;
+  const months = out > 0 ? cash / out : 0;
+  let score = 0; const todo = [];
+
+  $("dbr").textContent = pct(dbr); $("left").textContent = fmt(left);
+  let c1, t1;
+  if (dbr > 0.6 || left < 0) { c1 = "r"; score += 2; t1 = left < 0 ? "收入已經不夠付貸款和生活費，每個月都在吃老本，這是最優先要處理的。" : `貸款佔收入 ${pct(dbr)}，壓力偏重。收入只要小小變動，就可能繳得很吃力。`;
+    todo.push("<b>先降每月還款</b>：整理高利率的信貸、分期，問銀行有沒有轉貸、延長期數的空間，先把月付降下來。"); }
+  else if (dbr > 0.4 || left < inc * 0.1) { c1 = "y"; score += 1; t1 = `貸款佔收入 ${pct(dbr)}，還在可以撐的範圍，但每月剩下的錢不多，彈性比較小。`;
+    todo.push("<b>先不要再加新的月付</b>：新的分期、新的貸款先停，等每月結餘拉高再說。"); }
+  else { c1 = "g"; t1 = `貸款佔收入 ${pct(dbr)}，每月還有結餘，月付壓力在可控範圍。`; }
+  $("lv1").innerHTML = box(c1, t1);
+
+  $("months").textContent = out > 0 ? (Math.floor(months * 10) / 10) + " 個月" : "－";
+  let c2, t2;
+  if (months < 3) { c2 = "r"; score += 2; t2 = "現金撐不到 3 個月。收入一停、或被要求補錢，很可能要被迫賣掉投資。";
+    todo.push(`<b>先存緊急預備金</b>：目標至少 6 個月的貸款＋生活費，約 ${fmt(out * 6)}，放在隨時領得出來、不會跌的地方。`); }
+  else if (months < 6) { c2 = "y"; score += 1; t2 = "現金能撐 3～6 個月，有基本緩衝，但遇到比較長的收入中斷會吃緊。";
+    todo.push(`<b>把預備金補到 6 個月</b>：還差約 ${fmt(Math.max(0, out * 6 - cash))}。`); }
+  else { c2 = "g"; t2 = "現金能撐 6 個月以上，收入短暫中斷時，比較不需要被迫賣投資。"; }
+  $("lv2").innerHTML = box(c2, t2);
+
+  if (!pledge) {
+    $("pledgeRes").innerHTML = box("g", "目前沒有會被追繳的借款。股市跌的時候，比較不會被要求在短時間內補錢。");
+  } else {
+    const borrow = num("borrow"), coll = num("coll"), thr = num("thr") / 100 || 1.3;
+    if (!borrow || !coll) { $("pledgeRes").innerHTML = box("y", "沒有填借款金額或擔保品價值，算不出離追繳門檻還有多遠。建議先查你的契約和最新的維持率。"); score += 1; }
+    else {
+      const ratio = coll / borrow, drop = 1 - thr * borrow / coll, need = thr * borrow - coll;
+      let c3, t3;
+      if (drop <= 0) { c3 = "r"; score += 2; t3 = `目前維持率約 ${pct(ratio)}，已經低於你填的門檻 ${pct(thr)}，依契約可能已經會被要求補錢，大約差 ${fmt(need)}。請盡快跟借款機構確認。`; }
+      else if (drop < 0.3) { c3 = "r"; score += 2; t3 = `目前維持率約 ${pct(ratio)}。擔保品再跌約 <b>${pct(drop)}</b>，就會碰到 ${pct(thr)} 的追繳門檻。像這陣子的波動，這個距離不算遠。`; }
+      else if (drop < 0.5) { c3 = "y"; score += 1; t3 = `目前維持率約 ${pct(ratio)}。擔保品再跌約 <b>${pct(drop)}</b>，會碰到 ${pct(thr)} 的追繳門檻。有一段距離，但要先想好被追繳時錢從哪裡來。`; }
+      else { c3 = "g"; t3 = `目前維持率約 ${pct(ratio)}。擔保品要再跌約 <b>${pct(drop)}</b>，才會碰到 ${pct(thr)} 的追繳門檻，距離比較遠。`; }
+      const cover = cash >= Math.max(0, borrow * 0.2);
+      t3 += cover ? "<br>你手上的現金，大約夠應付一次中等程度的補錢。" : "<br>要注意：如果被要求補錢，你手上的現金可能不太夠，就可能被迫處分擔保品。";
+      $("pledgeRes").innerHTML = box(c3, t3);
+      if (c3 !== "g" || !cover) todo.push("<b>先想好追繳時的錢從哪裡來</b>：查清楚契約的維持率、補繳期限，評估是否先還掉一部分借款，把維持率拉高。");
+    }
+  }
+  todo.push("<b>把三個數字記下來</b>：每月貸款、現金能撐幾個月、離追繳還有多遠，每季看一次，利率或股價變動時再算一次。");
+
+  const T = score >= 4 ? "壓力偏高<br>建議先調整" : score >= 2 ? "撐得住<br>但有地方要補" : "目前看起來<br>撐得住";
+  $("rtitle").innerHTML = T;
+  $("todo").innerHTML = todo.map((x) => `<li>${x}</li>`).join("");
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>

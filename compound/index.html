@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每月投入試算表｜Vincent 財商筆記</title>
+<meta name="description" content="輸入每月投入金額和年數，比較定存與假設報酬率，看複利拉開多少差距。">
+<meta property="og:title" content="每月投入試算表">
+<meta property="og:description" content="每月拿出 1 萬，30 年後差多少？｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.jump{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0 6px}
+.jump .box{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card2)}
+.jump .box small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.jump .box b{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.jump .box.after{border-color:#c0392b;background:#fdecea}
+.jump .arrow{font-size:22px;color:var(--dim)}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:13.5px}
+th:first-child,td:first-child{text-align:left}
+td b{font-family:var(--serif)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜複利</div>
+      <h1>每月投入<br><em>試算表</em></h1>
+      <p>每個月拿出一樣的錢，放的地方不一樣，幾十年後的差距可能很大。輸入你每月拿得出來的金額，比較兩種假設報酬率的結果。</p>
+      <div class="meta">約 1 分鐘・不會收集你的資料</div>
+    </div>
+    <div class="card">
+      <div class="qno">開始試算</div>
+      <label for="m">每個月拿得出多少</label>
+      <p class="hint">先扣掉生活費、保險和預備金，剩下真的放得住的錢</p>
+      <div class="inp"><input id="m" inputmode="numeric" value="10,000"><span>元／月</span></div>
+      <label>放多久</label>
+      <div class="seg" id="yrs"><button data-v="10">10 年</button><button data-v="20">20 年</button><button data-v="30" class="on">30 年</button><button data-v="40">40 年</button></div>
+      <label for="a">A 的年利率（例如定存）</label>
+      <div class="inp"><input id="a" inputmode="decimal" value="1.7"><span>%</span></div>
+      <label for="b">B 的假設年報酬率</label>
+      <p class="hint">這只是假設，實際報酬每年不同，也可能虧損</p>
+      <div class="inp"><input id="b" inputmode="decimal" value="5"><span>%</span></div>
+      <button class="btn btn-gold" id="calc" style="margin-top:20px">算出差距</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag" id="rtag"></span>
+      <div class="rtitle" id="rtitle"></div>
+      <div class="row"><span>總共放進去的本金</span><b id="p"></b></div>
+      <div class="row"><span id="la"></span><b id="va"></b></div>
+      <div class="row"><span id="lb"></span><b id="vb"></b></div>
+      <table>
+        <tr><th>時間</th><th>A</th><th>B</th><th>差距</th></tr>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="lv y">時間越長，差距拉得越開，因為賺到的錢會繼續幫你賺錢。但 B 的報酬是假設，真實市場會有大跌的年份，<b>放進去的錢要是跌了也不用賣的</b>，才撐得到最後。</div>
+    </div>
+    <div class="card">
+      <span class="rtag">開始之前先確認</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>預備金留好了嗎</b>：至少 3～6 個月的生活費，放在隨時領得到的地方。</li>
+        <li><b>這筆錢幾年內會用到嗎</b>：買房頭期款、學費這種錢，不適合放在會波動的地方。</li>
+        <li><b>跌 20% 你睡得著嗎</b>：睡不著的話，金額或配置要再調整。</li>
+      </ul>
+    </div>
+    <div class="card cta">
+      <p>算出來的數字跟你想的不一樣？不知道每月該放多少、放哪裡比較適合你，私訊我你的結果，我幫你一起看。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新試算</button>
+    </div>
+    <p class="note">本頁為一般理財觀念試算，假設每月月底投入、以年率除以 12 按月複利、未計稅費與通膨，為假設情境，不代表未來報酬。投資有風險，本金可能虧損，定存利率也可能變動。本頁不是投資建議。</p>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+const wan = (n) => Math.abs(n) >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString("zh-TW") + " 萬" : fmt(n);
+const seg = (id, set) => $(id).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; set(+b.dataset.v); [...$(id).children].forEach((x) => x.classList.toggle("on", x === b)); };
+const money = (ids) => ids.forEach((id) => $(id).addEventListener("input", (e) => { const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : ""; }));
+const show = () => { $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0); };
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+let yrs = 30;
+seg("yrs", (v) => yrs = v);
+money(["m"]);
+const fv = (m, a, n) => { const r = a / 12; return r === 0 ? m * n : m * (Math.pow(1 + r, n) - 1) / r; };
+$("calc").onclick = () => {
+  const m = num("m"), a = num("a") / 100, b = num("b") / 100;
+  if (!m) { alert("請填「每個月拿得出多少」"); return; }
+  const n = yrs * 12, A = fv(m, a, n), B = fv(m, b, n);
+  $("rtag").textContent = `每月 ${wan(m)}，放 ${yrs} 年`;
+  $("rtitle").innerHTML = `兩種假設<br>差了約 ${wan(B - A)}`;
+  $("p").textContent = wan(m * n);
+  $("la").textContent = `A｜年利率 ${num("a")}%`; $("va").textContent = wan(A);
+  $("lb").textContent = `B｜假設年報酬 ${num("b")}%`; $("vb").textContent = wan(B);
+  const marks = [5, 10, 20, 30, 40].filter((y) => y <= yrs);
+  $("tb").innerHTML = marks.map((y) => { const x = fv(m, a, y * 12), z = fv(m, b, y * 12); return `<tr><td>第 ${y} 年</td><td>${wan(x)}</td><td>${wan(z)}</td><td><b>${wan(z - x)}</b></td></tr>`; }).join("");
+  show();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投資性格完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="憑直覺選一種天氣：晴天、雷雨、陰天、彩虹，看你是哪一種投資人。">
+<meta property="og:title" content="一眼測出你是哪一種投資人">
+<meta property="og:description" content="選一種天氣，看你的投資性格完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">天氣測的是你面對漲跌的反應。你跟錢的關係還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢習慣。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>想知道你這種類型，資產配置要先注意什麼？私訊我你選的天氣，我跟你分享。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你是哪一種<br><em>投資人</em>？",
+  lead: "同一個市場，有人急著追、有人睡不著、有人一直等、有人照常扣款。點你憑直覺選的天氣，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理評估，也不是投資建議<br>投資有風險，本金可能虧損",
+  opts: [
+    {k: "A", name: "晴天", type: "追風型", look: "看到漲就興奮，最怕錯過。別人在賺的時候，你很難忍住不上車。", blind: "容易追在高點，買的理由變成「大家都在買」。", try: "下單前問自己一句：如果今天沒有漲，我還會做一樣的決定嗎？"},
+    {k: "B", name: "雷雨", type: "緊張型", look: "一跌就想打開 App 看，越看心越慌，很容易在不想賣的時候賣掉。", blind: "讓你睡不著的，有時不是股票，而是那筆錢近期另有用途。", try: "分清楚：你擔心的是帳面上的數字，還是下個月真的要用的那筆錢？要用的錢，先留在不會波動的地方。"},
+    {k: "C", name: "陰天", type: "觀望型", look: "研究很多、想得很周全，一直在等最好的時機，遲遲沒有下決定。", blind: "等待也有成本，時間和物價都不會停下來等你。", try: "寫下你還缺哪一項資訊才能做決定，再給自己一個期限，到期就做出選擇。"},
+    {k: "D", name: "彩虹", type: "長期型", look: "相信雨後會有彩虹，大漲大跌都能照自己的計畫走。", blind: "太放心就不檢查，人生變了，配置卻沒跟著調。", try: "每年固定檢查一次：收入、支出、目標有沒有變？原本的計畫還適合現在的你嗎？"}
+  ]
+};};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>要留意的盲點</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "ABCD".indexOf(q.toUpperCase()); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

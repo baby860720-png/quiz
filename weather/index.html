@@ -54,7 +54,7 @@ window.PICK = {
     {k: "C", name: "陰天", type: "觀望型", look: "研究很多、想得很周全，一直在等最好的時機，遲遲沒有下決定。", blind: "等待也有成本，時間和物價都不會停下來等你。", try: "寫下你還缺哪一項資訊才能做決定，再給自己一個期限，到期就做出選擇。"},
     {k: "D", name: "彩虹", type: "長期型", look: "相信雨後會有彩虹，大漲大跌都能照自己的計畫走。", blind: "太放心就不檢查，人生變了，配置卻沒跟著調。", try: "每年固定檢查一次：收入、支出、目標有沒有變？原本的計畫還適合現在的你嗎？"}
   ]
-};};
+};
 const P = window.PICK, $ = (id) => document.getElementById(id);
 $("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
 $("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");

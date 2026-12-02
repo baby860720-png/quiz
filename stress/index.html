@@ -54,7 +54,7 @@ window.PICK = {
     {k: "3", name: "兔子", type: "日常開銷的壓力", look: "錢花去哪、月底還剩多少，你常常心裡沒底。不是亂花，只是很多小錢加起來，回頭看才嚇一跳。", blind: "壓力來自「不確定」。不知道數字的時候，再小的開銷都會讓人焦慮。", try: "先記一週就好，把外食、交通、網購這些會變動的開銷寫下來，再跟每月固定支出放在一起看。數字清楚了，心會先安下來。"},
     {k: "4", name: "貓頭鷹", type: "做決定的壓力", look: "你很冷靜，也很會想。功課做了很多，比較了一輪又一輪，卻一直卡在第一步。", blind: "一直在等「最好的時機、最完美的方法」。等待本身也有成本，時間不會停下來。", try: "先選一個目標，寫下金額和期限，例如「一年存 6 萬預備金」。目標清楚了，下一步自然就會出現。"}
   ]
-};};
+};
 const P = window.PICK, $ = (id) => document.getElementById(id);
 $("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
 $("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");

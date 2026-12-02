@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>財務壓力完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="憑直覺選一隻動物：大象、獅子、兔子、貓頭鷹，看你現在最大的財務壓力在哪裡。">
+<meta property="og:title" content="憑直覺選一隻動物，看出你的財務壓力">
+<meta property="og:description" content="選一隻動物，看你的財務壓力完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">動物測的是你現在最有感的壓力。你跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢潛意識類型。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>壓力說出來，就已經輕一半。想知道你的情況可以先從哪裡調整？私訊我你選的動物，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你的財務壓力<br>在<em>哪裡</em>？",
+  lead: "壓力不是你不夠努力，常常只是還沒看清楚它從哪裡來。點你在貼文裡憑直覺選的動物，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或財務診斷<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "1", name: "大象", type: "家庭支出的壓力", look: "房貸、家用、爸媽、小孩，你習慣把大家排在前面。錢一進來，先想到的是別人要用多少，最後才輪到自己。", blind: "一直往外給，卻沒有留一筆只屬於自己的錢。哪天你自己需要用錢，反而最沒有底氣。", try: "把每個月分擔的家用、孝親費寫下來，算出總額。再替自己開一個帳戶，每月固定留一小筆，金額不用大，重點是先有。"},
+    {k: "2", name: "獅子", type: "收入中斷的壓力", look: "你很能扛，什麼都自己來。收入主要靠你一份工作，表面很穩，心裡最怕的是哪天停下來。", blind: "全部的安全感都押在「我還能工作」這件事上，生病、轉職、公司變動，都會直接打到生活。", try: "算一次：如果明天收入停了，手上的錢能撐幾個月的必要支出？少於 3 個月，就先把預備金補起來，再談其他。"},
+    {k: "3", name: "兔子", type: "日常開銷的壓力", look: "錢花去哪、月底還剩多少，你常常心裡沒底。不是亂花，只是很多小錢加起來，回頭看才嚇一跳。", blind: "壓力來自「不確定」。不知道數字的時候，再小的開銷都會讓人焦慮。", try: "先記一週就好，把外食、交通、網購這些會變動的開銷寫下來，再跟每月固定支出放在一起看。數字清楚了，心會先安下來。"},
+    {k: "4", name: "貓頭鷹", type: "做決定的壓力", look: "你很冷靜，也很會想。功課做了很多，比較了一輪又一輪，卻一直卡在第一步。", blind: "一直在等「最好的時機、最完美的方法」。等待本身也有成本，時間不會停下來。", try: "先選一個目標，寫下金額和期限，例如「一年存 6 萬預備金」。目標清楚了，下一步自然就會出現。"}
+  ]
+};};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你最有感的是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>要留意的盲點</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "1234".indexOf(q); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>存錢體質完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="選一個你最常用的付錢方式：長夾、短夾、零錢包、手機支付，看你存不存得到錢、盲點在哪裡。">
+<meta property="og:title" content="一眼看出你存不存得到錢">
+<meta property="og:description" content="選一個錢包，看你的存錢體質完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">付錢方式看的是你的花錢習慣。你跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢潛意識類型。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>存不到錢，通常不是賺太少，是順序沒排好。想知道你可以先從哪裡調整？私訊我你選的號碼，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你存不存得<br>到<em>錢</em>？",
+  lead: "每一種付錢習慣都有它的優點，也都有一個容易漏錢的地方。點你在貼文裡選的那一個，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或財務診斷<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "1", name: "長夾", type: "存得住，但不太動", look: "你喜歡錢整整齊齊，花錢前會想一下，帳戶裡的數字讓你安心。存錢對你來說不難。", blind: "錢放著不動，物價一直漲，購買力會慢慢變少。存了很多年，數字變大了，能買的東西卻沒有多多少。", try: "把錢分成兩筆：近期要用的（3～6 個月生活費、一兩年內的大筆支出）放好不動；長期才會用到的，再開始了解怎麼規劃，先搞懂風險再決定。"},
+    {k: "2", name: "短夾", type: "小確幸花最多", look: "你花錢有分寸，大筆支出會想很久。但手搖、外送、順手買的小東西，常常不知不覺就買了。", blind: "一天多花 100 元，一年就是 3 萬 6 千 5。每一筆都很小，加起來就是一筆旅費。", try: "替自己訂一個「每週小確幸預算」，例如一週 500 元，花完就停。不是不能享受，是先決定好要花多少。"},
+    {k: "3", name: "零錢包", type: "小錢顧好，大錢漏掉", look: "你很在意零錢，會比價、會省運費，對小錢特別有感覺。", blind: "每個月自動扣的錢最容易被忽略：串流訂閱、App 會員、分期付款、沒在用的健身房。一筆幾百塊，一年就是好幾萬。", try: "打開信用卡帳單和銀行扣款紀錄，把每月自動扣款一筆一筆列出來，沒在用的今天就取消。"},
+    {k: "4", name: "手機支付", type: "花錢沒有感覺", look: "嗶一下就付完，方便又快。你可能很少看到現金從手上離開，月底才發現花了這麼多。", blind: "沒有感覺的花錢最危險。錢從一個 App 出去，很難記得每一筆花在哪。", try: "打開每一筆交易通知，每週固定一天對一次付款紀錄。薪水一進來，先轉一筆到另一個帳戶，剩下的才放進支付綁定的帳戶。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你的存錢關鍵字<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>要留意的盲點</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "1234".indexOf(q); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

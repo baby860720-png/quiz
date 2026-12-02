@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人設定位訪談｜Vincent 短影音</title>
+<meta name="description" content="跟 AI 聊 30 分鐘，把你的故事、個性、說話方式和客人挖出來，整理成一份人設定位表，讓 Vincent 幫你規劃短影音。">
+<meta property="og:title" content="人設定位訪談｜Vincent 短影音">
+<meta property="og:description" content="跟 AI 聊 30 分鐘，整理出你的人設定位表">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.me{display:flex;align-items:center;gap:14px;margin:18px 0 4px}
+.me img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.me b{display:block;font-size:17px}.me span{font-size:13.5px;color:var(--dim)}
+.step{display:inline-block;font-family:var(--serif);font-size:15px;color:#8a5a12;background:#fbf0dc;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+h2{font-family:var(--serif);font-size:21px;line-height:1.45;margin:2px 0 10px}
+.card p,.card li{font-size:15.5px;line-height:1.85}
+.card ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two a{margin:0}
+.prompt{background:#22211e;color:#f3efe6;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.8;margin:12px 0 0;white-space:pre-wrap;max-height:260px;overflow:auto}
+.copybar{margin-top:10px}
+.tip{font-size:13.5px;color:var(--dim);margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 短影音｜人設定位訪談</div>
+    <h1>先讓我<br><em>認識你</em></h1>
+    <p>好的短影音，觀眾記住的不是你說了什麼，而是你是誰。拍之前，請你花大約 30 分鐘跟 AI 聊聊你的故事、個性、說話方式和你的客人。聊完會整理成一份「人設定位表」，我會照著它幫你規劃人設和腳本。</p>
+    <div class="me"><img src="../claude/avatar.jpg" alt="Vincent"><div><b>Vincent</b><span>短影音操盤手・IG @vincent781022</span></div></div>
+  </div>
+
+  <div class="card">
+    <span class="step">第 1 步</span>
+    <h2>打開 ChatGPT 或 Claude</h2>
+    <p>免費版就可以。用手機或電腦都行，建議找一段不被打擾的時間。</p>
+    <div class="two">
+      <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT</a>
+      <a class="btn btn-ghost" href="https://claude.ai/" target="_blank" rel="noopener">開 Claude</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="step">第 2 步</span>
+    <h2>複製這段指令，貼給 AI</h2>
+    <p>按下面的按鈕複製，開一個新的對話貼上送出，AI 就會開始一題一題問你。</p>
+    <button class="btn btn-gold copybar" id="copy">複製訪談指令</button>
+    <div class="prompt" id="prompt"></div>
+    <p class="tip">回答越具體越好，像在跟朋友聊天就好。想到什麼故事就講，不用修飾。中途離開，回來輸入「繼續」就能接著聊。</p>
+  </div>
+
+  <div class="card">
+    <span class="step">第 3 步</span>
+    <h2>聊完，把表格傳給我</h2>
+    <p>最後 AI 會產出一份「人設定位表」。把整份複製下來（或截圖），傳到我的 LINE 或 IG 私訊。我看完會再找你約時間，補問幾個問題。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">傳給 Vincent（IG 私訊）</a>
+    <p class="tip">已經有我 LINE 的，直接傳 LINE 也可以。</p>
+  </div>
+
+  <div class="card">
+    <h2>你可能會想問</h2>
+    <ul>
+      <li><b>要聊多久？</b>大約 30～40 分鐘，可以分兩次聊完。</li>
+      <li><b>會問很私人的事嗎？</b>會問你的經歷和想法，但不需要提供身分證、帳號密碼、存款這類資料。不想回答的題目，跟 AI 說「跳過」就好。</li>
+      <li><b>AI 會幫我寫文案嗎？</b>這一步只負責了解你，文案和腳本是後面我來做。</li>
+    </ul>
+  </div>
+
+  <p class="note">對話內容存在你自己的 ChatGPT 或 Claude 帳號裡，這個網頁不會收集或送出任何資料</p>
+</div>
+<script>
+const PROMPT = `你現在是一位資深的短影音人設訪談顧問，正在幫我做「人設定位訪談」。訪談結果會交給我的短影音操盤手 Vincent，讓他規劃我的人設和短影音腳本。
+
+【訪談規則】
+1. 全程用繁體中文（台灣用語），語氣像朋友聊天，輕鬆、真誠。
+2. 一次只問一題，等我回答完再問下一題。
+3. 我的回答如果太短、太籠統，請追問一次，例如「可以舉一個實際的例子嗎？」「那時候你心裡在想什麼？」。同一題最多追問兩次就往下走。
+4. 每問完一個段落，用兩三句話摘要你聽到的重點，問我「這樣理解對嗎？」，我確認了再進下一段。
+5. 你只負責了解我，不要給建議、不要幫我寫文案或腳本。
+6. 不要問身分證、帳號密碼、存款這類敏感資料。我說「跳過」就直接換下一題。
+7. 我中途輸入「繼續」，就從上次停下的地方接著問。
+8. 開始前先用一句話說明今天大約要聊 30 分鐘、分 8 個段落，然後從第一段第一題開始。
+
+【訪談的 8 個段落】
+一、基本資料：怎麼稱呼、年齡層、在哪個城市、現在做什麼行業、做幾年了、店名或品牌名。
+二、生意和目標：賣什麼服務或產品、價格大概落在哪裡、現在客人主要從哪裡來、希望短影音幫你帶來什麼（新客人、預約、品牌知名度…）、三個月後希望看到什麼結果。
+三、我的故事：怎麼入行的、最辛苦或最低潮的一段、讓你撐下來或轉變的關鍵、最驕傲的一個作品或一位客人的故事、一句最能代表你的話。
+四、個性和說話方式：朋友怎麼形容你、平常講話的習慣或口頭禪、比較幽默還是比較穩重、你最在乎的價值、最不想被貼上的標籤。
+五、我的客人：最理想的客人長什麼樣子（年齡、工作、生活狀態）、他們最常問你的三個問題、他們上門前最大的煩惱或擔心。
+六、專業和差異：跟同行最大的不同、你很堅持的做法、你不做或不接的事、客人最常稱讚你什麼。
+七、拍攝條件：願不願意露臉、誰可以一起入鏡（同事、家人、客人）、通常在哪裡拍、每週可以拍多少時間、有沒有人幫忙拍、喜歡或討厭的帳號和影片風格。
+八、底線：不想在影片裡談的話題、行業有沒有法規或廣告限制要注意。
+
+【全部聊完後】
+請產出一份「人設定位表」，格式如下：
+
+1. 一句話介紹：用一句話說我是誰、幫誰解決什麼。
+2. 人設定位表：用表格呈現，三欄分別是「項目」「內容整理」「我說過的原話」。項目包含上面 8 個段落的每一個重點，原話欄盡量保留我實際講過、有畫面感的句子。
+3. 我的 3 個故事素材：每個用三行寫出「發生什麼事、我的感受、帶給我的改變」。
+4. 我說話的特色：常用的詞、語氣、口頭禪。
+5. 還不清楚的地方：列出訪談中我答得模糊或還沒聊到的部分。
+6. 給 Vincent 的追問清單：10 個他可以再深入問我的問題。
+
+最後提醒我：「請把這整份內容複製下來，傳給 Vincent。」
+
+準備好了就開始第一題。`;
+document.getElementById("prompt").textContent = PROMPT;
+const btn = document.getElementById("copy");
+btn.onclick = async () => {
+  try { await navigator.clipboard.writeText(PROMPT); btn.textContent = "已複製 ✓ 去貼給 AI 吧"; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("prompt"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "已選取，請按複製";
+  }
+  setTimeout(() => btn.textContent = "複製訪談指令", 3000);
+};
+</script>
+</body>
+</html>

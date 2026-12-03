@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情侶理財組合完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="你們平常約會最常怎麼付：當次分攤、多半一個人付、輪流請客、共用約會預算，看你們是哪一種情侶理財組合。">
+<meta property="og:title" content="一眼看出你們是哪一種情侶理財組合">
+<meta property="og:description" content="選一種約會付錢方式，看你們的情侶理財組合｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">付錢的方式看的是兩個人的默契。你自己跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。你跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢潛意識類型。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>兩個人的錢怎麼排，很多情侶都卡在不知道怎麼開口。想聊聊你們的情況？私訊我你選的字母，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你們是哪一種<br><em>情侶理財</em>組合？",
+  lead: "錢怎麼分沒有標準答案，兩個人都覺得舒服就是好方法。點你們最常用的那一種，看完整解析，也可以跟另一半一起看。",
+  note: "心理測驗僅供娛樂，不是心理或感情諮商<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "A", name: "當次分攤", type: "分清楚型", look: "每次結帳就分清楚，誰也不欠誰，你們相處起來很自在。", blind: "兩個人收入差很多時，一樣多不一定等於公平。", try: "算算兩個人的收入比例，試試按比例分攤房租、水電這類固定支出，看彼此感覺如何。"},
+    {k: "B", name: "多半一個人付", type: "照顧型", look: "習慣由一個人照顧另一個人，這是你們表達關心的方式。", blind: "時間久了，彼此的感受可能會改變，但不一定說出口。", try: "找個輕鬆的時間問一句：「最近這樣付，你覺得還合適嗎？」把感受說出來就好。"},
+    {k: "C", name: "輪流請客", type: "輪流型", look: "這次你請、下次換我，你們很有默契，也很少為小錢計較。", blind: "小錢輪流沒問題，旅行、搬家這種大筆開銷，輪流就不一定公平。", try: "列出今年可能的大筆開銷，例如旅行、搬家，先講好每一筆怎麼分。"},
+    {k: "D", name: "共用約會預算", type: "共同預算型", look: "先存一筆錢，專門付兩人的約會，用起來不用每次算來算去。", blind: "共同預算用到什麼範圍，沒講清楚時，容易有一方覺得不公平。", try: "約好這筆錢用在哪些地方；兩人也各留一筆自己能決定的錢，不用跟對方報帳。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你們是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>可以留意的地方</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "ABCD".indexOf(q.toUpperCase()); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

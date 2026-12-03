@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>約會預算試算｜Vincent 財商筆記</title>
+<meta name="description" content="填兩個人的實領和約會習慣，算出一個月的約會花費、佔收入幾成，以及兩個人各出多少比較公平。">
+<meta property="og:title" content="兩個人一個月的約會預算試算">
+<meta property="og:description" content="約會花多少才不會有壓力？1 分鐘算出來｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px;color:#8a5a12}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card2);text-align:center}
+.two small{display:block;font-size:12.5px;color:var(--dim)}
+.two b{font-family:var(--serif);font-size:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜情侶理財</div>
+      <h1>兩個人一個月的<br><em>約會預算</em>試算</h1>
+      <p>約會花多少才剛好？填兩個人的實領和約會習慣，算出一個月的約會花費、佔收入幾成，還有兩個人各出多少比較公平。</p>
+      <div class="meta">約 1 分鐘・不會收集你的資料</div>
+    </div>
+
+    <div class="card">
+      <div class="qno">開始試算</div>
+      <label for="me">你的月實領</label>
+      <div class="inp"><input id="me" inputmode="numeric" placeholder="例如 42000"><span>元／月</span></div>
+      <label for="you">另一半的月實領</label>
+      <p class="hint">不知道確切數字，填大概就好</p>
+      <div class="inp"><input id="you" inputmode="numeric" placeholder="例如 38000"><span>元／月</span></div>
+      <label for="times">一個月約會幾次</label>
+      <p class="hint">有花到錢的才算，例如吃飯、看電影、出遊</p>
+      <div class="inp"><input id="times" inputmode="numeric" placeholder="例如 6"><span>次</span></div>
+      <label for="each">每次兩個人平均花多少</label>
+      <div class="inp"><input id="each" inputmode="numeric" placeholder="例如 1200"><span>元</span></div>
+      <label for="year">一年的節日和禮物（選填）</label>
+      <p class="hint">生日、紀念日、情人節、聖誕節、旅行，整年大概加起來</p>
+      <div class="inp"><input id="year" inputmode="numeric" placeholder="例如 30000"><span>元／年</span></div>
+      <button class="btn btn-gold" id="calc" style="margin-top:20px">算出我們的約會預算</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">你們一個月的約會花費</span>
+      <div class="big" id="month"></div>
+      <div class="row"><span>平常約會</span><b id="normal"></b></div>
+      <div class="row"><span>節日和禮物（平均到每月）</span><b id="fest"></b></div>
+      <div class="row"><span>一年下來</span><b id="yearTotal"></b></div>
+      <div class="row"><span>佔兩人合計實領</span><b id="ratio"></b></div>
+      <div id="lv"></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">兩個人各出多少</span>
+      <p class="hint" style="margin-top:10px">兩種常見的分法，沒有對錯，挑你們都舒服的</p>
+      <p style="font-weight:700;margin-top:10px">平均分</p>
+      <div class="two"><div><small>你</small><b id="h1"></b></div><div><small>另一半</small><b id="h2"></b></div></div>
+      <p style="font-weight:700;margin-top:14px">照收入比例分</p>
+      <div class="two"><div><small>你</small><b id="p1"></b></div><div><small>另一半</small><b id="p2"></b></div></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">接下來可以先做的事</span>
+      <ul class="list" style="margin-top:12px" id="todo"></ul>
+    </div>
+
+    <div class="card cta">
+      <p>約會預算排好了，下一步是兩個人的存錢和目標。想聊聊兩個人的錢怎麼排？私訊我你們算出來的結果，我陪你一起看。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新試算</button>
+    </div>
+    <p class="note">本頁為一般理財觀念試算，以你填入的數字估算，結果僅供參考。佔收入幾成的分級是本頁的參考線，不是標準答案，每對情侶的狀況不同，可以依自己的固定支出和存錢目標調整。</p>
+  </section>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+["me", "you", "each", "year"].forEach((id) => $(id).addEventListener("input", (e) => {
+  const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : "";
+}));
+$("calc").onclick = () => {
+  const me = num("me"), you = num("you"), times = num("times"), each = num("each"), year = num("year");
+  if (!me || !you || !times || !each) { alert("請填兩個人的月實領、約會次數和每次花費"); return; }
+  const normal = times * each, fest = year / 12, month = normal + fest, inc = me + you, r = month / inc;
+  $("month").textContent = fmt(month);
+  $("normal").textContent = fmt(normal);
+  $("fest").textContent = fmt(fest);
+  $("yearTotal").textContent = fmt(month * 12);
+  $("ratio").textContent = (r * 100).toFixed(1) + "%";
+  const lv = r <= 0.05 ? ["g", `約會花費佔合計實領 ${(r * 100).toFixed(1)}%，很有餘裕。多出來的空間，可以存一筆兩個人的共同目標。`]
+    : r <= 0.1 ? ["y", `約會花費佔合計實領 ${(r * 100).toFixed(1)}%，還算剛好。記得先存再花，不要讓約會吃掉存錢的部分。`]
+    : ["r", `約會花費佔合計實領 ${(r * 100).toFixed(1)}%，偏高。可以先從頻率或每次的花費調整，例如一個月留幾次在家約會。`];
+  $("lv").innerHTML = `<div class="lv ${lv[0]}">${lv[1]}</div>`;
+  $("h1").textContent = fmt(month / 2); $("h2").textContent = fmt(month / 2);
+  $("p1").textContent = fmt(month * me / inc); $("p2").textContent = fmt(month * you / inc);
+  $("todo").innerHTML = [
+    `<b>開一個共同的約會帳戶</b>：每個月固定各轉一筆進去，約會從這裡付，就不用每次討論誰付。`,
+    `<b>節日先存</b>：一年的節日和禮物，平均每月先存 ${fmt(fest || 0)}，到了不會一次很痛。`,
+    `<b>先存再花</b>：兩個人的存錢和預備金先留好，剩下的再拿來約會。`,
+  ].map((x) => `<li>${x}</li>`).join("");
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>

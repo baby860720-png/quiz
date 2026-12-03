@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你們的金錢默契有幾分？｜Vincent 財商筆記</title>
+<meta name="description" content="8 題情侶金錢默契測驗：你先答，再把連結傳給另一半，看你們有幾題想的一樣。">
+<meta property="og:title" content="你們的金錢默契有幾分？">
+<meta property="og:description" content="8 題測驗，傳給另一半一起對答案｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.banner{background:#fbf0dc;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:16px}
+.score{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.1;color:#8a5a12;margin:6px 0}
+.score small{font-size:22px;color:var(--dim)}
+.diff{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px;font-size:15px}
+.diff .dq{font-weight:700;margin-bottom:6px}
+.diff .ans{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;color:var(--dim);margin-bottom:8px}
+.diff .ans b{color:var(--text);font-weight:500}
+.linkbox{word-break:break-all;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--dim);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜情侶金錢默契</div>
+      <h1>你們的<br>金錢默契<em>有幾分？</em></h1>
+      <p id="introText">8 題，憑直覺選。你先答完，再把連結傳給另一半，對方答完就會看到你們有幾題想的一樣、哪幾題值得聊一聊。</p>
+      <div class="meta">8 題・約 1 分鐘・不會收集你的資料</div>
+    </div>
+    <div class="banner hide" id="partnerBanner">另一半已經答完了，換你。答完就能看到你們的默契分數。</div>
+    <button class="btn btn-gold" id="start">開始測驗</button>
+    <p class="note">趣味測驗，不是感情或財務諮詢</p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="card">
+      <div class="qno" id="qno"></div>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+    </div>
+    <button class="btn btn-ghost hide" id="back">回上一題</button>
+  </section>
+
+  <section id="mine" class="hide">
+    <div class="card" id="mineCard"></div>
+    <div class="card">
+      <span class="rtag">下一步</span>
+      <p style="margin-top:12px;font-size:15px">把連結傳給另一半，對方答完就會看到你們的默契分數。</p>
+      <button class="btn btn-gold" id="share" style="margin-top:12px">傳給另一半</button>
+      <div class="linkbox" id="link"></div>
+    </div>
+  </section>
+
+  <section id="compare" class="hide">
+    <div class="card" id="cmpCard"></div>
+    <div class="card" id="diffCard"></div>
+  </section>
+
+  <section id="end" class="hide">
+    <div class="card cta">
+      <p>默契不是每題都一樣，是不一樣的地方有說開。想聊聊兩個人的錢怎麼排比較舒服？私訊我你們的分數，我陪你們一起看。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新測一次</button>
+    </div>
+    <p class="note">趣味測驗，不是感情或財務諮詢<br>答案只存在連結裡，這個網頁不會收集或送出任何資料</p>
+  </section>
+
+</div>
+<script>
+const QS = [
+  { q: "發薪日，你第一件事通常是？", o: ["先存一筆起來", "先把帳單繳完", "先犒賞自己一下"] },
+  { q: "兩個人出去吃飯，你比較習慣？", o: ["當次分攤", "輪流請客", "從共同的約會預算付"] },
+  { q: "看到一個 5,000 元想買的東西，你會？", o: ["想一個禮拜再決定", "跟另一半說一聲再買", "喜歡就買"] },
+  { q: "存錢，你最先想到的是？", o: ["安全感，有一筆備用", "一起的目標，像旅行、買房", "讓生活過得好一點"] },
+  { q: "收到一筆意外的獎金，你會？", o: ["大部分存起來", "一半存、一半花", "安排一趟旅行或犒賞"] },
+  { q: "另一半想換一支新手機，你的第一個反應？", o: ["先問現在那支還能用嗎", "預算夠就換", "支持，喜歡就好"] },
+  { q: "聊到錢，你比較像？", o: ["主動拿出來講清楚", "有需要時再聊", "能不聊就不聊"] },
+  { q: "未來 5 年，你最想一起完成的是？", o: ["存到一筆緊急預備金", "一起買房或換房", "一起去更多地方"] },
+];
+const TALK = [
+  "薪水進來的順序，可以聊聊「先存多少、先花多少」，兩個人不一定要一樣，但要知道對方的習慣。",
+  "怎麼付沒有標準答案，可以試試看一起訂一個每月的約會預算。",
+  "大一點的花費，可以約定一個金額，超過就先跟對方說一聲。",
+  "存錢的理由不同很正常，可以各留一筆自己的，再存一筆共同的。",
+  "意外的錢最容易花掉，可以先講好「意外收入的分法」。",
+  "對花錢的感覺不同，聊的時候先問「你為什麼想要」，比較不會吵起來。",
+  "一個想講清楚、一個不想聊，可以固定一個月聊一次，時間到了再聊就好。",
+  "目標不同不衝突，可以排先後順序，一個一個完成。",
+];
+const TYPES = [
+  { name: "穩穩存型", body: "你習慣先把錢留下來，心裡才踏實。", tip: "存錢很棒，也記得留一筆讓兩個人一起享受的錢，生活才不會只剩省。" },
+  { name: "一起商量型", body: "你在乎的是兩個人有共識，錢怎麼用都可以談。", tip: "商量很重要，也可以把常聊的事訂成規則，例如約會預算，就不用每次重新討論。" },
+  { name: "享受當下型", body: "你覺得錢是拿來讓生活變好的，喜歡和另一半一起體驗。", tip: "享受之前，先存好一筆備用金，會玩得更安心。" },
+];
+const $ = (id) => document.getElementById(id);
+const show = (...ids) => ["intro", "quiz", "mine", "compare", "end"].forEach((s) => $(s).classList.toggle("hide", !ids.includes(s)));
+const L = "ABC";
+const params = new URLSearchParams(location.search);
+const partner = (params.get("a") || "").toUpperCase();
+const hasPartner = /^[ABC]{8}$/.test(partner);
+let ans = [], i = 0;
+
+if (hasPartner) $("partnerBanner").classList.remove("hide");
+
+function render() {
+  $("bar").style.width = (i / QS.length * 100) + "%";
+  $("qno").textContent = `第 ${i + 1} 題／共 ${QS.length} 題`;
+  $("q").textContent = QS[i].q;
+  $("opts").innerHTML = "";
+  QS[i].o.forEach((t, k) => {
+    const b = document.createElement("button"); b.className = "opt" + (ans[i] === L[k] ? " on" : "");
+    b.textContent = `${L[k]}　${t}`;
+    b.onclick = () => { ans[i] = L[k]; i++; i < QS.length ? render() : finish(); };
+    $("opts").appendChild(b);
+  });
+  $("back").classList.toggle("hide", i === 0);
+}
+function typeOf(a) {
+  const c = [0, 0, 0]; a.forEach((x) => c[L.indexOf(x)]++);
+  return TYPES[c.indexOf(Math.max(...c))];
+}
+function finish() {
+  window.scrollTo(0, 0);
+  const me = ans.join(""), t = typeOf(ans);
+  if (!hasPartner) {
+    const url = location.origin + location.pathname + "?a=" + me;
+    $("mineCard").innerHTML = `<span class="rtag">你的金錢相處風格</span><div class="rtitle">${t.name}</div><p class="rbody">${t.body}</p><div class="tip"><b>可以留意：</b>${t.tip}</div>`;
+    $("link").textContent = url;
+    $("share").onclick = async () => {
+      const text = "我做完了金錢默契測驗，換你答，看我們有幾題一樣：";
+      try { if (navigator.share) { await navigator.share({ title: "你們的金錢默契有幾分？", text, url }); return; } } catch (e) { return; }
+      try { await navigator.clipboard.writeText(text + url); $("share").textContent = "已複製連結 ✓ 貼給另一半"; }
+      catch (e) { $("share").textContent = "請長按下面的連結複製"; }
+    };
+    show("mine", "end");
+    return;
+  }
+  const same = ans.filter((x, k) => x === partner[k]).length;
+  const level = same >= 7 ? ["默契滿分", "你們對錢的想法幾乎一樣，很少會為了錢卡住。記得把這份默契寫成具體的目標，一起往前走。"]
+    : same >= 4 ? ["大方向一致", "大部分想法一樣，有幾題不同。不同的地方不是問題，聊開了就會變成你們的規則。"]
+    : ["互補型", "你們對錢的習慣很不一樣，剛好可以互補。重點是把不同的地方說開，不要讓它悶著。"];
+  const pt = typeOf(partner.split(""));
+  $("cmpCard").innerHTML = `<span class="rtag">你們的金錢默契</span><div class="score">${same}<small> / 8 題一樣</small></div><div class="rtitle" style="margin-top:4px">${level[0]}</div><p class="rbody">${level[1]}</p><div class="tip"><b>你是</b>${t.name}<br><b>另一半是</b>${pt.name}</div>`;
+  const diffs = QS.map((q, k) => ({ q, k })).filter(({ k }) => ans[k] !== partner[k]);
+  $("diffCard").innerHTML = diffs.length
+    ? `<span class="rtag">值得聊一聊的 ${diffs.length} 題</span>` + diffs.map(({ q, k }) =>
+      `<div class="diff"><div class="dq">${k + 1}. ${q.q}</div><div class="ans"><span>你</span><b>${q.o[L.indexOf(ans[k])]}</b><span>另一半</span><b>${q.o[L.indexOf(partner[k])]}</b></div><div class="tip">${TALK[k]}</div></div>`).join("")
+    : `<span class="rtag">8 題全部一樣</span><p class="rbody" style="margin-top:12px">很少見。下一步可以一起訂一個共同目標，例如一年後要存到多少、要去哪裡旅行。</p>`;
+  show("compare", "end");
+}
+$("start").onclick = () => { ans = []; i = 0; show("quiz"); render(); window.scrollTo(0, 0); };
+$("back").onclick = () => { if (i > 0) { i--; render(); } };
+$("again").onclick = () => { location.href = location.pathname; };
+</script>
+</body>
+</html>

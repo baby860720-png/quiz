@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全感完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="憑直覺推開一扇門：木門、藍色的門、玻璃門、拱門，看你最想要的是哪一種安全感。">
+<meta property="og:title" content="憑直覺推開一扇門，看出你最想要的安全感">
+<meta property="og:description" content="選一扇門，看你最想要的安全感完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">門測的是你最在意的那一種安全感。你跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢潛意識類型。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>安全感不是存款數字給的，是你清楚自己的錢怎麼安排。想知道你可以先從哪裡開始？私訊我你推開的那扇門，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你最想要的<br>是哪一種<em>安全感</em>？",
+  lead: "每個人推開的門不一樣，心裡缺的那一塊也不一樣。點你在貼文裡選的那一扇門，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或財務診斷<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "1", name: "木門", type: "照顧家人的安全感", look: "你努力，大多是為了家人。爸媽、伴侶、小孩的需要，你總是先想到，也習慣自己扛下來。", blind: "一直照顧別人，常常把自己排在最後。哪天你自己需要用錢、需要休息，反而沒有底氣。", try: "把每個月給家裡的錢，和你自己的預備金分成兩個帳戶。照顧家人之前，先替自己留一筆，金額不用大，重點是先有。"},
+    {k: "2", name: "藍色的門", type: "時間自由的安全感", look: "你想要的不只是錢，是時間。能自己決定什麼時候休息、做什麼事，對你來說比加薪更重要。", blind: "想要自由，但手上的錢撐不了幾個月，真的想休息、想轉職的時候，反而不敢動。", try: "算一次：如果停下來半年，生活費需要多少？把這個數字當成你的「自由基金」目標，準備好緩衝，才有說走就走的底氣。"},
+    {k: "3", name: "玻璃門", type: "一切看清楚的安全感", look: "你要看清楚才安心。收入多少、花了多少、還欠多少，搞不清楚的時候，你會一直放在心上。", blind: "想看清楚，卻常常因為帳太亂、太多筆，乾脆不看。越不看，越焦慮。", try: "把這個月的收入、每一筆帳單、還款日期排在同一張表上。不用完美，排出來就會知道哪一週最吃緊、哪裡可以先調整。"},
+    {k: "4", name: "拱門", type: "有個家的安全感", look: "你想要住得安穩，一個屬於自己、不用擔心被趕走的地方，是你心裡很重要的一件事。", blind: "想要有個家，可能一口氣把太多錢壓在房子上，每個月的居住支出壓得喘不過氣。", try: "不管租或買，先算每月能負擔多少居住支出：租金或房貸，加上管理費、修繕。家是讓你安心的，不是讓你喘不過氣的。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你最想要的是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>要留意的盲點</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "1234".indexOf(q); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

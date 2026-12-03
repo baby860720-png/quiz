@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花錢人格完整解析｜Vincent 財商筆記</title>
+<meta name="description" content="憑直覺選一個放錢的地方：保險箱、透明存錢筒、小零錢包、分格收納盒，看你的花錢習慣和可以留意的地方。">
+<meta property="og:title" content="一眼看出你是哪一種花錢人格">
+<meta property="og:description" content="選一個放錢的地方，看你的花錢習慣完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">放錢的地方，看的是你跟錢相處的習慣。你跟錢的關係，還藏著更深的習慣：花錢、存錢、照顧別人、怕不夠。用 10 題測出你的金錢潛意識類型。</p>
+    <a class="btn btn-gold" href="../money-mind/">測我的金錢潛意識</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>存錢和享受不是二選一，差別在順序。想知道你的錢可以怎麼排？私訊我你選的字母，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "你是哪一種<br><em>花錢人格</em>？",
+  lead: "有人存得很安心，有人花得很快樂，每一種習慣都有它的好，也有可以留意的地方。點你在貼文裡選的那一個，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或財務診斷<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "A", name: "保險箱", type: "重視備用金型", look: "手上有一筆備用金，你才覺得踏實。遇到臨時開銷不慌，是你最大的優點。", blind: "存得很好，卻常常捨不得花在自己身上。錢一直放著，也要留意物價上漲，購買力會慢慢變少。", try: "看看這個月能留多少預算給自己，就算只有 1,000 元也好，花在自己身上不用有罪惡感。"},
+    {k: "B", name: "透明存錢筒", type: "重視進度型", look: "看得見自己離存錢目標更近，你就更有動力。記帳、看存款對你來說是一種成就感。", blind: "很在意數字的變化，數字一變少，心情就跟著受影響。", try: "挑一個固定的時間，例如每月發薪日，回顧一次存錢目標的進度，平常不用一直盯著看。"},
+    {k: "C", name: "小零錢包", type: "重視當下型", look: "你願意替日常的小樂趣花錢，一杯好喝的咖啡、一頓想吃的晚餐，讓生活有溫度。", blind: "小錢一筆一筆很難察覺，月底回頭看，常常比想像中多。", try: "薪水進來時，先確定這個月要存下多少，再安排日常享受的預算，享受起來更安心。"},
+    {k: "D", name: "分格收納盒", type: "預算分配型", look: "每一筆錢都有自己的位置，生活費、儲蓄、娛樂分得清清楚楚，你很少為錢手忙腳亂。", blind: "每一格都排滿的時候，臨時多一筆支出，整個計畫就得重排。", try: "在預算裡多留一格「彈性金」，臨時支出先從這裡出，不用整個計畫重新來過。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>可以留意的地方</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "ABCD".indexOf(q.toUpperCase()); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

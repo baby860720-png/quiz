@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 薪資單試算｜Vincent 財商筆記</title>
+<meta name="description" content="明年基本工資 30,900、勞保費率 13%，輸入月薪算出勞保多扣多少、實領差多少。">
+<meta property="og:title" content="2027 薪資單試算">
+<meta property="og:description" content="明年實領多多少？30 秒算出來｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.jump{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0 6px}
+.jump .box{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card2)}
+.jump .box small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.jump .box b{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.jump .box.after{border-color:#c0392b;background:#fdecea}
+.jump .arrow{font-size:22px;color:var(--dim)}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}.big.flat{color:#b07a1e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜2027 新制</div>
+      <h1>2027 <em>薪資單</em>試算</h1>
+      <p>明年 1/1 起，基本工資調到 30,900、勞保費率調到 13%。輸入你的月薪，看勞保多扣多少、實領大概差多少。</p>
+      <div class="meta">約 30 秒・不會收集你的資料</div>
+    </div>
+    <div class="card">
+      <div class="qno">開始試算</div>
+      <label for="pay">你的月薪（稅前、含固定津貼）</label>
+      <p class="hint">薪資單上「應發」的部分，不是實領</p>
+      <div class="inp"><input id="pay" inputmode="numeric" placeholder="例如 36000"><span>元／月</span></div>
+      <label>健保眷屬人數</label>
+      <p class="hint">掛在你名下一起繳健保的家人，最多算 3 口</p>
+      <div class="seg" id="dep"><button data-v="0" class="on">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+      <button class="btn btn-gold" id="calc" style="margin-top:20px">算出我的 2027 薪資單</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">每月實領的變化（估算）</span>
+      <div class="big" id="diff"></div>
+      <p class="hint" id="diffNote" style="margin-top:6px"></p>
+      <div class="jump"><div class="box"><small>2026 實領約</small><b id="t26"></b></div><div class="arrow">→</div><div class="box"><small>2027 實領約</small><b id="t27"></b></div></div>
+    </div>
+    <div class="card">
+      <span class="rtag">逐項對照</span>
+      <div class="row"><span>月薪</span><b id="w"></b></div>
+      <div class="row"><span>勞保投保級距</span><b id="g"></b></div>
+      <div class="row"><span>勞保自付</span><b id="l"></b></div>
+      <div class="row"><span>健保自付（預估）</span><b id="h"></b></div>
+      <div id="lv"></div>
+    </div>
+    <div class="card">
+      <span class="rtag">1 月領薪水，先對這 3 件事</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>本薪有沒有調</b>：領基本工資的人，1 月起應該是 30,900 以上。沒調先問人資，或打勞動部 1955 專線。</li>
+        <li><b>勞保級距對不對</b>：級距要照實際薪資投保，少報會影響以後的勞保給付。</li>
+        <li><b>實領差多少</b>：把 12 月和 1 月的薪資單放在一起看，知道每一筆錢扣去哪裡。</li>
+      </ul>
+    </div>
+    <div class="card cta">
+      <p>多扣幾十塊不多，但物價每年都在漲。想看看你的薪水這兩年有沒有跑贏物價？</p>
+      <a class="btn btn-gold" href="../salary/">算我的薪資購買力</a>
+      <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent 聊聊</a>
+      <button class="btn btn-ghost" id="again">重新試算</button>
+    </div>
+    <p class="note">本頁依勞動部公告之 2027 最低工資（月薪 30,900 元）與勞保局 116 年投保薪資分級表（費率 13%，含就業保險 1%，勞工負擔 20%）估算。健保費率以 5.17%、勞工負擔 30% 計算，2027 健保級距尚未正式公告，以月薪近似，會與實際級距有小差距。未計勞退自提、所得稅、福委會等其他扣款；部分工時另有級距，不適用本頁。實際金額以薪資單與勞保局、健保署公告為準。</p>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+const r = (x) => Math.floor(x + 0.5);
+const G26 = [29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800];
+const G27 = [30900,31800,33300,34800,36300,38200,40100,42000,43900,45800];
+const grade = (G, w) => G.find((g) => g >= w) || G[G.length - 1];
+const lab = (g, rate) => r(g * (rate - 0.01) * 0.2) + r(g * 0.01 * 0.2);
+const hi = (w, min, dep) => r(Math.max(w, min) * 0.0517 * 0.3) * (1 + dep);
+let dep = 0;
+document.querySelectorAll("#dep button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#dep button").forEach((x) => x.classList.remove("on")); b.classList.add("on"); dep = +b.dataset.v;
+});
+$("pay").addEventListener("input", (e) => { const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : ""; });
+$("calc").onclick = () => {
+  const w = +String($("pay").value).replace(/[^\d]/g, "");
+  if (!w || w < 20000) { alert("請輸入全職的月薪，例如 36000"); return; }
+  const w26 = Math.max(w, 29500), w27 = Math.max(w, 30900);
+  const g26 = grade(G26, w26), g27 = grade(G27, w27);
+  const l26 = lab(g26, 0.125), l27 = lab(g27, 0.13);
+  const h26 = hi(w26, 29500, dep), h27 = hi(w27, 30900, dep);
+  const t26 = w26 - l26 - h26, t27 = w27 - l27 - h27, d = t27 - t26;
+  $("t26").textContent = fmt(t26); $("t27").textContent = fmt(t27);
+  $("diff").textContent = (d >= 0 ? "+" : "−") + fmt(Math.abs(d));
+  $("diff").className = "big " + (d > 0 ? "up" : d < 0 ? "down" : "flat");
+  $("diffNote").textContent = w < 30900 ? "以你的月薪會被調到基本工資 30,900 元來算" : "月薪不變，只看勞健保的變化";
+  $("w").textContent = fmt(w26) + " → " + fmt(w27);
+  $("g").textContent = g26.toLocaleString() + " → " + g27.toLocaleString();
+  $("l").textContent = fmt(l26) + " → " + fmt(l27);
+  $("h").textContent = fmt(h26) + " → " + fmt(h27);
+  const msg = w < 30900 ? ["g", `加薪 ${fmt(w27 - w26)}，扣完勞健保，實領約多 ${fmt(d)}。1 月薪資單記得確認有沒有照新的基本工資算。`]
+    : ["y", `勞保費率調高，你每月勞保約多扣 ${fmt(l27 - l26)}，一年約 ${fmt((l27 - l26) * 12)}。金額不大，但加上物價上漲，沒加薪就等於實質變少。`];
+  $("lv").innerHTML = `<div class="lv ${msg[0]}">${msg[1]}</div>`;
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>

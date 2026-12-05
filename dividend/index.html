@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>領股息前的 3 個檢查｜Vincent 財商筆記</title>
+<meta name="description" content="輸入股數和配息，算出實領股息、二代健保補充保費，再看股價跌多少就把股息吃掉。">
+<meta property="og:title" content="領股息前的 3 個檢查">
+<meta property="og:description" content="實領多少、二代健保扣多少、跌多少就白領｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bank .inp input{width:100%}
+.bank .inp span{font-size:13px}
+.bank{min-width:0;border:1px solid var(--line);border-radius:14px;padding:4px 10px 12px;background:var(--card2)}
+.bank h3{font-family:var(--serif);font-size:18px;margin:10px 0 0}
+.bank label{font-size:14px;margin:10px 0 4px}
+.bank .inp input{font-size:16px;padding:10px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:13.5px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td b{font-family:var(--serif);font-size:17px}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+.big{font-family:var(--serif);font-size:30px;color:#8a5a12}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜股息試算</div>
+    <h1>領股息前的<br><em>3 個檢查</em></h1>
+    <p>配息新聞一出來，很多人想趕在最後買進日前上車。先花 1 分鐘算清楚：你實際領多少、要不要扣二代健保、股價跌多少，這筆股息就白領了。</p>
+    <div class="meta">約 1 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">輸入你的條件</div>
+    <label for="price">買進價格（每股）</label>
+    <div class="inp"><input id="price" inputmode="decimal" value="2300"><span>元</span></div>
+    <label for="shares">持有張數</label>
+    <p class="hint">1 張＝1,000 股；零股可以填小數，例如 0.1 張＝100 股。</p>
+    <div class="inp"><input id="shares" inputmode="decimal" value="1"><span>張</span></div>
+    <label for="div">這次每股配息</label>
+    <div class="inp"><input id="div" inputmode="decimal" value="7"><span>元</span></div>
+    <label for="times">一年配幾次</label>
+    <p class="hint">季配息填 4、半年配填 2、年配填 1。</p>
+    <div class="inp"><input id="times" inputmode="numeric" value="4"><span>次</span></div>
+    <p class="hint" style="margin-top:10px">預設數字只是舉例（台積電 12/10 除息配 7 元，12/3 收盤約 2,315 元），請換成你自己的。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">檢查 1｜你實際領多少</span>
+    <table>
+      <tr><td>投入金額</td><td><b id="cost">-</b></td></tr>
+      <tr><td>這次股息</td><td><b id="gross">-</b></td></tr>
+      <tr><td>二代健保補充保費</td><td id="nhi">-</td></tr>
+      <tr><td>匯費（多數券商 10 元）</td><td>10</td></tr>
+      <tr><td>實際入帳</td><td><b id="net">-</b></td></tr>
+    </table>
+    <div id="nhimsg"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">檢查 2｜殖利率有多少</span>
+    <p style="margin-top:12px">這次股息占投入金額 <b class="big" id="y1">-</b></p>
+    <p>如果一年都配一樣多，一年大約 <b class="big" id="y4">-</b></p>
+    <p class="hint">未來配息金額不一定一樣，以公司公告為準。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">檢查 3｜跌多少就白領</span>
+    <p style="margin-top:12px">股價只要跌 <b class="big" id="drop">-</b>（每股約 <b id="dropp">-</b> 元），這次領到的股息就被吃掉了。</p>
+    <div class="lv y">除息那天，股價會先扣掉配息金額。股價要漲回除息前的價格（填息），這筆股息才算真的多賺到。</div>
+    <h3 class="s">追進去之前，先問自己</h3>
+    <ol class="list">
+      <li>這筆錢<b>多久內要用</b>？一年內要用的錢，不適合放在會上下波動的股票。</li>
+      <li>股價跌 10%，你<b>睡得著嗎</b>？會半夜爬起來看盤，代表部位可能太重。</li>
+      <li>你看重的是<b>公司本身</b>，還是只想領這次股息？</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <span class="rtag">報稅提醒</span>
+    <p style="margin-top:12px;font-size:15px">股利要算進當年度所得。申報時可以二選一：① 併入綜合所得，股利的 8.5% 可以抵減稅額（每戶上限 8 萬元）；② 股利單獨按 28% 分開計稅。收入不高的人，通常選 ① 比較划算，報稅時系統會幫你試算。</p>
+  </div>
+
+  <div class="card cta">
+    <p>領股息之前，更重要的是這筆錢該不該放進股市。如果你想知道自己的錢怎麼分，大跌時才不用被迫賣掉，私訊我，我陪你一起看。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+
+  <p class="note">本頁為簡化試算，結果僅供參考，不是個股或投資建議。二代健保補充保費以單次給付計算，實際扣費、匯費與稅務依法規、券商與個人狀況為準。股價會波動，過去配息與填息紀錄不代表未來。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+const pct=x=>(x*100).toFixed(2)+'%';
+function calc(){
+  const p=n('price'),sh=n('shares')*1000,d=n('div'),t=n('times')||1;
+  if(!(p>0&&sh>0))return;
+  const cost=p*sh,g=d*sh,nhi=g>=20000?Math.round(g*0.0211):0,net=Math.max(g-nhi-10,0);
+  $('cost').textContent=fmt(cost);$('gross').textContent=fmt(g);$('nhi').textContent=nhi?fmt(nhi):'不用扣';$('net').textContent=fmt(net);
+  $('nhimsg').innerHTML=nhi?`<div class="lv g">這次單筆股息超過 2 萬元，會先扣 2.11% 二代健保補充保費，約 <b>${fmt(nhi)}</b> 元。</div>`:`<div class="lv g">單筆股息未滿 2 萬元，不用扣二代健保補充保費。</div>`;
+  $('y1').textContent=pct(g/cost);$('y4').textContent=pct(g*t/cost);
+  $('drop').textContent=pct(net/cost);$('dropp').textContent=(net/sh).toFixed(1);
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

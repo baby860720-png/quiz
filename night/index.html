@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股半夜投資性格解析｜Vincent 財商筆記</title>
+<meta name="description" content="美股開到半夜，凌晨 3 點你在做什麼？選一個，看你的投資性格和可以留意的地方。">
+<meta property="og:title" content="美股開到半夜，你是哪一種投資人">
+<meta property="og:description" content="憑直覺選一個，看你的投資性格完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">睡不睡得著，常常不是看你選了什麼股票，而是那筆錢「跌了要不要賣」。用這張表把你的錢分成 3 層，看看大跌時哪些錢可以不用動。</p>
+    <a class="btn btn-gold" href="../hold/">打開大跌也不用賣的資金分配表</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>美股開得再久，睡得著才重要。想知道你的錢怎麼放才安心？私訊我你選的字母，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "美股開到半夜<br>你是<em>哪一種投資人</em>？",
+  lead: "美股一天開 23 小時，有人半夜盯盤，有人照睡不誤。每一種習慣都有它的好，也有可以留意的地方。點你在貼文裡選的那一個，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或投資建議<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "A", name: "亮著的手機", type: "重視即時型", look: "市場一有變化，你就想第一個知道。你對消息很敏感，也願意花時間研究，這是很多人做不到的投入。", blind: "盯盤的時間變長，不代表判斷變準。半夜看到大跌，最容易在情緒最差的時候做決定，睡眠也跟著被賠進去。", try: "替自己定一個「看盤時段」，例如每天晚上固定 15 分鐘，其他時間把看盤 App 移出主畫面。"},
+    {k: "B", name: "設好的鬧鐘", type: "重視規則型", look: "你習慣先想好什麼情況買、什麼情況賣，設好就去睡。市場怎麼動，你都有一套自己的規則可以依循。", blind: "規則是過去的你訂的，生活變了（換工作、要買房、家裡多一個人），規則也要跟著調整。", try: "把你的規則寫下來，每半年拿出來看一次：這些錢的用途，還跟當初一樣嗎？"},
+    {k: "C", name: "柔軟的枕頭", type: "重視生活型", look: "投資是為了讓生活更好，不是讓它佔走你的睡眠。你不太被短期漲跌影響，這份穩定很難得。", blind: "不常看沒關係，但完全不看，可能連配置早就偏掉都不知道。", try: "一年挑一個固定的日子（例如生日或年底），把所有帳戶看一次，確認每筆錢放的位置還合理。"},
+    {k: "D", name: "一杯熱咖啡", type: "重視結果型", look: "早上起床，第一件事就是看昨晚漲跌。你很在乎投資的成果，也會從結果裡反省、調整。", blind: "一早的數字容易牽動整天心情。漲了覺得自己很厲害，跌了就懷疑自己，情緒會跟著帳面起伏。", try: "先分清楚哪筆錢是「跌了也不用賣」的錢，只有那筆拿去投資，早上看到綠色也比較睡得著、吃得下。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>可以留意的地方</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "ABCD".indexOf(q.toUpperCase()); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

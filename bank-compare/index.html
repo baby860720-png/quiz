@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房貸比價試算｜Vincent 財商筆記</title>
+<meta name="description" content="利率最低不一定最划算。輸入兩家銀行的利率、開辦費、帳管費，用同樣的金額和年限，算出月付和總成本差多少。">
+<meta property="og:title" content="房貸比價試算：兩家銀行一起算">
+<meta property="og:description" content="別只看表面利率，把開辦費、帳管費、綁約期一起算進去｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bank .inp input{width:100%}
+.bank .inp span{font-size:13px}
+.bank{min-width:0;border:1px solid var(--line);border-radius:14px;padding:4px 10px 12px;background:var(--card2)}
+.bank h3{font-family:var(--serif);font-size:18px;margin:10px 0 0}
+.bank label{font-size:14px;margin:10px 0 4px}
+.bank .inp input{font-size:16px;padding:10px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:13.5px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td b{font-family:var(--serif);font-size:17px}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜房貸比價</div>
+    <h1>房貸<br><em>比價試算</em></h1>
+    <p>利率越高，比價越重要。但利率最低的那家，不一定最划算。把兩家銀行的報價放進來，用同樣的金額和年限，一起算月付和總成本。</p>
+    <div class="meta">約 2 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 1 步｜貸款條件</div>
+    <label for="amt">貸款金額</label>
+    <div class="inp"><input id="amt" inputmode="decimal" value="800"><span>萬元</span></div>
+    <label for="yrs">貸款年限</label>
+    <div class="inp"><input id="yrs" inputmode="numeric" value="30"><span>年</span></div>
+    <label for="hold">你打算繳幾年後可能轉貸或賣房？</label>
+    <p class="hint">不確定就先填 3。綁約期內轉貸或提前還款，可能要付違約金。</p>
+    <div class="inp"><input id="hold" inputmode="numeric" value="3"><span>年</span></div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 2 步｜兩家銀行的報價</div>
+    <p class="hint" style="margin-top:6px">利率填「全期平均」比較準；有分段利率的，先填前兩年的利率也可以，記得問清楚之後怎麼調。</p>
+    <div class="two">
+      <div class="bank">
+        <h3>銀行 A</h3>
+        <label for="ra">年利率</label><div class="inp"><input id="ra" inputmode="decimal" value="2.95"><span>%</span></div>
+        <label for="fa">開辦費＋帳管費</label><div class="inp"><input id="fa" inputmode="numeric" value="5000"><span>元</span></div>
+        <label for="la">綁約期</label><div class="inp"><input id="la" inputmode="numeric" value="3"><span>年</span></div>
+        <label for="pa">提前清償違約金</label><div class="inp"><input id="pa" inputmode="decimal" value="1"><span>%</span></div>
+      </div>
+      <div class="bank">
+        <h3>銀行 B</h3>
+        <label for="rb">年利率</label><div class="inp"><input id="rb" inputmode="decimal" value="2.85"><span>%</span></div>
+        <label for="fb">開辦費＋帳管費</label><div class="inp"><input id="fb" inputmode="numeric" value="25000"><span>元</span></div>
+        <label for="lb">綁約期</label><div class="inp"><input id="lb" inputmode="numeric" value="5"><span>年</span></div>
+        <label for="pb">提前清償違約金</label><div class="inp"><input id="pb" inputmode="decimal" value="1"><span>%</span></div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">預設數字只是舉例，請換成你拿到的報價。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">試算結果</span>
+    <table>
+      <tr><th></th><th>銀行 A</th><th>銀行 B</th></tr>
+      <tr><td>每月月付</td><td><b id="ma">-</b></td><td><b id="mb">-</b></td></tr>
+      <tr><td>繳滿全期總利息</td><td id="ia">-</td><td id="ib">-</td></tr>
+      <tr><td>全期總成本<br><small style="color:var(--dim)">利息＋開辦帳管費</small></td><td><b id="ta">-</b></td><td><b id="tb">-</b></td></tr>
+      <tr><td id="hlabel">繳 5 年就轉貸的成本<br><small style="color:var(--dim)">這段利息＋費用＋違約金</small></td><td><b id="ha">-</b></td><td><b id="hb">-</b></td></tr>
+    </table>
+    <div id="verdict"></div>
+    <h3 class="s">利率每差 0.1%，差多少？</h3>
+    <p id="tenth" style="font-size:15px"></p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 3 步｜去銀行前</span>
+    <h3 class="s">拿至少兩家報價，每家都問這 5 題</h3>
+    <ol class="list">
+      <li>利率是<b>一段式還是分段式</b>？之後怎麼調、跟什麼指標連動？</li>
+      <li><b>開辦費、帳管費、設定費</b>，總共要付多少？</li>
+      <li><b>綁約期幾年</b>？提前還款或轉貸，違約金怎麼算？</li>
+      <li>有沒有要<b>搭配薪轉、保險、信用卡</b>才給的利率？沒搭配是多少？</li>
+      <li>以我的條件，<b>大概能貸幾成、多久撥款</b>？</li>
+    </ol>
+    <div class="copy" id="ask">您好，我想比較房貸條件，想請教：
+1. 利率是一段式還是分段式？之後怎麼調？
+2. 開辦費、帳管費、設定費總共多少？
+3. 綁約期幾年？提前還款或轉貸的違約金怎麼算？
+4. 這個利率需要搭配薪轉、保險或信用卡嗎？沒搭配是多少？
+5. 以我的條件大概能貸幾成、多久撥款？</div>
+    <button class="btn btn-ghost" id="copyask">複製這段問題</button>
+  </div>
+
+  <div class="card cta">
+    <p>同樣的收入和房子，不同銀行給的利率、成數、費用可能差很多。如果你手上有兩家以上的報價，不知道怎麼比，私訊我，我陪你一起看。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+
+  <p class="note">本頁以本息平均攤還、利率全期不變試算，結果僅供參考；實際利率、費用、綁約與違約金條件，依各銀行規定與個人審核結果為準。分段式或機動利率會隨指標調整，實際月付可能不同。貸款有利息成本，請依自身還款能力審慎評估。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+function pmt(P,r,N){const i=r/100/12;return i===0?P/N:P*i/(1-Math.pow(1+i,-N))}
+function bal(P,r,N,k){const i=r/100/12;if(i===0)return P*(1-k/N);const m=pmt(P,r,N);return P*Math.pow(1+i,k)-m*(Math.pow(1+i,k)-1)/i}
+function calc(){
+  const P=n('amt')*10000,Y=n('yrs'),N=Math.round(Y*12),H=Math.min(n('hold'),Y),K=Math.round(H*12);
+  if(!(P>0&&N>0)){return}
+  const bank=(r,f,l,p)=>{const m=pmt(P,r,N),int=m*N-P,b=bal(P,r,N,K),paidInt=m*K-(P-b),pen=(H<l&&b>0)?b*p/100:0;return{m,int,tot:int+f,hold:paidInt+f+pen,pen}};
+  const A=bank(n('ra'),n('fa'),n('la'),n('pa')),B=bank(n('rb'),n('fb'),n('lb'),n('pb'));
+  $('ma').textContent=fmt(A.m);$('mb').textContent=fmt(B.m);
+  $('ia').textContent=fmt(A.int);$('ib').textContent=fmt(B.int);
+  $('ta').textContent=fmt(A.tot);$('tb').textContent=fmt(B.tot);
+  $('ha').textContent=fmt(A.hold);$('hb').textContent=fmt(B.hold);
+  $('hlabel').innerHTML=`繳 ${H} 年就轉貸的成本<br><small style="color:var(--dim)">這段利息＋費用＋違約金</small>`;
+  const dT=A.tot-B.tot,dH=A.hold-B.hold,w=x=>x>0?'銀行 B':'銀行 A';
+  let msg=`<div class="lv y">繳滿 ${Y} 年：<b>${w(dT)}</b> 總成本少約 <b>${fmt(Math.abs(dT))}</b> 元。<br>繳 ${H} 年就轉貸或賣房：<b>${w(dH)}</b> 少約 <b>${fmt(Math.abs(dH))}</b> 元。</div>`;
+  if((dT>0)!==(dH>0)&&Math.abs(dT)>0&&Math.abs(dH)>0){msg+=`<div class="lv g">兩個答案不一樣：<b>你打算繳多久</b>，決定哪一家比較划算。利率低但費用高、綁約長的方案，要繳得夠久才划得來。</div>`}
+  if(A.pen>0||B.pen>0){msg+=`<div class="lv g">你填的轉貸時間還在綁約期內，上面已經把違約金算進去了。</div>`}
+  $('verdict').innerHTML=msg;
+  const m1=pmt(P,n('ra'),N),m2=pmt(P,n('ra')+0.1,N);
+  $('tenth').innerHTML=`以銀行 A 的條件，利率多 0.1%，每月多繳約 <b>${fmt(m2-m1)}</b> 元，繳滿 ${Y} 年多繳約 <b>${fmt((m2-m1)*N)}</b> 元。`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+$('copyask').onclick=async()=>{try{await navigator.clipboard.writeText($('ask').innerText);$('copyask').textContent='已複製'}catch(e){$('copyask').textContent='請長按上面文字複製'}};
+</script>
+</body>
+</html>

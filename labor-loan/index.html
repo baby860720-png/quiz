@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勞保紓困貸款懶人包｜Vincent 財商筆記</title>
+<meta name="description" content="勞保紓困貸款 12/18 開辦：資格自我檢查、申請日期與管道、還款試算、沒還清會怎樣，一頁看完。">
+<meta property="og:title" content="勞保紓困貸款懶人包">
+<meta property="og:description" content="資格、日期、還款試算一次看｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.jump{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0 6px}
+.jump .box{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card2)}
+.jump .box small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.jump .box b{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.jump .box.after{border-color:#c0392b;background:#fdecea}
+.jump .arrow{font-size:22px;color:var(--dim)}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}.big.flat{color:#b07a1e}
+
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck i{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;margin-top:2px}
+.ck.on i{background:#2e7d32;border-color:#2e7d32}
+.ck b{display:block;font-size:16px;margin-bottom:4px}
+.ck p{font-size:14.5px;color:var(--dim);line-height:1.7;margin:0}
+.prog{font-family:var(--serif);font-size:20px;margin-top:8px}
+
+.res{display:none}.res.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜勞保紓困貸款</div>
+    <h1>勞保紓困貸款<br><em>申請懶人包</em></h1>
+    <p>116 年度方案 12 月 18 日開辦、2027 年 1 月 4 日截止。先檢查資格，再算一次每個月要繳多少，確定繳得起再申請。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 1 步｜資格自我檢查</span>
+    <div class="prog" id="prog">符合 0 / 4 項</div>
+    <div class="ck"><i>✓</i><div><b>勞保年資滿 15 年</b><p>算到 2027/1/4（截止日）。年資不用連續、不用同一家公司；現在沒加保，累積滿 15 年也算。</p></div></div>
+    <div class="ck"><i>✓</i><div><b>沒有欠繳勞保費和滯納金</b><p>有欠繳要先繳清，才能申請。</p></div></div>
+    <div class="ck"><i>✓</i><div><b>沒借過，或之前借的已經還清</b><p>本金和利息都還清，才能再借；同一期不能重複申請。</p></div></div>
+    <div class="ck"><i>✓</i><div><b>沒領過老年給付、終身失能給付或勞工保險補償金</b><p>已經領過這幾種給付的人，不能申請。</p></div></div>
+    <div class="lv g res" id="ok"><b>4 項都符合，可以申請。</b>另外，申請條件裡有一項是「生活困難需要紓困」，官方沒有訂收入門檻，也不用附證明。這筆錢要還，先往下算還款金額。</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 2 步｜什麼時候、去哪裡申請</span>
+    <div class="row"><span>受理期間</span><b>12/18～1/4</b></div>
+    <div class="row"><span>網路申請</span><span>12/18 早上 8 點開放，截止日 24 點關閉，假日也可以</span></div>
+    <div class="row"><span>臨櫃申請</span><span>本人帶身分證到土地銀行，上班日 9～17 點</span></div>
+    <div class="row"><span>郵寄申請</span><span>申請書＋身分證影本寄土地銀行分行，以郵戳為憑</span></div>
+    <p class="hint" style="margin-top:12px">勞保局建議優先用網路申請。審核通過後，要在 30 天內完成開戶（臨櫃、郵寄要完成簽約、對保），錢才會撥下來。馬祖地區由連江縣農會受理。</p>
+    <a class="btn btn-gold" href="https://oi.landbank.com.tw/labor" target="_blank" rel="noopener">前往土地銀行申請網站</a>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 3 步｜還款試算</span>
+    <label>想借多少？</label>
+    <div class="seg" id="amt"><button data-v="30000">3 萬</button><button data-v="50000">5 萬</button><button data-v="80000">8 萬</button><button data-v="100000" class="on">10 萬</button></div>
+    <p class="hint" style="margin-top:8px">年利率 2.335%（以 116 年度公告為準，每年 1 月、7 月可能調整），期限 3 年。前 6 個月只繳利息，第 7 個月起本金和利息一起攤還。</p>
+    <div class="jump"><div class="box"><small>前 6 個月每月</small><b id="a1">195 元</b></div><div class="arrow">→</div><div class="box after"><small>第 7 個月起每月</small><b id="a2">3,435 元</b></div></div>
+    <div class="row"><span>3 年利息合計（約）</span><b id="a3">4,212 元</b></div>
+    <div class="lv y"><b>先問自己一句：</b>第 7 個月起，每個月多出 <b id="a4">3,435 元</b>，扣完房租、保費、生活費還繳得起嗎？繳不起，就不是紓困，是把問題延到半年後。</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 4 步｜沒還清會怎樣</span>
+    <ul class="list">
+      <li>沒還的本息，會從你以後請領的勞保給付裡扣。</li>
+      <li>一次請領老年、失能或死亡給付：全額扣到還清（喪葬津貼不扣）。</li>
+      <li>按月領年金：每次扣 1/3，但扣完至少留 3,000 元。</li>
+      <li>3 年到期沒還清：利率再加 1.25 個百分點。</li>
+      <li>這筆債不會因為時間過去而消失，也不能用破產或債務協商免除。</li>
+    </ul>
+    <p class="hint">擔心入帳被扣押，可以申請「勞保紓困貸款專戶」，但要臨櫃開戶，撥款會比較慢；沒有這個擔心就不用開。</p>
+  </div>
+
+  <div class="card cta">
+    <p>需要借錢過年，通常不是這個月才出問題，是每個月的錢一進來就被扣光。想看看你的錢卡在哪裡，可以私訊我。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent 聊聊</a>
+    <a class="btn btn-ghost" href="../labor/">算算你的勞保年金月領</a>
+  </div>
+  <p class="note">本頁為一般資訊整理，資料截至 2026 年 12 月 8 日，參考勞動部公告及聯合新聞網、數位時代 12/7 報導。試算採年利率 2.335%、前 6 個月付息、後 30 個月本息平均攤還，實際金額以土地銀行核定為準。紓困貸款是借款，請評估還款能力再申請。</p>
+</div>
+<script>
+const cs=document.querySelectorAll(".ck");
+const upd=()=>{const n=document.querySelectorAll(".ck.on").length;document.getElementById("prog").textContent=n===cs.length?"4 項都符合 ✓":`符合 ${n} / ${cs.length} 項`;document.getElementById("ok").classList.toggle("show",n===cs.length);};
+cs.forEach(c=>c.onclick=()=>{c.classList.toggle("on");upd();});
+const f=n=>Math.round(n).toLocaleString("zh-TW")+" 元";
+const calc=P=>{const r=0.02335/12,m=P*r/(1-Math.pow(1+r,-30));document.getElementById("a1").textContent=f(P*r);document.getElementById("a2").textContent=f(m);document.getElementById("a4").textContent=f(m);document.getElementById("a3").textContent=f(P*r*6+m*30-P);};
+document.querySelectorAll("#amt button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#amt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");calc(+b.dataset.v);});
+calc(100000);
+</script>
+</body>
+</html>

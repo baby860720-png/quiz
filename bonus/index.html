@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年終人格解析｜Vincent 財商筆記</title>
+<meta name="description" content="年終入帳，你第一件事做什麼？選一個，看你的年終人格和可以留意的地方。">
+<meta property="og:title" content="年終入帳，你第一件事做什麼">
+<meta property="og:description" content="憑直覺選一個，看你的年終人格完整解析｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 4px}
+.pick button{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 6px;font-size:18px;font-weight:700;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.4}
+.pick button b{display:block;font-family:var(--serif);font-size:26px;color:#8a5a12}
+.pick button.on{border-color:var(--gold);background:#fbf0dc}
+.sec{margin-top:16px}.sec h3{font-size:15px;color:#8a5a12;margin:0 0 4px}.sec p{margin:0;font-size:15.5px;line-height:1.8}
+.lv{border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px;background:#fbf0dc;border-left:4px solid #b07a1e;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜心理測驗解析</div>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="meta">點你在貼文裡選的那一個</div>
+  </div>
+  <div class="card">
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="card hide" id="rcard"></div>
+  <div class="card hide" id="next">
+    <span class="rtag">想測更深一層？</span>
+    <p style="margin-top:12px">年終是一年裡最大的一筆錢。如果每個月固定放一部分去投入，長期下來差距會很大。用這張表算算看，同樣的錢，放 10 年、20 年會變多少。</p>
+    <a class="btn btn-gold" href="../compound/">打開每月投入試算表</a>
+  </div>
+  <div class="card cta hide" id="cta">
+    <p>年終領多少不重要，怎麼分才重要。想知道你的年終怎麼分最適合自己？私訊我你選的字母，我陪你一起看。</p>
+    <a class="btn btn-ghost" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+window.PICK = {
+  h1: "年終入帳<br>你第一件事<em>做什麼</em>？",
+  lead: "同一筆年終，有人先存、有人先花、有人先還債、有人拿去投資。每一種選擇都有它的道理，也有可以留意的地方。點你在貼文裡選的那一個，看完整解析。",
+  note: "心理測驗僅供娛樂，不是心理或投資建議<br>不會收集或送出你的任何資料",
+  opts: [
+    {k: "A", name: "先存起來", type: "穩穩守護型", look: "錢放進帳戶，你的心才會定下來。你有危機意識，很少因為衝動花錢後悔，這是很多人羨慕的自律。", blind: "只存不規劃，錢會被通膨慢慢吃掉。放在活存裡的年終，十年後能買的東西會變少。", try: "把年終分成兩份：一份放緊急預備金（大約 6 個月生活費），超過的部分，再想想有沒有更適合的去處。"},
+    {k: "B", name: "犒賞自己", type: "享受當下型", look: "辛苦一整年，對自己好一點很合理。你懂得照顧自己的感受，也比較不容易被工作壓垮。", blind: "犒賞沒有上限，年終很容易在一兩個月內就花完，明年又從零開始。", try: "先訂一個犒賞的比例，例如年終的 20%，花得開心又不心虛，剩下的再安排用途。"},
+    {k: "C", name: "先還卡費貸款", type: "先清負擔型", look: "先把壓力卸掉，你才睡得著。你重視責任感，不喜歡欠著別人的感覺。", blind: "如果一次把現金全拿去還，萬一突然要用錢，可能又得再借，還是用利率更高的方式借。", try: "先還利率最高的那一筆（通常是卡循、信貸），同時留一點緊急預備金，不要把現金全部歸零。"},
+    {k: "D", name: "拿去投資", type: "放大成長型", look: "你想讓這筆錢替自己再多賺一點。你願意學、願意行動，這是讓錢長大最重要的一步。", blind: "投資有漲有跌，如果這筆錢其實明年就要用，跌的時候就會被迫賣在低點。", try: "先確認這筆錢 3 年內用不到、也留好緊急預備金，再分批投入，不要一次梭哈。"}
+  ]
+};
+const P = window.PICK, $ = (id) => document.getElementById(id);
+$("h1").innerHTML = P.h1; $("lead").textContent = P.lead; $("note").innerHTML = P.note;
+$("pick").innerHTML = P.opts.map((o, i) => `<button data-i="${i}"><b>${o.k}</b>${o.name}</button>`).join("");
+const show = (i) => {
+  const o = P.opts[i];
+  [...$("pick").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  $("rcard").innerHTML = `<span class="rtag">${o.k} ${o.name}</span><div class="rtitle">你是<br>${o.type}</div>
+    <div class="sec"><h3>你的樣子</h3><p>${o.look}</p></div>
+    <div class="sec"><h3>可以留意的地方</h3><p>${o.blind}</p></div>
+    <div class="lv"><b>給你的一個練習</b><br>${o.try}</div>`;
+  ["rcard", "next", "cta"].forEach((id) => $(id).classList.remove("hide"));
+  $("rcard").scrollIntoView({behavior: "smooth", block: "start"});
+};
+$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
+const q = new URLSearchParams(location.search).get("p"); if (q) { const i = "ABCD".indexOf(q.toUpperCase()); if (i >= 0) show(i); }
+</script>
+</body>
+</html>

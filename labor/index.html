@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勞保月領試算表｜Vincent 財商筆記</title>
+<meta name="description" content="輸入投保薪資、年資和請領年齡，算出你的勞保老年年金月領金額，和退休生活費的缺口。">
+<meta property="og:title" content="勞保月領試算表：你退休一個月能領多少？">
+<meta property="og:description" content="輸入投保薪資和年資，算出月領和缺口｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bank .inp input{width:100%}
+.bank .inp span{font-size:13px}
+.bank{min-width:0;border:1px solid var(--line);border-radius:14px;padding:4px 10px 12px;background:var(--card2)}
+.bank h3{font-family:var(--serif);font-size:18px;margin:10px 0 0}
+.bank label{font-size:14px;margin:10px 0 4px}
+.bank .inp input{font-size:16px;padding:10px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:13.5px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td b{font-family:var(--serif);font-size:17px}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+.big{font-family:var(--serif);font-size:30px;color:#8a5a12}
+.inp select{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:17px;font-family:var(--sans);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜勞保試算</div>
+    <h1>勞保年金<br>你一個月<em>能領多少</em>？</h1>
+    <p>勞保會不會倒，是政府要處理的事；領到的錢夠不夠用，是你自己要面對的事。花 1 分鐘，算出你的月領金額和退休缺口。</p>
+    <div class="meta">約 1 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">輸入你的條件</div>
+    <label for="sal">平均月投保薪資</label>
+    <p class="hint">取加保期間最高的 60 個月平均。上限 45,800 元；不知道的話，先填你現在的月薪。</p>
+    <div class="inp"><input id="sal" inputmode="numeric" value="45800"><span>元</span></div>
+    <label for="yrs">預計投保年資</label>
+    <div class="inp"><input id="yrs" inputmode="decimal" value="30"><span>年</span></div>
+    <label for="adj">請領時間</label>
+    <p class="hint">民國 51 年以後出生，法定 65 歲請領。每提早 1 年少 4%、每延後 1 年多 4%，最多前後 5 年。</p>
+    <div class="inp"><select id="adj">
+      <option value="-5">提早 5 年（60 歲）</option><option value="-4">提早 4 年</option><option value="-3">提早 3 年</option><option value="-2">提早 2 年</option><option value="-1">提早 1 年</option>
+      <option value="0" selected>準時（65 歲）</option>
+      <option value="1">延後 1 年</option><option value="2">延後 2 年</option><option value="3">延後 3 年</option><option value="4">延後 4 年</option><option value="5">延後 5 年（70 歲）</option>
+    </select></div>
+    <label for="need">你希望退休後，一個月的生活費</label>
+    <div class="inp"><input id="need" inputmode="numeric" value="35000"><span>元</span></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">結果 1｜勞保月領</span>
+    <table>
+      <tr><td>第一式：薪資 × 年資 × 0.775% ＋ 3,000</td><td id="f1">-</td></tr>
+      <tr><td>第二式：薪資 × 年資 × 1.55%</td><td id="f2">-</td></tr>
+      <tr><td>提早／延後調整</td><td id="adjv">-</td></tr>
+      <tr><td>你一個月大約領</td><td><b id="mon">-</b></td></tr>
+    </table>
+    <div id="capmsg"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">結果 2｜退休缺口</span>
+    <p style="margin-top:12px">勞保之外，每個月還差 <b class="big" id="gap">-</b></p>
+    <p>如果退休後生活 20 年，總共要自己準備約 <b class="big" id="gap20">-</b></p>
+    <p class="hint">這是不算通膨、不算投資報酬的粗估。物價上漲後，實際缺口通常更大。</p>
+    <div class="lv y">還沒算進去的：勞退個人專戶（雇主每月提撥 6%）。那是另一筆錢，可以用 <a href="../pension/">勞退自提試算表</a> 一起算。</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">現在就能做的 3 件事</span>
+    <ol class="list" style="margin-top:12px">
+      <li><b>查你的投保薪資</b>：用勞保局 e 化服務或「勞動保障卡」App，確認公司沒有把投保薪資報低。報低，月領就跟著變少。</li>
+      <li><b>評估請領時間</b>：延後 1 年多領 4%，但要先確定那幾年的生活費有著落。</li>
+      <li><b>把缺口拆成每個月</b>：離退休越久，每個月要補的金額越少。越晚開始，壓力越大。</li>
+    </ol>
+  </div>
+
+  <div class="card cta">
+    <p>算出缺口之後，下一步是想清楚：這筆錢要從哪裡來、要放在哪裡，才不會影響現在的生活。私訊我你算出來的缺口，我陪你一起看。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+  </div>
+
+  <p class="note">本頁依現行勞工保險條例老年年金公式簡化試算（兩式擇優、展延或減給每年 4%），結果僅供參考，實際金額以勞保局核定為準。年金會依物價指數累計成長達 5% 時調整，未來制度可能修法變動。本頁不是投資建議。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+function calc(){
+  let s=n('sal');const y=n('yrs'),a=+$('adj').value,need=n('need');
+  const cap=s>45800;if(cap)s=45800;
+  if(!(s>0&&y>0))return;
+  const f1=s*y*0.00775+3000,f2=s*y*0.0155,base=Math.max(f1,f2),mon=base*(1+0.04*a);
+  $('f1').textContent=fmt(f1);$('f2').textContent=fmt(f2);
+  $('adjv').textContent=a===0?'不調整':(a>0?'＋':'－')+Math.abs(a*4)+'%';
+  $('mon').textContent=fmt(mon)+' 元';
+  $('capmsg').innerHTML=cap?'<div class="lv y">投保薪資上限是 45,800 元，已用上限計算。</div>':'';
+  const gap=Math.max(need-mon,0);
+  $('gap').textContent=fmt(gap)+' 元';$('gap20').textContent=gap?Math.round(gap*12*20/10000).toLocaleString('zh-TW')+' 萬元':'0';
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

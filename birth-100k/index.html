@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生育給付申請清單｜Vincent 財商筆記</title>
+<meta name="description" content="2026 年起每胎補到 10 萬。沒上班的國保媽媽怎麼領、欠國保費怎麼辦、去哪裡申請，一頁看完。">
+<meta property="og:title" content="生育給付申請清單">
+<meta property="og:description" content="每胎 10 萬，沒上班也能領｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.jump{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0 6px}
+.jump .box{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card2)}
+.jump .box small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.jump .box b{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.jump .box.after{border-color:#c0392b;background:#fdecea}
+.jump .arrow{font-size:22px;color:var(--dim)}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}.big.flat{color:#b07a1e}
+
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck i{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;margin-top:2px}
+.ck.on i{background:#2e7d32;border-color:#2e7d32}
+.ck b{display:block;font-size:16px;margin-bottom:4px}
+.ck p{font-size:14.5px;color:var(--dim);line-height:1.7;margin:0}
+.prog{font-family:var(--serif);font-size:20px;margin-top:8px}
+
+.row>span:first-child{white-space:nowrap;flex:0 0 auto}.row>span:last-child{text-align:right}
+.res{display:none}.res.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜生育給付</div>
+    <h1>生育給付<br><em>申請清單</em></h1>
+    <p>2026 年起，生小孩每胎都補到 10 萬，沒上班的媽媽也能領。照下面 4 步檢查一次，不要因為一個小地方卡住。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 1 步｜生產當下，媽媽是哪一種？</span>
+    <p class="hint">點一下你的狀況。</p>
+    <div class="ck" data-k="l"><i>✓</i><div><b>有上班，有勞保</b><p>照常向勞保局申請勞保生育給付，不足 10 萬的部分政府補足，會一起發。</p></div></div>
+    <div class="ck" data-k="n"><i>✓</i><div><b>沒上班、在家帶小孩（國保）</b><p>25～65 歲、沒有參加其他社會保險的人，通常就是國保。生產當下有國保就能領，不看年資，只保 1 天也算。</p></div></div>
+    <div class="ck" data-k="q"><i>✓</i><div><b>懷孕時有國保，後來退保</b><p>國保退保後 1 年內，因同一次懷孕生產，也可以申請（沒領其他社會保險的生育給付才算）。</p></div></div>
+    <div class="ck" data-k="z"><i>✓</i><div><b>完全沒有任何社會保險</b><p>我國籍新生兒的生母（外籍媽媽也算），新生兒在國內辦出生登記，政府直接補助 10 萬。</p></div></div>
+    <div class="lv g res" id="r1"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 2 步｜可以領多少</span>
+    <div class="row"><span>國保生育給付</span><b>42,206 元</b></div>
+    <div class="row"><span>政府加給</span><b>57,794 元</b></div>
+    <div class="row"><span>合計每胎</span><b>100,000 元</b></div>
+    <label>這一胎生幾個？</label>
+    <div class="seg" id="seg"><button class="on" data-n="1">1 個</button><button data-n="2">雙胞胎</button><button data-n="3">三胞胎</button><button data-n="4">四胞胎</button></div>
+    <div class="row" style="margin-top:8px"><span>可以領（約）</span><b id="sum">100,000 元</b></div>
+    <ul class="list" style="margin-top:14px">
+      <li>勞保、國保、農保的生育給付，同時符合也只能擇一領，不能重複。</li>
+      <li>縣市政府的生育津貼另外算，可以一起領，金額各縣市不同。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 3 步｜國保媽媽：先查有沒有欠費</span>
+    <div class="lv r"><b>這是最容易卡住的地方。</b>欠的國保費和利息，會先從生育給付裡扣。欠的金額超過給付，要先繳清才能領。</div>
+    <ul class="list">
+      <li>欠費 3,000 元以上，可以申請分期（有所得條件）。</li>
+      <li>申請分期後，要繳超過生育給付金額的一半，才會發給付。</li>
+      <li>生之前就先查：勞保局 e 化服務系統、超商繳費單，或打勞保局國民年金專線。</li>
+    </ul>
+    <p class="hint">欠費和分期的細節以勞保局最新規定為準，送件前打電話確認最保險。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 4 步｜去哪裡辦、什麼時候前</span>
+    <div class="row"><span>最簡單</span><span>去戶政事務所辦出生登記時，一起申請</span></div>
+    <div class="row"><span>線上</span><span>勞保局 e 化服務系統（自然人憑證或健保卡）</span></div>
+    <div class="row"><span>其他</span><span>郵寄或到勞保局臨櫃</span></div>
+    <div class="row"><span>通知</span><span>留手機，受理後會收到 111 政府簡訊</span></div>
+    <div class="lv y"><b>期限：生產隔天起算 5 年。</b>超過就不能領了。擇一管道送件就好，不要重複申請。</div>
+    <a class="btn btn-gold" href="https://events.bli.gov.tw/Activities/202601_04/" target="_blank" rel="noopener">勞保局｜生育補助每胎 10 萬說明</a>
+    <a class="btn btn-ghost" href="https://www.ris.gov.tw/documents/html/5/8/839.html" target="_blank" rel="noopener">戶政一站式申請須知</a>
+  </div>
+
+  <div class="card cta">
+    <p>10 萬是很好的起點，但養一個孩子是 18 年的事。孩子的教育金、家裡的保障、自己的退休，越早排好順序越不慌。想一起看看你家的狀況，可以私訊我。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent 聊聊</a>
+    <a class="btn btn-ghost" href="../baby/">看育兒補助總表（0～5 歲一次算）</a>
+  </div>
+  <p class="note">本頁為一般資訊整理，資料截至 2026 年 12 月 9 日，依勞保局一站式服務專區、衛福部國保生育給付問答及相關報導整理。實際資格、金額與欠費規定以勞保局公告、審核為準。</p>
+</div>
+<script>
+const msg={l:"<b>你走勞保。</b>照常向勞保局申請勞保生育給付，補助會一起發到 10 萬。",n:"<b>你可以領國保 10 萬。</b>先看第 3 步，確認沒有欠國保費。",q:"<b>退保 1 年內生產，也可以申請國保生育給付。</b>先看第 3 步，確認沒有欠國保費。",z:"<b>政府直接補助 10 萬。</b>辦出生登記時在戶政事務所一起申請最方便。"};
+const r1=document.getElementById("r1");
+document.querySelectorAll(".ck").forEach(c=>c.onclick=()=>{document.querySelectorAll(".ck").forEach(x=>x!==c&&x.classList.remove("on"));c.classList.toggle("on");const on=document.querySelector(".ck.on");r1.classList.toggle("show",!!on);r1.innerHTML=on?msg[on.dataset.k]:"";});
+const sum=document.getElementById("sum");
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");sum.textContent=(b.dataset.n*100000).toLocaleString("zh-TW")+" 元";});
+</script>
+</body>
+</html>

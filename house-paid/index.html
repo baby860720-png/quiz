@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房子繳完了，銀行資源×工具怎麼搭｜Vincent 財商筆記</title>
+<meta name="description" content="房貸繳完、手上卻沒現金？一般房貸和理財型房貸差在哪、銀行條件先比哪 4 項、動用額度的現金流試算和壓力測試。">
+<meta property="og:title" content="房子繳完了，銀行資源×工具怎麼搭">
+<meta property="og:description" content="先比銀行條件，再算現金流，也把最壞的情況算一次｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row>span:first-child{white-space:nowrap;flex:0 0 auto}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;font-size:15px;margin-top:6px}
+.vs div{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+.vs .h{font-weight:700;font-size:13.5px;color:var(--dim)}
+.vs .l{text-align:left;white-space:nowrap}
+.vs .hi{font-family:var(--serif);font-weight:700;color:#2e7d32}
+.st>span:first-child{white-space:normal!important;flex:1 1 auto!important}.st b{font-size:16px!important;font-family:var(--sans)!important}
+.list li{margin:0 0 8px 20px;font-size:15px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:left;vertical-align:top}
+th{color:#8a5a12;font-size:13.5px}
+td:first-child{color:var(--dim);white-space:nowrap;padding-right:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck i{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;margin-top:2px}
+.ck.on i{background:#2e7d32;border-color:#2e7d32}
+.ck b{display:block;font-size:16px;margin-bottom:4px}
+.ck p{font-size:14.5px;color:var(--dim);line-height:1.7;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜房子繳完了</div>
+    <h1>房子繳完了<br><em>銀行×工具怎麼搭</em></h1>
+    <p>房貸繳完，錢卻全部卡在房子裡。先搞懂理財型房貸跟一般房貸差在哪，再比銀行條件、算現金流，最後把最壞的情況算一次，再決定適不適合你。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">① 一般房貸 vs 理財型房貸</span>
+    <table>
+      <tr><th></th><th>一般房貸</th><th>理財型房貸</th></tr>
+      <tr><td>怎麼還</td><td>本金＋利息每月一起還</td><td>額度核下來，用多少算多少利息</td></tr>
+      <tr><td>沒動用時</td><td>—</td><td>額度放著，通常不算利息</td></tr>
+      <tr><td>每月要繳</td><td>本息攤還，金額較高</td><td>可以只繳利息</td></tr>
+      <tr><td>到期</td><td>繳完就結束</td><td>合約到期要申請續約，銀行會重新審核</td></tr>
+    </table>
+    <p class="hint" style="margin-top:10px">各家銀行的名稱、計息方式和條件不一樣，以銀行合約為準。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">② 銀行資源：先比這 4 項</span>
+    <p class="hint">點一下打勾，問銀行時一項一項確認。</p>
+    <div class="ck"><i>✓</i><div><b>利率怎麼算</b><p>是機動還是固定？跟哪個指標連動、加碼多少？央行升息時會不會跟著調？</p></div></div>
+    <div class="ck"><i>✓</i><div><b>額度能核多少</b><p>看房屋鑑價、地段屋齡，以及你的收入和信用。市值不等於能動用的額度。</p></div></div>
+    <div class="ck"><i>✓</i><div><b>期限和續約條件</b><p>幾年一約？到期續約要審什麼？審核沒過，要多久內還清？</p></div></div>
+    <div class="ck"><i>✓</i><div><b>開辦費、帳管費、違約金</b><p>這些費用加起來，會吃掉一部分利差，算的時候要扣掉。</p></div></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">③ 工具：怎麼搭，先算一次</span>
+    <p class="hint">預設是影片裡鄰居阿姨的例子，改成你的數字就會重算。</p>
+    <label>房子市值</label>
+    <div class="inp"><input id="mv" type="number" inputmode="decimal" value="1700"><span>萬</span></div>
+    <label>打算動用的額度</label>
+    <p class="hint">實際能核多少，以銀行鑑價和審核為準。</p>
+    <div class="inp"><input id="amt" type="number" inputmode="decimal" value="800"><span>萬</span></div>
+    <label>貸款利率（年）</label>
+    <div class="inp"><input id="rate" type="number" inputmode="decimal" step="0.1" value="2.5"><span>%</span></div>
+    <label>配息率假設（年）</label>
+    <p class="hint">這是假設，不是保證。配息會變動，本金也會漲跌。</p>
+    <div class="inp"><input id="div" type="number" inputmode="decimal" step="0.1" value="6"><span>%</span></div>
+    <div class="row" style="margin-top:14px"><span>動用成數（額度 ÷ 市值）</span><b id="ltv"></b></div>
+    <div class="row"><span>每年利息（固定要繳）</span><b id="o1"></b></div>
+    <div class="row"><span>每年配息（假設）</span><b id="o2"></b></div>
+    <div class="row"><span>每年利差</span><b id="o3"></b></div>
+    <p class="hint" style="margin-top:14px">平均每個月多出</p>
+    <div class="big up" id="o4"></div>
+    <p class="hint">未扣商品內扣費用、手續費、匯率和稅，實際會再少一些。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">④ 壓力測試：最壞會怎樣</span>
+    <p class="hint">利息每個月一定要繳，配息不一定。下面算的是情況變差時，每個月會怎樣。</p>
+    <div class="row st"><span>配息降到 4%</span><b id="s1"></b></div>
+    <div class="row st"><span>利率多 1%、配息降到 4%</span><b id="s2"></b></div>
+    <div class="row st"><span>配息暫停，只剩利息</span><b id="s3"></b></div>
+    <div class="lv y" id="sv"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">做之前一定要知道</span>
+    <ul class="list">
+      <li><b>續約不保證會過</b>：到期要重新審核，收入、信用或房價變了，結果可能不同。</li>
+      <li><b>房價跌，額度可能被調降</b>：已經動用的部分，可能要提前還一部分。</li>
+      <li><b>配息不固定、本金會波動</b>：配息可能調降或從本金配出，市場大跌時帳面會虧損。</li>
+      <li><b>利息是固定成本，房子是擔保品</b>：繳不出來，影響的是你住的地方。</li>
+    </ul>
+    <p class="hint">關鍵在兩件事：銀行條件有沒有比清楚、工具有沒有選對。這兩件事沒弄清楚之前，不要急著動用。</p>
+  </div>
+
+  <div class="card cta">
+    <p>每個人的房子、收入和年紀都不一樣，額度能動多少、哪家銀行條件比較好，要看你的狀況。想一起算，可以私訊我。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent 幫你算</a>
+    <a class="btn btn-ghost" href="../equity/">先做理財型房貸自我評估</a>
+  </div>
+  <p class="note">本頁為試算工具與一般資訊，不構成投資建議。試算以單利、固定利率與配息率估算，未計費用、匯率、稅負與本金漲跌，實際結果會不同。過去配息不代表未來，投資前請詳閱商品說明，並評估自己的還款能力。</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const w=n=>{const v=Math.round(n*10)/10;return (Number.isInteger(v)?v:v.toFixed(1))+" 萬";};
+function calc(){
+  const M=+$("mv").value||0,A=+$("amt").value||0,R=+$("rate").value||0,D=+$("div").value||0;
+  $("ltv").textContent=M?Math.round(A/M*100)+"%":"—";
+  const it=A*R/100,dv=A*D/100,sp=dv-it;
+  $("o1").textContent=w(it);$("o2").textContent=w(dv);$("o3").textContent=w(sp);
+  $("o4").textContent=(sp>=0?"":"−")+Math.round(Math.abs(sp)/12*10000).toLocaleString("zh-TW")+" 元";
+  $("o4").className="big "+(sp>=0?"up":"down");
+  const m=x=>{const v=x/12*10000;return Math.abs(v)<1?"剛好打平":v>0?"每月仍多 "+Math.round(v).toLocaleString("zh-TW")+" 元":"每月要補 "+Math.round(-v).toLocaleString("zh-TW")+" 元";};
+  $("s1").textContent=m(A*(4-R)/100);$("s2").textContent=m(A*(4-R-1)/100);$("s3").textContent=m(-it);
+  $("sv").innerHTML=`<b>先問自己一句：</b>如果配息暫停，每個月要從薪水或退休金拿出 <b>${Math.round(it/12*10000).toLocaleString("zh-TW")} 元</b> 繳利息，你撐得住半年嗎？撐得住，再往下談；撐不住，動用的額度就要再降。`;
+}
+["mv","amt","rate","div"].forEach(i=>$(i).addEventListener("input",calc));
+calc();
+document.querySelectorAll(".ck").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+</script>
+</body>
+</html>

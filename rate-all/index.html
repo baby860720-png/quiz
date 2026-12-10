@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全部貸款升息試算｜Vincent 財商筆記</title>
+<meta name="description" content="房貸、信貸、車貸一次輸入，算出升半碼、升 1 碼、升 2 碼時，每個月一共多繳多少。">
+<meta property="og:title" content="全部貸款升息試算">
+<meta property="og:description" content="房貸、信貸、車貸一次輸入，算出升半碼、升 1 碼、升 2 碼時，每個月一共多繳多少。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.jump{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0 6px}
+.jump .box{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card2)}
+.jump .box small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.jump .box b{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.jump .box.after{border-color:#c0392b;background:#fdecea}
+.jump .arrow{font-size:22px;color:var(--dim)}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.list li{margin:0 0 8px 20px;font-size:15px}
+
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:13.5px}
+th:first-child,td:first-child{text-align:left}
+td b{font-family:var(--serif)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+
+.loan{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:14px 0;background:var(--card)}
+.loan h3{font-family:var(--serif);font-size:17px;margin:12px 0 0;color:#8a5a12}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{margin-top:12px}
+.total{font-family:var(--serif);font-size:30px;margin:6px 0 2px}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.wk button{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:8px 2px;font-family:var(--sans);color:var(--text);cursor:pointer;line-height:1.3}
+.wk button small{display:block;font-size:11.5px;color:var(--dim)}
+.wk button b{font-size:15px}
+.wk button.on{background:#e8f3ea;border-color:#2e7d32}
+.wk button.on b{color:#2e7d32;text-decoration:line-through}
+.bar{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+@media print{.hero p,.meta,.cta,.note,.noprint{display:none} .wk button{border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜升息</div>
+      <h1>全部貸款<br><em>升息試算</em></h1>
+      <p>美國 12/10 升息 1 碼，台灣央行 12/17 開會，升不升還沒定案。把你的房貸、信貸、車貸一次填進來，看每個月<b>一共</b>會多繳多少。</p>
+      <div class="meta">約 2 分鐘・不會收集你的資料</div>
+    </div>
+    <div class="card">
+      <div class="qno">有哪幾筆就填哪幾筆</div>
+      <div class="loan">
+        <h3>🏠 房貸</h3>
+        <label for="hP">還剩多少本金</label>
+        <p class="hint">看銀行 App 或對帳單上的「貸款餘額」</p>
+        <div class="inp"><input id="hP" inputmode="numeric" placeholder="沒有就留空"><span>元</span></div>
+        <label>現在怎麼繳</label><div class="seg" id="mode" style="grid-template-columns:repeat(2,1fr)"><button data-v="0" class="on">本金＋利息</button><button data-v="1">寬限期，只繳息</button></div>
+        <div class="two">
+          <div><label for="hR">年利率</label><div class="inp"><input id="hR" inputmode="decimal" value="2.7"><span>%</span></div></div>
+          <div id="hTB"><label for="hN">還剩幾年</label><div class="inp"><input id="hN" inputmode="decimal" value="30"><span>年</span></div></div>
+        </div>
+      </div>
+      <div class="loan">
+        <h3>💳 信貸</h3>
+        <label for="cP">還剩多少本金</label>
+        <p class="hint">沒有信貸就留空</p>
+        <div class="inp"><input id="cP" inputmode="numeric" placeholder="沒有就留空"><span>元</span></div>
+        
+        <div class="two">
+          <div><label for="cR">年利率</label><div class="inp"><input id="cR" inputmode="decimal" value="3.5"><span>%</span></div></div>
+          <div id="cTB"><label for="cN">還剩幾年</label><div class="inp"><input id="cN" inputmode="decimal" value="7"><span>年</span></div></div>
+        </div>
+      </div>
+      <div class="loan">
+        <h3>🚗 車貸／其他貸款</h3>
+        <label for="aP">還剩多少本金</label>
+        <p class="hint">只算機動利率的；固定利率的不用填</p>
+        <div class="inp"><input id="aP" inputmode="numeric" placeholder="沒有就留空"><span>元</span></div>
+        
+        <div class="two">
+          <div><label for="aR">年利率</label><div class="inp"><input id="aR" inputmode="decimal" value="3.5"><span>%</span></div></div>
+          <div id="aTB"><label for="aN">還剩幾年</label><div class="inp"><input id="aN" inputmode="decimal" value="5"><span>年</span></div></div>
+        </div>
+      </div>
+      <label for="dep">定存（選填）</label>
+      <p class="hint">升息時定存利息通常也會多一點，可以一起看</p>
+      <div class="inp"><input id="dep" inputmode="numeric" placeholder="沒有就留空"><span>元</span></div>
+      <button class="btn btn-gold" id="calc" style="margin-top:20px">算出一共多繳多少</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">升息後，每個月一共多繳</span>
+      <div class="rtitle" id="rtitle"></div>
+      <table>
+        <tr><th>情境</th><th>每月多繳</th><th>一年多繳</th></tr>
+        <tbody id="tb"></tbody>
+      </table>
+      <table style="margin-top:18px">
+        <tr><th>升半碼時</th><th>現在月付</th><th>每月多繳</th></tr>
+        <tbody id="tb2"></tbody>
+      </table>
+      <div id="lv"></div>
+    </div>
+    <div class="card">
+      <span class="rtag">升息前先做 3 件事</span>
+      <ul class="list" style="margin-top:12px">
+        <li><b>每一筆都看合約</b>：哪幾筆是機動利率？跟什麼指標連動？下次調整是哪一天？</li>
+        <li><b>先處理利率最高的</b>：信貸、卡費循環這類利率高的，有多的錢先還，通常最划算。</li>
+        <li><b>問銀行</b>：目前的加碼還有沒有調整空間？轉貸、整合負債要多少費用？算完再決定。</li>
+      </ul>
+    </div>
+    <div class="card cta">
+      <p>算出來的數字壓力有點大，或不知道該先處理哪一筆？私訊我你算出來的結果，我幫你一起看。</p>
+      <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent</a>
+      <button class="btn btn-ghost" id="again">重新試算</button>
+    </div>
+    <p class="note">本頁為一般理財觀念試算，以本息平均攤還、利率全幅調整估算，未計手續費與保險，也不是投資建議。實際利率依各銀行調整方式與合約為準，央行是否升息以中央銀行公告為準。定存利息未扣稅。</p>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
+const seg = (id, set) => $(id).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; set(+b.dataset.v); [...$(id).children].forEach((x) => x.classList.toggle("on", x === b)); };
+const money = (ids) => ids.forEach((id) => $(id).addEventListener("input", (e) => { const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : ""; }));
+const show = () => { $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0); };
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+let mode = 0;
+seg("mode", (v) => { mode = v; $("hTB").style.visibility = v ? "hidden" : ""; });
+money(["hP", "cP", "aP", "dep"]);
+const pmt = (P, a, n) => { const r = a / 12; return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n)); };
+const loans = () => [["房貸", "h"], ["信貸", "c"], ["車貸／其他", "a"]].map(([t, k]) => ({ t, k, P: num(k + "P"), r: num(k + "R") / 100, n: Math.round(num(k + "N") * 12), io: k === "h" && mode })).filter((l) => l.P > 0);
+const pay = (l, d) => l.io ? l.P * (l.r + d) / 12 : pmt(l.P, l.r + d, l.n);
+$("calc").onclick = () => {
+  const ls = loans();
+  if (!ls.length) { alert("至少填一筆貸款的本金"); return; }
+  if (ls.some((l) => !l.io && !l.n)) { alert("請填每一筆的「還剩幾年」"); return; }
+  const extra = (d) => ls.reduce((s, l) => s + pay(l, d) - pay(l, 0), 0);
+  const rows = [["升半碼", 0.00125], ["升 1 碼", 0.0025], ["升 2 碼", 0.005]];
+  $("tb").innerHTML = rows.map(([t, d]) => { const e = extra(d); return `<tr><td>${t}</td><td><b>+${Math.round(e).toLocaleString("zh-TW")}</b></td><td>+${Math.round(e * 12).toLocaleString("zh-TW")}</td></tr>`; }).join("");
+  $("tb2").innerHTML = ls.map((l) => `<tr><td>${l.t}${l.io ? "（只繳息）" : ""}</td><td>${Math.round(pay(l, 0)).toLocaleString("zh-TW")}</td><td>+${Math.round(pay(l, 0.00125) - pay(l, 0)).toLocaleString("zh-TW")}</td></tr>`).join("");
+  const half = extra(0.00125);
+  $("rtitle").innerHTML = `升半碼<br>每月一共多約 ${fmt(half)}`;
+  const dep = num("dep"), di = dep * 0.00125;
+  let msg = `如果升 1 碼，一年一共多繳約 ${fmt(extra(0.0025) * 12)}。`;
+  if (dep) msg += `<br>另一邊，定存 ${fmt(dep)} 如果利率也多 0.125%，一年利息約多 ${fmt(di)}${di < half * 12 ? "，<b>比多繳的貸款少</b>" : ""}。`;
+  if (mode) msg += `<br>你的房貸在寬限期只繳息，<b>到期開始還本金時，月付會再跳一次</b>，可以用<a href="../grace/">寬限期到期試算</a>一起看。`;
+  $("lv").innerHTML = `<div class="lv y">${msg}</div>`;
+  show();
+};
+</script>
+</body>
+</html>

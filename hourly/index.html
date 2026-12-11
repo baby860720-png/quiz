@@ -108,7 +108,7 @@ function calc(){
   $("b1").style.width=Math.min(100,h2/mx*100)+"%";$("b2").style.width=(MIN/mx*100)+"%";
   const gap=Math.round(MIN-h2),v=$("v");
   if(!all){v.className="lv y";v.textContent="把上面的數字填完，就會算給你看。";}
-  else if(h2<MIN){v.className="lv r";v.innerHTML=`你的真實時薪比 2027 最低時薪<b>少了 ${f(gap)} 元</b>。同樣的時間去打工，一個月大約可以拿到 <b>${f(MIN*all)} 元</b>。這不是叫你辭職，而是該重新想想：這份工作的時間，換到的是什麼？`;}
+  else if(h2<MIN){v.className="lv r";v.innerHTML=`你的真實時薪比 2027 最低時薪<b>少了 ${f(gap)} 元</b>。光是在公司的 ${f(work)} 小時，用最低時薪打工，一個月大約是 <b>${f(MIN*work)} 元</b>。這不是叫你辭職，而是該重新想想：這份工作的時間，換到的是什麼？`;}
   else if(h2<MIN*1.3){v.className="lv y";v.innerHTML=`你的真實時薪比最低時薪多 <b>${f(-gap)} 元</b>，差距不大。最低工資每年在漲，如果你的薪水沒跟著漲，幾年後就會被追上。`;}
   else{v.className="lv g";v.innerHTML=`你的真實時薪是最低時薪的 <b>${(h2/MIN).toFixed(1)} 倍</b>，算是有拉開距離。下一步可以想：這份收入，有沒有一部分能慢慢變成不靠工時的收入？`;}
   $("p10").textContent=all?f(10*all)+" 元":"—";

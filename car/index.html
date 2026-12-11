@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>買車付現 vs 全貸試算表｜Vincent 財商筆記</title>
+<meta name="description" content="150 萬的車，一次付清還是全額貸款？輸入車價、車貸利率和配息假設，算出 5 年後兩種做法差多少，也把最壞的情況算一次。">
+<meta property="og:title" content="買車付現 vs 全貸試算表">
+<meta property="og:description" content="一次付清還是全額貸款？先算一次再決定｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row>span:first-child{flex:1 1 auto}
+.row b{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.big{font-family:var(--serif);font-size:44px;line-height:1.15;margin:6px 0 2px}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fdecea;border-left:4px solid #c0392b}
+.st>span:first-child{white-space:normal}.st b{font-size:16px!important;font-family:var(--sans)!important}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.ab div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card2)}
+.ab h4{margin:0 0 6px;font-size:15px}
+.ab p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.6}
+.ab b{display:block;font-family:var(--serif);font-size:24px;margin-top:6px}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜買車怎麼付</div>
+    <h1>買車<br><em>付現還是全貸？</em></h1>
+    <p>一次付清不用付利息，但錢付出去就變成每年折舊的車。全額貸款要繳利息，錢卻還留在身邊。哪一種適合你，先算一次再決定。</p>
+    <div class="meta">約 2 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">① 輸入你的數字</span>
+    <p class="hint">預設是影片裡 150 萬的例子，改成你的就會重算。</p>
+    <label>車價（打算貸款的金額）</label>
+    <div class="inp"><input id="p" type="number" inputmode="decimal" value="150"><span>萬</span></div>
+    <label>車貸利率（年）</label>
+    <p class="hint">各家銀行、車商方案不同，以核貸結果為準。</p>
+    <div class="inp"><input id="r" type="number" inputmode="decimal" step="0.1" value="3"><span>%</span></div>
+    <label>貸款年數</label>
+    <div class="inp"><input id="y" type="number" inputmode="decimal" value="5"><span>年</span></div>
+    <label>配息率假設（年）</label>
+    <p class="hint">這是假設，不是保證。配息會變動，本金也會漲跌。</p>
+    <div class="inp"><input id="d" type="number" inputmode="decimal" step="0.1" value="8"><span>%</span></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">② 全額貸款：每個月怎麼繳</span>
+    <div class="row"><span>車貸每月要繳</span><b id="o1"></b></div>
+    <div class="row"><span>每月配息（假設）</span><b id="o2"></b></div>
+    <div class="row"><span>每月自己要再補</span><b id="o3"></b></div>
+    <p class="hint" style="margin-top:14px">每個月的車貸，配息幫你繳了</p>
+    <div class="big up" id="o4"></div>
+    <div class="row"><span>整段車貸的總利息</span><b id="o5"></b></div>
+    <div class="row"><span>同一段時間領到的配息（假設）</span><b id="o6"></b></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">③ 公平比一次：期滿時差多少</span>
+    <p class="hint">假設兩個人每個月都拿出一樣多的錢：A 付現後把這筆錢存起來，B 拿去繳車貸。</p>
+    <div class="ab">
+      <div><h4>A 一次付清</h4><p id="a1"></p><b id="a2"></b></div>
+      <div><h4>B 全額貸款</h4><p id="b1"></p><b id="b2"></b></div>
+    </div>
+    <div class="lv" id="v"></div>
+    <p class="hint">兩邊都有一台一樣的車，5 年後車價一樣會折舊，所以不列入比較。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">④ 壓力測試：情況變差會怎樣</span>
+    <p class="hint">車貸每個月一定要繳，配息不一定。下面算的是 B 跟 A 比，期滿時的差距。</p>
+    <div class="row st"><span>配息降到 4%</span><b id="s1"></b></div>
+    <div class="row st"><span>配息暫停，只剩車貸</span><b id="s2"></b></div>
+    <div class="row st"><span>配息照舊，但本金跌 20%</span><b id="s3"></b></div>
+    <div class="lv y" id="sv"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">選全貸之前，先問自己 4 件事</span>
+    <ul class="list">
+      <li><b>車貸是固定支出</b>：配息停了，你的薪水撐得住每個月的車貸嗎？</li>
+      <li><b>配息不固定、本金會波動</b>：市場大跌時帳面會虧，急用錢時賣在低點最傷。</li>
+      <li><b>利率看你的條件</b>：信用、收入不同，核下來的利率可能比試算高。</li>
+      <li><b>先留緊急預備金</b>：至少 6 個月生活費放在隨時拿得到的地方，再談配置。</li>
+    </ul>
+    <p class="hint">付清不是錯，全貸也不是一定比較好。關鍵是那筆錢放在哪，你扛不扛得住最壞的情況。</p>
+  </div>
+
+  <div class="card cta">
+    <p>每個人的收入、存款和用車需求都不一樣，該付清還是貸款，要看你的狀況。想一起算，可以私訊我。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/vincent781022">私訊 Vincent 一起算</a>
+    <a class="btn btn-ghost" href="../hourly/">再算：我的真實時薪是多少</a>
+  </div>
+  <p class="note">本頁為試算工具與一般資訊，不構成投資建議。試算以固定利率本息平均攤還、固定配息率估算，未計費用、稅負、匯率與本金漲跌，實際結果會不同。過去配息不代表未來，投資前請詳閱商品說明，並評估自己的還款能力。</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString("zh-TW")+" 元";
+const wan=n=>{const v=Math.round(n/1000)/10;return (v<0?"−":"")+Math.abs(v).toLocaleString("zh-TW")+" 萬";};
+function calc(){
+  const P=(+$("p").value||0)*10000,R=(+$("r").value||0)/100,Y=+$("y").value||0,D=(+$("d").value||0)/100;
+  const n=Math.round(Y*12),i=R/12;
+  const pmt=n?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+  const div=P*D/12,total=pmt*n,interest=total-P,divAll=div*n;
+  $("o1").textContent=yen(pmt);$("o2").textContent=yen(div);
+  $("o3").textContent=pmt>div?yen(pmt-div):"不用補";
+  $("o4").textContent=pmt?Math.round(Math.min(div/pmt,1)*100)+"%":"—";
+  $("o5").textContent=wan(interest);$("o6").textContent=wan(divAll);
+  const A=total,B=P+divAll;
+  $("a1").textContent=`付清 ${wan(P)}，每月存下 ${yen(pmt)}，${Y} 年存到`;$("a2").textContent=wan(A);
+  $("b1").textContent=`${wan(P)} 留著，配息存起來，期滿時本金＋配息`;$("b2").textContent=wan(B);
+  const gap=B-A,v=$("v");
+  v.className="lv "+(gap>=0?"g":"r");
+  v.innerHTML=gap>=0?`照假設算，期滿時 B 比 A 多 <b>${wan(gap)}</b>。這個差距就是「配息 ${wan(divAll)} − 車貸利息 ${wan(interest)}」，配息一變，差距就跟著變。`:`照這組數字，B 反而比 A 少 <b>${wan(-gap)}</b>：配息不夠付車貸利息，付清比較划算。`;
+  const m=x=>Math.abs(x)<1000?"差不多打平":x>0?"B 仍多 "+wan(x):"B 少 "+wan(-x);
+  $("s1").textContent=m(P*0.04/12*n-interest);
+  $("s2").textContent=m(-interest);
+  $("s3").textContent=m(gap-P*0.2);
+  $("sv").innerHTML=`<b>先問自己一句：</b>如果配息暫停，每個月 <b>${yen(pmt)}</b> 的車貸全部要自己繳，你撐得住嗎？撐得住，再考慮全貸；撐不住，付清或少貸一點會比較安心。`;
+}
+["p","r","y","d"].forEach(k=>$(k).addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>

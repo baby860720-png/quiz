@@ -144,10 +144,11 @@ function calc(){
   if(res.length<2){v.innerHTML='<div class="lv y">至少填兩家的核貸利率，就能比出差多少。</div>';return}
   res.sort((x,y)=>x.tot-y.tot);res[0].tr.classList.add('best');
   const lo=res[0],hi=res[res.length-1];
-  v.innerHTML='<div class="lv g">目前總成本最低的是 <b>'+lo.name.replace(/[<>&"]/g,'')+'</b>，跟最高的 '+hi.name.replace(/[<>&"]/g,'')+' 差 <b>'+wan(hi.tot-lo.tot)+'</b>。有寬限期的方案總利息會比較高，但前幾年月繳比較輕，要看你的現金流怎麼排。</div>';
+  v.innerHTML='<div class="lv g">目前總成本最低的是 <b>'+lo.name.replace(/[<>&"]/g,'')+'</b>，跟最高的 '+hi.name.replace(/[<>&"]/g,'')+' 差 <b>'+wan(hi.tot-lo.tot)+'</b>。有寬限期的方案總利息會比較高，但前幾年月繳比較輕，要看你的現金流怎麼排。'+(window.FILLED?'<br><small>目前是用各行公告的最低「起」利率算的，只是參考，不代表你拿得到；換成銀行給你的核貸利率，結果才準。</small>':'')+'</div>';
 }
 document.addEventListener('input',calc);calc();
-$('fill').onclick=()=>{[...rows.children].forEach(tr=>{tr.querySelector('.r').value=tr.dataset.low});calc();$('fill').textContent='已帶入公告利率，換成你拿到的數字會更準'};
+rows.addEventListener('input',()=>{window.FILLED=false;calc()});
+$('fill').onclick=()=>{window.FILLED=true;[...rows.children].forEach(tr=>{tr.querySelector('.r').value=tr.dataset.low});calc();$('fill').textContent='已帶入公告利率，換成你拿到的數字會更準'};
 $('copyask').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ask').textContent).then(()=>{$('copyask').textContent='已複製'})};
 </script>
 </body>

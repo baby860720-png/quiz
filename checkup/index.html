@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大跌資產體檢表｜Vincent 財商筆記</title>
+<meta name="description" content="台股一天跌 2,065 點，你的錢撐得住嗎？用資產、負債、現金三個數字，5 分鐘看完你的資產負債表。">
+<meta property="og:title" content="大跌資產體檢表">
+<meta property="og:description" content="資產、負債、現金三個數字，看你的錢撐不撐得住｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:4px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 4px;font-size:15px;font-family:var(--sans);color:var(--text);cursor:pointer}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;color:#8a5a12;font-weight:700}
+.sect{font-family:var(--serif);font-weight:900;font-size:17px;margin:22px 0 2px;padding-top:16px;border-top:1px solid var(--line)}
+.sect:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+.chk{border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--line);background:var(--card2)}
+.chk .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.chk .big{font-family:var(--serif);font-size:26px;margin:6px 0 2px}
+.chk p{font-size:14.5px;color:var(--dim);margin-top:6px}
+.lt{font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.ok{background:#e6f2e8;color:#2e6b3a}.mid{background:#fbf0dc;color:#8a5a12}.bad{background:#fdecea;color:#a93226}
+.warn{background:#fdecea;border-left:4px solid #c0392b;border-radius:10px;padding:12px 14px;font-size:15px;margin-top:10px}
+.warn b{color:#a93226}
+.list li{margin:0 0 8px 20px;font-size:15.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <div class="hero">
+      <div class="tag">VINCENT 財商筆記｜大跌資產體檢</div>
+      <h1>這次大跌<br>你的錢<em>撐得住</em>嗎？</h1>
+      <p>12/11 台股一天跌 2,065 點，是史上第 6 大跌點。比起猜明天會不會反彈，更重要的是打開你的資產負債表，看三個數字：資產集中在哪、每月要繳多少、現金能撐多久。</p>
+      <div class="meta">6 個數字・約 5 分鐘・不會收集你的資料</div>
+    </div>
+
+    <div class="card">
+      <div class="qno">開始體檢</div>
+
+      <div class="sect">① 資產</div>
+      <label for="total">存款＋投資，加起來大約多少？</label>
+      <p class="hint">活存、定存、股票、ETF、基金都算；房子、車子先不算</p>
+      <div class="inp"><input id="total" inputmode="numeric" placeholder="例如 1500000"><span>元</span></div>
+
+      <label for="stock">其中放在股票、ETF、基金這類會漲跌的</label>
+      <p class="hint">沒有就填 0</p>
+      <div class="inp"><input id="stock" inputmode="numeric" placeholder="例如 800000"><span>元</span></div>
+
+      <div class="sect">② 負債</div>
+      <label for="income">每個月實際拿到的收入</label>
+      <p class="hint">薪水入帳的金額，有固定兼職收入也可以加進來</p>
+      <div class="inp"><input id="income" inputmode="numeric" placeholder="例如 55000"><span>元／月</span></div>
+
+      <label for="loan">每個月要繳的貸款</label>
+      <p class="hint">房貸＋信貸＋車貸＋卡費分期，沒有就填 0</p>
+      <div class="inp"><input id="loan" inputmode="numeric" placeholder="例如 18000"><span>元／月</span></div>
+
+      <label>房貸有寬限期嗎？</label>
+      <p class="hint">寬限期只繳利息，到期後要開始還本金，月付會變多</p>
+      <div class="seg" id="grace"><button data-v="none" class="on">沒有</button><button data-v="soon">1 年內到期</button><button data-v="later">還有 1 年以上</button></div>
+
+      <div class="sect">③ 現金</div>
+      <label for="exp">每個月的固定支出</label>
+      <p class="hint">生活費＋房租或房貸＋保險＋其他每月一定要繳的</p>
+      <div class="inp"><input id="exp" inputmode="numeric" placeholder="例如 40000"><span>元／月</span></div>
+
+      <label for="cash">隨時拿得出來的現金</label>
+      <p class="hint">活存、定存，不含股票和基金</p>
+      <div class="inp"><input id="cash" inputmode="numeric" placeholder="例如 200000"><span>元</span></div>
+
+      <button class="btn btn-gold" id="calc" style="margin-top:22px">看我的體檢結果</button>
+    </div>
+    <p class="note">試算只在你的手機上進行，不會送出任何資料</p>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <span class="rtag">你的大跌資產體檢</span>
+      <div class="rtitle" id="rtitle"></div>
+      <p class="rbody" id="rsum" style="margin:6px 0 16px"></p>
+
+      <div class="chk"><div class="ct"><span>① 資產集中度</span><span class="lt" id="l1"></span></div><div class="big" id="b1"></div><p id="p1"></p></div>
+      <div class="chk"><div class="ct"><span>② 每月負債壓力</span><span class="lt" id="l2"></span></div><div class="big" id="b2"></div><p id="p2"></p><div id="w2"></div></div>
+      <div class="chk"><div class="ct"><span>③ 現金能撐多久</span><span class="lt" id="l3"></span></div><div class="big" id="b3"></div><p id="p3"></p></div>
+    </div>
+
+    <div class="card">
+      <span class="rtag">先做這幾件事</span>
+      <ul class="list" style="margin-top:12px" id="todo"></ul>
+      <div class="tip"><b>大跌時最怕的不是跌，</b>而是那筆錢下個月就要用。生活費、貸款月付、預備金都顧好，跌的時候你才不會被迫在低點賣。</div>
+    </div>
+
+    <div class="card cta">
+      <p>體檢只是看到問題，要怎麼調整：現金留多少、貸款能不能降一點、投資部位要不要分散，每個人的狀況都不一樣。想聊聊你的結果，直接 LINE 我，跟我說你的三個燈號。</p>
+      <a class="btn btn-gold" href="https://line.me/R/ti/p/@bvf8998v">加 Vincent 的官方 LINE</a>
+      <p class="hint" style="margin-top:8px;text-align:center">按下去會開啟 LINE，加好友後傳訊息給我，我會親自回你</p>
+      <button class="btn btn-ghost" id="again">重新體檢</button>
+    </div>
+    <p class="note">截圖你的體檢結果存起來，下次大跌拿出來看<br>本頁為一般理財觀念試算，燈號只是參考，不是投資建議；投資有風險，股市有漲有跌，過去走勢不代表未來</p>
+  </section>
+
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
+const fmt = (n) => (n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString("zh-TW") + " 萬" : Math.round(n).toLocaleString("zh-TW")) + " 元";
+const light = (id, lv) => { const t = { ok: "穩", mid: "注意", bad: "要調整" }; $(id).className = "lt " + lv; $(id).textContent = t[lv]; };
+let grace = "none";
+$("grace").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; grace = b.dataset.v; [...$("grace").children].forEach((x) => x.classList.toggle("on", x === b)); };
+["total", "stock", "income", "loan", "exp", "cash"].forEach((id) => $(id).addEventListener("input", (e) => {
+  const raw = e.target.value.replace(/[^\d]/g, ""); e.target.value = raw ? (+raw).toLocaleString("en-US") : "";
+}));
+$("calc").onclick = () => {
+  const total = num("total"), stock = Math.min(num("stock"), num("total")), income = num("income"), loan = num("loan"), exp = num("exp"), cash = num("cash");
+  if (!total || !income || !exp) { alert("請至少填「存款＋投資」「每月收入」「每月固定支出」"); return; }
+  const lv = [], todo = [];
+
+  // ① 集中度
+  const sp = stock / total;
+  $("b1").textContent = `${Math.round(sp * 100)}% 會跟著市場漲跌`;
+  const l1 = sp <= 0.5 ? "ok" : sp <= 0.8 ? "mid" : "bad"; light("l1", l1); lv.push(l1);
+  $("p1").innerHTML = stock > 0
+    ? `像 12/11 那樣跌 <b>5.31%</b>，帳面少 <b>${fmt(stock * 0.0531)}</b>；如果跌 <b>20%</b>，會少 <b>${fmt(stock * 0.2)}</b>。看到這個數字，你睡得著嗎？`
+    : "你的資產目前沒有放在會漲跌的地方，大跌對帳面影響不大，但也要留意通膨會慢慢吃掉現金。";
+  if (l1 !== "ok") todo.push("看看會漲跌的部位是不是集中在同一個市場、同幾檔股票，想清楚跌 20% 你能不能接受");
+
+  // ② 負債
+  const lr = loan / income;
+  $("b2").textContent = loan > 0 ? `收入的 ${Math.round(lr * 100)}% 拿去繳貸款` : "目前沒有貸款月付";
+  const l2 = lr <= 1 / 3 ? "ok" : lr <= 0.5 ? "mid" : "bad"; light("l2", l2); lv.push(l2);
+  $("p2").textContent = loan > 0
+    ? `每月 ${fmt(loan)}，不管股市漲跌都要照繳。常見的參考是不超過收入的三分之一，越高，大跌時越容易被逼著賣。`
+    : "沒有固定要繳的貸款，大跌時的壓力比較小。";
+  $("w2").innerHTML = grace === "soon"
+    ? `<div class="warn"><b>寬限期 1 年內到期：</b>到期後要開始還本金，月付會明顯變多。現在就先算到期後的月付，並把差額準備好，別讓它剛好撞上股市低點。</div>` : "";
+  if (l2 !== "ok") todo.push("列出每一筆貸款的利率和月付，看有沒有能降利率、拉長期數或整合的空間");
+  if (grace === "soon") todo.push("算出寬限期到期後的新月付，提早把差額準備好");
+
+  // ③ 現金
+  const m = cash / exp;
+  $("b3").textContent = `大約可以撐 ${m >= 24 ? "24 個月以上" : (Math.floor(m * 10) / 10) + " 個月"}`;
+  const l3 = m >= 6 ? "ok" : m >= 3 ? "mid" : "bad"; light("l3", l3); lv.push(l3);
+  $("p3").textContent = m >= 6
+    ? "就算收入暫時中斷，也有半年以上的緩衝，大跌時不用急著賣。"
+    : `一般建議至少留 3～6 個月的固定支出（${fmt(exp * 3)}～${fmt(exp * 6)}）。現金不夠，遇到失業、生病或大跌，就只能賣在低點。`;
+  if (l3 !== "ok") todo.push(`先把預備金補到 6 個月固定支出，大約 ${fmt(exp * 6)}`);
+
+  const good = lv.filter((x) => x === "ok").length, bad = lv.filter((x) => x === "bad").length;
+  $("rtitle").innerHTML = bad ? "有地方<br>要先補起來" : good === 3 ? "這次大跌<br>你<em style=\"font-style:normal;color:#b07a1e\">撐得住</em>" : "大致撐得住<br>但有地方要注意";
+  $("rsum").textContent = `三項裡有 ${good} 項是「穩」${bad ? `、${bad} 項建議調整` : ""}。`;
+  if (!todo.length) todo.push("三項都穩，維持現在的節奏；每半年、或像這次大跌時，再體檢一次");
+  $("todo").innerHTML = todo.map((t) => `<li>${t}</li>`).join("");
+  $("intro").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo(0, 0);
+};
+$("again").onclick = () => { $("result").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>

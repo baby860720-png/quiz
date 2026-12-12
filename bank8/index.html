@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 家銀行房貸比較表｜Vincent 財商筆記</title>
+<meta name="description" content="公告利率都是「起」。把 8 家銀行給你的核貸利率、寬限期、開辦費、違約金放進來，算出每個月繳多少、30 年總共差多少。">
+<meta property="og:title" content="8 家銀行房貸比較表：公告利率 vs 你拿到的">
+<meta property="og:description" content="比房貸要比 5 樣：利率、寬限期、開辦費、違約金、每月繳多少｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font-family:var(--serif);font-size:40px;font-weight:900;color:#c0582f;line-height:1.1;margin:6px 0}
+.sm{font-size:15px;line-height:1.8}
+.tbl{overflow-x:auto;margin:10px -6px 0;padding:0 6px}
+table{border-collapse:collapse;font-size:14px;min-width:620px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right;white-space:nowrap}
+th{color:#8a5a12;font-size:12.5px;font-weight:700}
+th:first-child,td:first-child{text-align:left}
+td input{width:62px;border:1px solid var(--line);border-radius:8px;background:var(--card2);padding:7px 6px;font-size:15px;font-family:var(--sans);text-align:right;color:var(--text)}
+td input.nm{width:72px;text-align:left}
+td input:focus{outline:none;border-color:var(--gold)}
+tr.best td{background:#e8f3ea}
+td b{font-family:var(--serif);font-size:15px}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜房貸比較</div>
+    <h1>8 家銀行<br><em>房貸比較表</em></h1>
+    <p>銀行公告的利率後面都有一個「起」。你實際拿到幾 %，要看信用、收入、房子鑑價，AI 查不到，只有去問才知道。這頁幫你把每家的報價放在一起，算出真正的差距。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 1 步｜公告利率 vs 你拿到的</div>
+    <label for="amt">貸款金額</label>
+    <div class="inp"><input id="amt" inputmode="decimal" value="1200"><span>萬元</span></div>
+    <label for="yrs">貸款年限</label>
+    <div class="inp"><input id="yrs" inputmode="numeric" value="30"><span>年</span></div>
+    <div class="two">
+      <div><label for="r1">公告利率</label><div class="inp"><input id="r1" inputmode="decimal" value="2.55"><span>%</span></div></div>
+      <div><label for="r2">你拿到的</label><div class="inp"><input id="r2" inputmode="decimal" value="3.2"><span>%</span></div></div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="sm">繳滿全期，你會多繳</div>
+      <div class="big" id="gap">-</div>
+      <div class="sm" id="gapd"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 2 步｜8 家銀行一起比</div>
+    <p class="hint" style="margin-top:6px">利率請填銀行<b>給你的核貸利率</b>，不是公告的「起」。寬限期填 0 代表沒有；開辦費包含帳管費、設定費。銀行名稱可以自己改。表格可以左右滑。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>銀行</th><th>核貸利率%</th><th>寬限期(年)</th><th>開辦費(元)</th><th>違約金%</th><th>寬限期月繳</th><th>本息月繳</th><th>全期總成本</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="verdict"></div>
+    <p class="hint">全期總成本＝總利息＋開辦費。違約金只有在綁約期內轉貸或提前還款才會付，放著讓你一起比。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">第 3 步｜去銀行前</span>
+    <h3 class="s">比房貸要比這 5 樣</h3>
+    <ol class="list">
+      <li><b>利率</b>：以我的條件，核貸利率是多少？一段式還是分段式？要搭配薪轉、保險、信用卡嗎？</li>
+      <li><b>寬限期</b>：有沒有？幾年？寬限期結束後月繳會變多少？</li>
+      <li><b>開辦費</b>：開辦費、帳管費、設定費總共多少？</li>
+      <li><b>違約金</b>：綁約幾年？提前還款或轉貸怎麼算？</li>
+      <li><b>每月要繳多少</b>：寬限期內、寬限期後各多少？</li>
+    </ol>
+    <div class="copy" id="ask">您好，我想比較房貸條件，想請教：
+1. 以我的條件，核貸利率大概多少？一段式還是分段式？需要搭配薪轉、保險或信用卡嗎？
+2. 有寬限期嗎？幾年？寬限期後每月要繳多少？
+3. 開辦費、帳管費、設定費總共多少？
+4. 綁約幾年？提前還款或轉貸的違約金怎麼算？
+5. 以這個金額和年限，每個月要繳多少？</div>
+    <button class="btn btn-ghost" id="copyask">複製這段問題</button>
+  </div>
+
+  <div class="card cta">
+    <p>AI 可以幫你做功課，談利率還是要找懂的人。你手上已經有幾家報價、或想知道自己大概拿得到幾 %，LINE 我，我陪你一起看。</p>
+    <a class="btn btn-gold" href="https://line.me/R/ti/p/@bvf8998v">加 Vincent 的官方 LINE</a>
+    <p class="hint" style="margin-top:8px;text-align:center">按下去會開啟 LINE，加好友後傳訊息給我，我會親自回你</p>
+    <a class="btn btn-ghost" href="https://www.instagram.com/vincent781022/" style="margin-top:6px">追蹤 @vincent781022</a>
+  </div>
+
+  <p class="note">本頁以本息平均攤還、利率全期不變試算，寬限期內只繳利息，結果僅供參考；實際利率、寬限期、費用與違約金條件，依各銀行規定與個人審核結果為準。機動利率會隨指標調整，實際月付可能不同。貸款有利息成本，請依自身還款能力審慎評估。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)?x:0};
+const n=id=>num($(id).value);
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+const wan=x=>(x/10000).toFixed(x>=1e6?0:1).replace(/\.0$/,'')+' 萬';
+function pmt(P,r,N){const i=r/100/12;return N<=0?0:(i===0?P/N:P*i/(1-Math.pow(1+i,-N)))}
+const BANKS=['台銀','土銀','合庫','第一','華南','彰銀','兆豐','台企'];
+const rows=$('rows');
+BANKS.forEach((b,k)=>{const tr=document.createElement('tr');tr.innerHTML=
+ '<td><input class="nm" value="'+b+'"></td>'+
+ '<td><input class="r" inputmode="decimal" placeholder="—"></td>'+
+ '<td><input class="g" inputmode="numeric" value="0"></td>'+
+ '<td><input class="f" inputmode="numeric" value="0"></td>'+
+ '<td><input class="p" inputmode="decimal" value="0"></td>'+
+ '<td class="mg">-</td><td class="mp">-</td><td class="tc">-</td>';rows.appendChild(tr)});
+function calc(){
+  const P=n('amt')*10000,Y=n('yrs'),N=Math.round(Y*12);
+  if(!(P>0&&N>0))return;
+  const a=pmt(P,n('r1'),N),b=pmt(P,n('r2'),N),d=(b-a)*N;
+  $('gap').textContent=d>0?wan(d):'0';
+  $('gapd').textContent='公告利率每月繳 '+fmt(a)+' 元，你拿到的每月繳 '+fmt(b)+' 元，每個月差 '+fmt(b-a)+' 元。';
+  let best=null,res=[];
+  [...rows.children].forEach(tr=>{tr.classList.remove('best');
+    const q=c=>tr.querySelector('.'+c),r=num(q('r').value),G=Math.min(Math.round(num(q('g').value)*12),N-1),f=num(q('f').value);
+    if(!(r>0)){q('mg').textContent='-';q('mp').textContent='-';q('tc').textContent='-';return}
+    const ig=P*r/100/12,m=pmt(P,r,N-G),tot=ig*G+m*(N-G)-P+f;
+    q('mg').textContent=G>0?fmt(ig):'—';q('mp').textContent=fmt(m);q('tc').innerHTML='<b>'+wan(tot)+'</b>';
+    res.push({tr,tot,name:q('nm').value});
+  });
+  const v=$('verdict');
+  if(res.length<2){v.innerHTML='<div class="lv y">至少填兩家的核貸利率，就能比出差多少。</div>';return}
+  res.sort((x,y)=>x.tot-y.tot);res[0].tr.classList.add('best');
+  const lo=res[0],hi=res[res.length-1];
+  v.innerHTML='<div class="lv g">目前總成本最低的是 <b>'+lo.name.replace(/[<>&"]/g,'')+'</b>，跟最高的 '+hi.name.replace(/[<>&"]/g,'')+' 差 <b>'+wan(hi.tot-lo.tot)+'</b>。有寬限期的方案總利息會比較高，但前幾年月繳比較輕，要看你的現金流怎麼排。</div>';
+}
+document.addEventListener('input',calc);calc();
+$('copyask').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ask').textContent).then(()=>{$('copyask').textContent='已複製'})};
+</script>
+</body>
+</html>

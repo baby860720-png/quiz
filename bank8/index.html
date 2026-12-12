@@ -68,9 +68,11 @@ h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
   <div class="card">
     <div class="qno">第 2 步｜8 家銀行一起比</div>
     <p class="hint" style="margin-top:6px">利率請填銀行<b>給你的核貸利率</b>，不是公告的「起」。寬限期填 0 代表沒有；開辦費包含帳管費、設定費。銀行名稱可以自己改。表格可以左右滑。</p>
+    <p class="hint">「公告（起）」是網路整理的各行一般購屋利率參考值（2026 年，不同來源有落差，所以寫成範圍），<b>不是你會拿到的利率</b>。想先看個大概，可以按下面的按鈕用公告最低值帶入，再換成銀行給你的數字。</p>
+    <button class="btn btn-ghost" id="fill" style="margin:4px 0 6px">先用公告利率帶入試算</button>
     <div class="tbl">
       <table>
-        <thead><tr><th>銀行</th><th>核貸利率%</th><th>寬限期(年)</th><th>開辦費(元)</th><th>違約金%</th><th>寬限期月繳</th><th>本息月繳</th><th>全期總成本</th></tr></thead>
+        <thead><tr><th>銀行</th><th>公告（起）</th><th>核貸利率%</th><th>寬限期(年)</th><th>開辦費(元)</th><th>違約金%</th><th>寬限期月繳</th><th>本息月繳</th><th>全期總成本</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -114,10 +116,11 @@ const n=id=>num($(id).value);
 const fmt=x=>Math.round(x).toLocaleString('zh-TW');
 const wan=x=>(x/10000).toFixed(x>=1e6?0:1).replace(/\.0$/,'')+' 萬';
 function pmt(P,r,N){const i=r/100/12;return N<=0?0:(i===0?P/N:P*i/(1-Math.pow(1+i,-N)))}
-const BANKS=['台銀','土銀','合庫','第一','華南','彰銀','兆豐','台企'];
+const BANKS=[['台銀','2.55',2.55],['土銀','2.575',2.575],['合庫','2.89～3.0',2.888],['第一','2.7～2.8',2.7],['華南','2.55～2.6',2.55],['彰銀','2.38～2.6',2.38],['兆豐','2.5～2.6',2.5],['台企','2.50',2.5]];
 const rows=$('rows');
-BANKS.forEach((b,k)=>{const tr=document.createElement('tr');tr.innerHTML=
+BANKS.forEach(([b,ref,low])=>{const tr=document.createElement('tr');tr.dataset.low=low;tr.innerHTML=
  '<td><input class="nm" value="'+b+'"></td>'+
+ '<td style="color:var(--dim)">'+ref+'%</td>'+
  '<td><input class="r" inputmode="decimal" placeholder="—"></td>'+
  '<td><input class="g" inputmode="numeric" value="0"></td>'+
  '<td><input class="f" inputmode="numeric" value="0"></td>'+
@@ -144,6 +147,7 @@ function calc(){
   v.innerHTML='<div class="lv g">目前總成本最低的是 <b>'+lo.name.replace(/[<>&"]/g,'')+'</b>，跟最高的 '+hi.name.replace(/[<>&"]/g,'')+' 差 <b>'+wan(hi.tot-lo.tot)+'</b>。有寬限期的方案總利息會比較高，但前幾年月繳比較輕，要看你的現金流怎麼排。</div>';
 }
 document.addEventListener('input',calc);calc();
+$('fill').onclick=()=>{[...rows.children].forEach(tr=>{tr.querySelector('.r').value=tr.dataset.low});calc();$('fill').textContent='已帶入公告利率，換成你拿到的數字會更準'};
 $('copyask').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ask').textContent).then(()=>{$('copyask').textContent='已複製'})};
 </script>
 </body>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房子活化試算表：增值的空間能幫你繳多少房貸｜Vincent 財商筆記</title>
+<meta name="description" content="房子增值了，銀行重新鑑價後可能多出可動用的空間。算算看能動多少、利差能幫你繳多少房貸，也算最壞的情況要自己補多少。">
+<meta property="og:title" content="房子活化試算表：別再只靠薪水繳房貸">
+<meta property="og:description" content="增值空間×利差試算＋壓力測試｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font-family:var(--serif);font-size:42px;font-weight:900;line-height:1.1;margin:6px 0}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td{border-bottom:1px solid var(--line);padding:9px 4px}
+td:last-child{text-align:right;white-space:nowrap}
+td b{font-family:var(--serif);font-size:17px}
+.bar{height:14px;border-radius:7px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:#2e7d32;width:0}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fbe6e2;border-left:4px solid #c0392b}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜房子活化試算</div>
+    <h1>別再只靠薪水<br><em>繳房貸</em></h1>
+    <p>房子這幾年如果有增值，銀行重新鑑價後，可能多出一段可以動用的空間。先算能動多少、利差能幫你繳多少房貸，也把最壞的情況算一次，再決定適不適合你。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 1 步｜你的房子還有多少空間</div>
+    <label for="val">房子現在大概值多少</label>
+    <p class="hint">可以參考實價登錄附近同類型的成交價，實際以銀行鑑價為準。</p>
+    <div class="inp"><input id="val" inputmode="decimal" value="1800"><span>萬元</span></div>
+    <label for="left">房貸還剩多少本金</label>
+    <div class="inp"><input id="left" inputmode="decimal" value="850"><span>萬元</span></div>
+    <label for="ltv">銀行願意貸到幾成</label>
+    <p class="hint">常見 7～8 成，看地段、屋齡、你的收入和信用，各家不同。</p>
+    <div class="inp"><input id="ltv" inputmode="decimal" value="75"><span>%</span></div>
+    <div class="lv g" id="room"></div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 2 步｜這筆空間能幫你繳多少</div>
+    <label for="use">打算動用多少</label>
+    <p class="hint">不用全部動，留一段空間給自己，壓力會小很多。</p>
+    <div class="inp"><input id="use" inputmode="decimal" value="500"><span>萬元</span></div>
+    <div class="two">
+      <div><label for="rate">貸款利率</label><div class="inp"><input id="rate" inputmode="decimal" value="3"><span>%</span></div></div>
+      <div><label for="div">配息率假設</label><div class="inp"><input id="div" inputmode="decimal" value="8"><span>%</span></div></div>
+    </div>
+    <p class="hint" style="margin-top:8px">配息率是假設，不是保證；配息會變動，本金也會漲跌。</p>
+    <label for="mort">你現在每個月繳多少房貸</label>
+    <div class="inp"><input id="mort" inputmode="numeric" value="40000"><span>元</span></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">試算結果</span>
+    <div style="margin-top:8px;font-size:15px">平均每個月多出</div>
+    <div class="big up" id="mo">-</div>
+    <table>
+      <tr><td>每年利息（固定要繳）</td><td id="it">-</td></tr>
+      <tr><td>每年配息（假設）</td><td id="dv">-</td></tr>
+      <tr><td>每年利差</td><td><b id="sp">-</b></td></tr>
+    </table>
+    <div style="margin-top:14px;font-size:15px">等於幫你繳了每月房貸的 <b id="pct">-</b></div>
+    <div class="bar"><i id="barI"></i></div>
+    <p class="hint">未扣基金內扣費用、手續費、匯率和稅，實際會再少一些。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">壓力測試｜最壞會怎樣</span>
+    <p class="hint">利息每個月一定要繳，配息不一定。下面算的是情況變差時，每個月的變化。</p>
+    <table>
+      <tr><td>配息降到 5%</td><td><b id="s1">-</b></td></tr>
+      <tr><td>利率多 1%、配息降到 5%</td><td><b id="s2">-</b></td></tr>
+      <tr><td>配息暫停，只剩利息</td><td><b id="s3">-</b></td></tr>
+    </table>
+    <div class="lv y" id="ask1"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">做之前一定要知道</span>
+    <ul class="list">
+      <li><b>配息不固定</b>：會隨市場調整，也可能從本金配出。</li>
+      <li><b>本金會波動</b>：市場大跌時帳面會虧損，這時候賣就是真的虧。</li>
+      <li><b>利息是固定成本</b>：不管配息多少都要繳；機動利率也會隨市場調整。</li>
+      <li><b>只繳利息有期限</b>：本頁用只繳利息計算，寬限期或額度到期後，要開始還本金或重新申請。</li>
+      <li><b>房子是擔保品</b>：繳不出來，影響的是你住的地方。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="rtag">下一步｜先問銀行這 4 件事</span>
+    <h3 class="s">房子能不能活化，銀行說了算</h3>
+    <ol class="list">
+      <li>我的房子<b>重新鑑價</b>大概多少？可以貸到幾成？</li>
+      <li>多出來的額度，<b>利率</b>多少？固定還是機動？</li>
+      <li>可以<b>只繳利息</b>多久？之後怎麼還？</li>
+      <li>開辦費、鑑價費、設定規費要多少？有沒有綁約？</li>
+    </ol>
+    <div class="copy" id="ask">您好，我的房子在 ＿＿，房貸剩約 ＿＿ 萬。
+想請問重新鑑價後大概可以增貸多少？
+利率、只繳利息的期限、相關費用和綁約條件分別是？謝謝！</div>
+    <button class="btn btn-ghost" id="copyask">複製這段話</button>
+  </div>
+
+  <div class="card cta">
+    <p>每間房子、每個人的收入都不一樣。能動多少、哪家銀行條件比較好、配置要怎麼抓才抱得住，把你的數字傳給我，我陪你一起算。</p>
+    <a class="btn btn-gold" href="https://line.me/R/ti/p/@bvf8998v">加 Vincent 的官方 LINE</a>
+    <p class="hint" style="margin-top:8px;text-align:center">按下去會開啟 LINE，加好友後傳「房奴」給我，我會親自回你</p>
+    <a class="btn btn-ghost" href="https://www.instagram.com/vincent781022/" style="margin-top:6px">追蹤 @vincent781022</a>
+  </div>
+
+  <p class="note">本頁為試算工具與一般資訊，不構成投資建議。試算以單利、固定利率、只繳利息與固定配息率估算，未計費用、匯率、稅負與本金漲跌，實際結果會不同。增貸額度、利率與期限以銀行審核核定為準。過去配息不代表未來，投資前請詳閱商品說明，並評估自己的還款能力。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+const wan=x=>{const v=Math.round(x*10)/10;return (Number.isInteger(v)?v:v.toFixed(1))+' 萬'};
+const mline=x=>{const v=x/12*10000;return Math.abs(v)<1?'剛好打平':v>0?'每月仍多 '+fmt(v)+' 元':'每月要補 '+fmt(-v)+' 元'};
+function calc(){
+  const val=n('val'),left=n('left'),ltv=n('ltv'),U=n('use'),R=n('rate'),D=n('div'),M=n('mort');
+  const room=val*ltv/100-left;
+  const r=$('room');
+  if(room<=0){r.className='lv r';r.innerHTML='照這個成數算，房子目前<b>沒有多出來的空間</b>。可以等房貸再繳低一點，或問問其他銀行的鑑價和成數。'}
+  else{r.className='lv g';r.innerHTML='估計最多大約有 <b>'+wan(room)+'</b> 的空間（'+wan(val)+' × '+ltv+'% − '+wan(left)+'）。'+(U>room?'<br>你在第 2 步填的動用金額超過這個空間，銀行可能不會核給這麼多。':'')}
+  const it=U*R/100,dv=U*D/100,sp=dv-it,mo=sp/12*10000;
+  $('it').textContent=wan(it);$('dv').textContent=wan(dv);$('sp').textContent=wan(sp);
+  $('mo').textContent=(mo<0?'−':'')+fmt(Math.abs(mo))+' 元';
+  $('mo').className='big '+(mo>=0?'up':'down');
+  const p=M>0?Math.max(0,mo)/M*100:0;
+  $('pct').textContent=M>0?Math.round(p)+'%':'-';
+  $('barI').style.width=Math.min(100,p)+'%';
+  $('s1').textContent=mline(U*(5-R)/100);
+  $('s2').textContent=mline(U*(5-R-1)/100);
+  $('s3').textContent=mline(-it);
+  $('ask1').innerHTML='<b>先問自己一句：</b>如果配息暫停，每個月除了原本的房貸 '+fmt(M)+' 元，還要再拿出 <b>'+fmt(it/12*10000)+' 元</b>繳利息，你撐得住半年嗎？撐得住，再往下談；撐不住，動用的金額就要再降。';
+}
+document.addEventListener('input',calc);calc();
+$('copyask').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ask').textContent).then(()=>{$('copyask').textContent='已複製'})};
+</script>
+</body>
+</html>

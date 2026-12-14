@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寬限期到期前 6 個月檢查表｜Vincent 財商筆記</title>
+<meta name="description" content="寬限期不是到期那天才出問題。先算到期後月付多多少，再照 6 個月檢查表一步一步跟銀行談。">
+<meta property="og:title" content="寬限期到期前 6 個月檢查表">
+<meta property="og:description" content="到期後月付差將近兩倍，半年前就要開始準備｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:10px 0}
+.vs .n{font-family:var(--serif);font-size:28px;font-weight:900;line-height:1.2}
+.vs .l{font-size:13.5px;color:var(--dim)}
+.vs .ar{font-size:22px;color:var(--dim)}
+.red{color:#c0392b}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fbe6e2;border-left:4px solid #c0392b}
+.seg{display:flex;gap:8px;margin:6px 0 2px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 8px;font-size:15px;font-family:var(--sans);cursor:pointer;color:var(--text)}
+.seg button.on{border-color:var(--gold);background:#fbf0dc;font-weight:700}
+.q{font-size:15px;line-height:1.6;margin-top:14px;font-weight:700}
+.prog{height:12px;border-radius:6px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.mo{margin-top:16px}
+.mo h3{font-family:var(--serif);font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mo h3 small{font-family:var(--sans);font-size:13px;color:var(--dim);font-weight:500;white-space:nowrap}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:#b07a1e}
+.ck.done span{color:var(--dim);text-decoration:line-through}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜寬限期</div>
+    <h1>寬限期到期前<br><em>6 個月檢查表</em></h1>
+    <p>寬限期不是到期那天才出問題。延不延得了、轉不轉得了，都要在到期前跟銀行談。先算到期後要多繳多少，再照表一個月做一件事。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料・打勾進度會存在你的手機</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 1 步｜到期後每個月多繳多少</div>
+    <label for="amt">貸款金額</label>
+    <p class="hint">寬限期間只繳利息，本金沒有減少，填當初貸的金額就好。</p>
+    <div class="inp"><input id="amt" inputmode="decimal" value="1200"><span>萬元</span></div>
+    <div class="two">
+      <div><label for="rate">利率</label><div class="inp"><input id="rate" inputmode="decimal" value="2.6"><span>%</span></div></div>
+      <div><label for="yrs">總年限</label><div class="inp"><input id="yrs" inputmode="numeric" value="30"><span>年</span></div></div>
+    </div>
+    <div class="two">
+      <div><label for="gr">寬限期</label><div class="inp"><input id="gr" inputmode="numeric" value="3"><span>年</span></div></div>
+      <div><label for="end">到期年月（選填）</label><div class="inp"><input id="end" type="month"></div></div>
+    </div>
+    <p class="hint" style="margin-top:8px">填了到期年月，下面的檢查表會幫你換算成每個月的日期。</p>
+    <div class="vs">
+      <div><div class="l">寬限期內</div><div class="n" id="m1">-</div></div>
+      <div class="ar">→</div>
+      <div><div class="l">到期後</div><div class="n red" id="m2">-</div></div>
+    </div>
+    <div class="lv y" id="diff"></div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 2 步｜你還能用寬限期嗎？</div>
+    <p class="hint">央行的選擇性信用管制規定，下面這幾種新辦的房貸不能有寬限期，延長或轉貸時也可能受影響。</p>
+    <div class="q">1. 你名下已經有房貸，這間是第 2 戶以上嗎？</div>
+    <div class="seg" data-q="a"><button data-v="1">是</button><button data-v="0">不是</button></div>
+    <div class="q">2. 這間房子是用公司名義買的嗎？</div>
+    <div class="seg" data-q="b"><button data-v="1">是</button><button data-v="0">不是</button></div>
+    <div class="q">3. 這間是高價住宅（豪宅）嗎？</div>
+    <div class="seg" data-q="c"><button data-v="1">是</button><button data-v="0">不是</button></div>
+    <div id="elig"></div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 3 步｜到期前 6 個月檢查表</div>
+    <div style="font-size:15px;margin-top:6px">完成 <b id="cnt">0</b> / <span id="tot">0</span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div id="list"></div>
+    <div class="copy" id="ask">您好，我的房貸寬限期將在 ＿＿年＿＿月到期，
+目前貸款餘額約 ＿＿ 萬、利率 ＿＿％。
+想請問：
+1. 能不能申請延長寬限期？條件和費用是？
+2. 能不能延長貸款年限，讓月付低一點？
+3. 利率有沒有調降的空間？
+謝謝！</div>
+    <button class="btn btn-ghost" id="copyask">複製問銀行的這段話</button>
+  </div>
+
+  <div class="card">
+    <span class="rtag">延長寬限期之前要知道</span>
+    <ul style="margin:8px 0 0 20px;font-size:15px;line-height:1.8">
+      <li>延長的那幾年<b>本金一樣沒有減少</b>，之後還本金的時間更短，月付可能更高。</li>
+      <li>全期總利息會變多，等於用時間換現在的現金流。</li>
+      <li>延長、展延、轉貸都要經過銀行審核，沒有統一規定，可能有手續費或違約金。</li>
+    </ul>
+  </div>
+
+  <div class="card cta">
+    <p>到期後的月付算出來了，下一步是看你的收入和現金流，適合延長、轉貸還是直接開始還本金。把你算出來的數字傳給我，我陪你一起看。</p>
+    <a class="btn btn-gold" href="https://line.me/R/ti/p/@bvf8998v">加 Vincent 的官方 LINE</a>
+    <p class="hint" style="margin-top:8px;text-align:center">按下去會開啟 LINE，加好友後傳「寬限期」給我，我會親自回你</p>
+    <a class="btn btn-ghost" href="../refi/" style="margin-top:6px">想轉貸？先算轉貸回本</a>
+  </div>
+
+  <p class="note">本頁為一般理財觀念試算與整理，以本息平均攤還、利率不變估算，未計手續費與保險，實際以銀行核貸條件為準。選擇性信用管制內容可能調整，請以中央銀行與各銀行最新公告為準。延長寬限期、延長年限、轉貸等方案需經銀行審核，可能有相關費用。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+function pmt(P,r,N){const i=r/100/12;return N<=0?0:(i===0?P/N:P*i/(1-Math.pow(1+i,-N)))}
+function calc(){
+  const P=n('amt')*10000,r=n('rate'),Y=n('yrs'),G=n('gr');
+  if(!(P>0&&Y>G&&G>=0))return;
+  const m1=P*r/100/12,m2=pmt(P,r,(Y-G)*12),d=m2-m1;
+  $('m1').textContent=fmt(m1);$('m2').textContent=fmt(m2);
+  $('diff').innerHTML='到期後每個月多繳 <b>'+fmt(d)+' 元</b>，是現在的 <b>'+(m2/m1).toFixed(1)+' 倍</b>。<br>一年下來多 '+fmt(d*12)+' 元，這筆錢要從哪裡來，要現在就想好。';
+}
+const ans={};
+document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[s.dataset.q]=b.dataset.v;elig();}));
+function elig(){
+  const k=Object.keys(ans).length,yes=Object.values(ans).includes('1'),e=$('elig');
+  if(yes)e.innerHTML='<div class="lv r">你屬於管制類別，<b>新辦或轉貸時很可能不能再有寬限期</b>，原本的寬限期也不一定能延長。最保險的做法是：直接用「到期後月付」來規劃現金流，並且提早問原銀行有沒有其他調整方式。</div>';
+  else if(k===3)e.innerHTML='<div class="lv g">你不在管制類別裡，延長寬限期或轉貸時有機會再談寬限期。但這不是統一規定，要看各家銀行和你的收入、信用條件，所以一樣要提早問。</div>';
+  else e.innerHTML='';
+}
+const STEPS=[
+ [6,'到期前 6 個月',['拿出房貸合約，確認寬限期到期日、現在的利率','確認有沒有綁約期、提前清償違約金到什麼時候','用上面的試算，算出到期後的月付','確認自己是不是央行管制類別（第 2 步）']],
+ [5,'到期前 5 個月',['列出每個月固定收入和支出','算出每個月真的拿得出來的房貸上限，跟到期後月付比，看差多少']],
+ [4,'到期前 4 個月',['打給原本的銀行，問能不能延長寬限期、延長年限或調降利率（用下面那段話）','把銀行給的條件、費用記下來']],
+ [3,'到期前 3 個月',['問 2～3 家其他銀行的轉貸條件（利率、寬限期、費用）','把轉貸花費算進去，看幾個月回本']],
+ [2,'到期前 2 個月',['比較方案：延長、轉貸、還是直接開始還本金','準備文件：薪轉存摺、扣繳憑單、身分證、房屋權狀等']],
+ [1,'到期前 1 個月',['送件或確認銀行核准結果','扣款帳戶先多存一個月的新月付，當作緩衝']],
+ [0,'到期當月',['確認第一期新月付金額，跟你算的一樣']]
+];
+const KEY='grace6_done',done=JSON.parse(localStorage.getItem(KEY)||'{}');
+function ym(off){const v=$('end').value;if(!v)return'';const[y,m]=v.split('-').map(Number);const d=new Date(y,m-1-off,1);return d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月'}
+function render(){
+  let h='',tot=0,c=0;
+  STEPS.forEach(([off,t,items],si)=>{
+    h+='<div class="mo"><h3>'+t+'<small>'+ym(off)+'</small></h3>';
+    items.forEach((it,ii)=>{const id=si+'_'+ii;tot++;if(done[id])c++;
+      h+='<label class="ck'+(done[id]?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span>'+it+'</span></label>';});
+    h+='</div>';
+  });
+  $('list').innerHTML=h;$('cnt').textContent=c;$('tot').textContent=tot;$('bar').style.width=(c/tot*100)+'%';
+  $('list').querySelectorAll('input').forEach(x=>x.onchange=()=>{done[x.dataset.id]=x.checked;localStorage.setItem(KEY,JSON.stringify(done));render();});
+}
+['amt','rate','yrs','gr'].forEach(i=>$(i).addEventListener('input',calc));
+$('end').addEventListener('input',render);
+calc();render();
+$('copyask').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ask').textContent).then(()=>{$('copyask').textContent='已複製'})};
+</script>
+</body>
+</html>

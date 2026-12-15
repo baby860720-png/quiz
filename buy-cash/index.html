@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>現金買房 vs 貸款買房試算｜Vincent 財商筆記</title>
+<meta name="description" content="手上有一筆錢，要一次買斷房子，還是付頭期、把錢留在身上？輸入你的數字，比較兩種做法每個月的現金流，也算最壞的情況。">
+<meta property="og:title" content="1,000 萬現金：全部買房，還是貸款買？">
+<meta property="og:description" content="現金買房 vs 貸款買房試算＋壓力測試｜Vincent 財商筆記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css">
+<style>
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.hint{font-size:13.5px;color:var(--dim);margin:-2px 0 8px;line-height:1.6}
+.inp{display:flex;align-items:center;gap:8px}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px 14px;font-size:18px;font-family:var(--sans);color:var(--text)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.inp span{font-size:15px;color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font-family:var(--serif);font-size:42px;font-weight:900;line-height:1.1;margin:6px 0}
+.big.up{color:#2e7d32}.big.down{color:#c0392b}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td{border-bottom:1px solid var(--line);padding:9px 4px}
+td:last-child{text-align:right;white-space:nowrap}
+td b{font-family:var(--serif);font-size:17px}
+.bar{height:14px;border-radius:7px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:#2e7d32;width:0}
+.lv{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.7}
+.g{background:#e8f3ea;border-left:4px solid #2e7d32}.y{background:#fbf0dc;border-left:4px solid #b07a1e}.r{background:#fbe6e2;border-left:4px solid #c0392b}
+.list li{margin:0 0 10px 20px;font-size:15px;line-height:1.7}
+h3.s{font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.copy{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">VINCENT 財商筆記｜買房試算</div>
+    <h1>現金全部買房<br>還是<em>貸款買</em>？</h1>
+    <p>同一筆錢，一種是房子買斷、現金歸零；一種是付頭期款、把一部分錢留在身上。填你自己的數字，比較兩種做法每個月差多少，也把最壞的情況算一次。</p>
+    <div class="meta">約 3 分鐘・不會收集你的資料</div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 1 步｜你的錢和房子</div>
+    <div class="two">
+      <div><label for="cash">手上現金</label><div class="inp"><input id="cash" inputmode="decimal" value="1000"><span>萬</span></div></div>
+      <div><label for="price">房子總價</label><div class="inp"><input id="price" inputmode="decimal" value="1000"><span>萬</span></div></div>
+    </div>
+    <label for="down">如果貸款買，頭期款付多少</label>
+    <p class="hint">一般至少 2～3 成，實際以銀行核貸成數為準。</p>
+    <div class="inp"><input id="down" inputmode="decimal" value="300"><span>萬元</span></div>
+    <div class="two">
+      <div><label for="rate">房貸利率</label><div class="inp"><input id="rate" inputmode="decimal" value="2.5"><span>%</span></div></div>
+      <div><label for="yrs">貸款年限</label><div class="inp"><input id="yrs" inputmode="numeric" value="30"><span>年</span></div></div>
+    </div>
+    <div class="lv g" id="loanbox"></div>
+  </div>
+
+  <div class="card">
+    <div class="qno">第 2 步｜留在身上的錢怎麼放</div>
+    <label for="div">年配息率／報酬率假設</label>
+    <p class="hint">這是假設，不是保證。配息會變動，也可能從本金配出；本金會隨市場漲跌。保守一點，可以先填 4～6%。</p>
+    <div class="inp"><input id="div" inputmode="decimal" value="6"><span>%</span></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">試算結果｜每個月現金流</span>
+    <table>
+      <tr><td>A 現金買房：房貸</td><td>0 元</td></tr>
+      <tr><td>A 現金買房：手上剩下</td><td id="aLeft">-</td></tr>
+      <tr><td>B 貸款買房：每月房貸（本息）</td><td id="pay">-</td></tr>
+      <tr><td>B 留在身上的錢</td><td id="keep">-</td></tr>
+      <tr><td>B 每月配息（假設）</td><td id="dvm">-</td></tr>
+    </table>
+    <div style="margin-top:14px;font-size:15px">B 配息扣掉房貸，每個月</div>
+    <div class="big up" id="net">-</div>
+    <p class="hint">未扣基金內扣費用、手續費、匯率和稅，實際會再少一些。房貸本息裡有一部分是還本金，不全是成本。</p>
+  </div>
+
+  <div class="card">
+    <span class="rtag">壓力測試｜B 最壞會怎樣</span>
+    <p class="hint">房貸每個月一定要繳，配息不一定。下面算的是情況變差時，B 每個月的變化。</p>
+    <table>
+      <tr><td>配息降到 4%</td><td><b id="s1">-</b></td></tr>
+      <tr><td>利率多 1%、配息降到 4%</td><td><b id="s2">-</b></td></tr>
+      <tr><td>配息暫停，房貸全靠薪水</td><td><b id="s3">-</b></td></tr>
+      <tr><td>市場跌 30%，留在身上的錢帳面剩</td><td><b id="s4">-</b></td></tr>
+    </table>
+    <div class="lv y" id="ask1"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">別忘了通膨</span>
+    <label for="inf">每年通膨假設</label>
+    <div class="inp"><input id="inf" inputmode="decimal" value="2.5"><span>%</span></div>
+    <div class="lv g" id="infbox"></div>
+  </div>
+
+  <div class="card">
+    <span class="rtag">哪一種比較適合你</span>
+    <ul class="list">
+      <li><b>比較適合現金買房</b>：收入不穩、很怕帳面虧損、晚上會因為股市睡不著、沒有預備金之外的收入。</li>
+      <li><b>可以考慮貸款買房</b>：收入穩定，配息暫停時薪水也繳得起房貸；有至少 6 個月的生活預備金；跌 30% 也不會急著賣。</li>
+      <li>兩種都要先留<b>預備金</b>，不要把錢全部放進房子或全部拿去投資。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="rtag">做之前一定要知道</span>
+    <ul class="list">
+      <li><b>配息不固定</b>：會隨市場調整，也可能從本金配出。</li>
+      <li><b>本金會波動</b>：市場大跌時帳面會虧損，這時候賣就是真的虧。</li>
+      <li><b>房貸是固定支出</b>：不管配息多少都要繳；機動利率也會隨市場調整。</li>
+      <li><b>房子是擔保品</b>：繳不出來，影響的是你住的地方。</li>
+    </ul>
+  </div>
+
+  <div class="card cta">
+    <p>每個人的收入、房子和能承受的波動都不一樣。頭期款付多少、留多少在身上比較抱得住，把你的數字傳給我，我陪你一起算。</p>
+    <p style="margin:12px 0 0;padding:12px 14px;border:1.5px solid #D4902A;border-radius:12px;text-align:center;font-weight:700;color:#8a5a12">回到 IG 私訊找我就可以 💬</p>
+    <p class="hint" style="margin-top:8px;text-align:center">全程在 IG 聊，不用加 LINE。我不會跟你要帳號密碼或叫你匯款。</p>
+    <a class="btn btn-ghost" href="https://www.instagram.com/vincent781022/" style="margin-top:6px">追蹤 @vincent781022</a>
+  </div>
+
+  <p class="note">本頁為試算工具與一般資訊，不構成投資建議。試算以固定利率、本息平均攤還與固定配息率估算，未計費用、匯率、稅負與本金漲跌，實際結果會不同。貸款成數、利率與年限以銀行審核核定為準。過去配息不代表未來，投資前請詳閱商品說明，並評估自己的還款能力。</p>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+const wan=x=>{const v=Math.round(x*10)/10;return (Number.isInteger(v)?v:v.toFixed(1))+' 萬'};
+const pmt=(P,r,y)=>{const i=r/100/12,m=y*12;if(m<=0)return 0;return i===0?P/m:P*i/(1-Math.pow(1+i,-m))};
+const mline=v=>Math.abs(v)<1?'剛好打平':v>0?'每月仍多 '+fmt(v)+' 元':'每月要補 '+fmt(-v)+' 元';
+function calc(){
+  const C=n('cash'),P=n('price'),D=n('down'),R=n('rate'),Y=n('yrs'),Dv=n('div'),I=n('inf');
+  const loan=Math.max(0,P-D),keep=C-D,aLeft=C-P;
+  const pay=pmt(loan*10000,R,Y),pay2=pmt(loan*10000,R+1,Y);
+  const lb=$('loanbox');
+  if(aLeft<0){lb.className='lv r';lb.innerHTML='現金不夠一次買斷，A 方案不成立。可以把房子總價調低，或直接看 B 方案。'}
+  else if(keep<0){lb.className='lv r';lb.innerHTML='頭期款比手上現金還多，請調整頭期款。'}
+  else{lb.className='lv g';lb.innerHTML='B 方案要貸 <b>'+wan(loan)+'</b>（'+Math.round(loan/P*100)+' 成），身上留下 <b>'+wan(keep)+'</b>。'}
+  const dvm=Math.max(0,keep)*10000*Dv/100/12;
+  $('aLeft').textContent=wan(Math.max(0,aLeft));
+  $('pay').textContent=fmt(pay)+' 元';
+  $('keep').textContent=wan(Math.max(0,keep));
+  $('dvm').textContent=fmt(dvm)+' 元';
+  const net=dvm-pay;
+  $('net').textContent=(net<0?'要補 ':'多 ')+fmt(Math.abs(net))+' 元';
+  $('net').className='big '+(net>=0?'up':'down');
+  const k=Math.max(0,keep)*10000;
+  $('s1').textContent=mline(k*0.04/12-pay);
+  $('s2').textContent=mline(k*0.04/12-pay2);
+  $('s3').textContent=mline(-pay);
+  $('s4').textContent=wan(Math.max(0,keep)*0.7);
+  $('ask1').innerHTML='<b>先問自己一句：</b>如果配息暫停，每個月要從薪水拿出 <b>'+fmt(pay)+' 元</b>繳房貸，同時看著帳面少了 '+wan(Math.max(0,keep)*0.3)+'，你還抱得住嗎？抱得住，B 才適合你；抱不住，頭期款就多付一點，留在身上的錢少一點。';
+  const real=C/Math.pow(1+I/100,20);
+  $('infbox').innerHTML='如果每年通膨 '+I+'%，今天的 <b>'+wan(C)+'</b>，20 年後的購買力大約只剩今天的 <b>'+wan(real)+'</b>。放著不動的現金會變小；房貸的金額不會跟著漲，實際壓力會慢慢變輕。';
+}
+document.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>

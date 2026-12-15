@@ -143,7 +143,7 @@ function calc(){
   const lb=$('loanbox');
   if(aLeft<0){lb.className='lv r';lb.innerHTML='現金不夠一次買斷，A 方案不成立。可以把房子總價調低，或直接看 B 方案。'}
   else if(keep<0){lb.className='lv r';lb.innerHTML='頭期款比手上現金還多，請調整頭期款。'}
-  else{lb.className='lv g';lb.innerHTML='B 方案要貸 <b>'+wan(loan)+'</b>（'+Math.round(loan/P*100)+' 成），身上留下 <b>'+wan(keep)+'</b>。'}
+  else{lb.className='lv g';lb.innerHTML='B 方案要貸 <b>'+wan(loan)+'</b>（'+Math.round(loan/P*100)/10+' 成），身上留下 <b>'+wan(keep)+'</b>。'}
   const dvm=Math.max(0,keep)*10000*Dv/100/12;
   $('aLeft').textContent=wan(Math.max(0,aLeft));
   $('pay').textContent=fmt(pay)+' 元';

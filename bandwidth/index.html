@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- 公版範例（本機，不上線）：財商 IP 乾貨型落地頁。三段：自介卡 → 乾貨 → 我在做的事＋免費一次＋加 LINE -->
+<title>焦慮時做決定檢查表｜Vincent 財商筆記</title>
+<meta name="description" content="缺錢的煩惱會塞滿腦袋的頻寬。做大決定前問自己 6 題，平常先替自己留頻寬的 3 件事。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── 版型：沿用 2026-08-06-chatgpt-setup／2026-10-01-7-habits 的米色＋金橘 ── */
+:root{
+  --gold:#D4902A; --gold-bright:#E8A94A; --gold-dim:rgba(212,144,42,0.30);
+  /* 金色當「字」用時太淡（米色底上對比只有2.4）：小字用 gold-tx、大標用 gold-hd（2026-10-15） */
+  --gold-tx:#9A5F14; --gold-hd:#A8691A;
+  --bg:#F4F1EA; --bg2:#FBF8F2; --card:#FFFFFF; --card2:#FAF6EE;
+  --code:#12161f; --code-tx:#e6eaf2;
+  --text:#2c2a26; --dim:#6d6a62; --faint:#a8a39a; --ink:#2a2620;
+  --line:rgba(0,0,0,0.12);
+  --ok:#4a7c3f; --ok-bg:rgba(74,124,63,0.07); --ok-line:rgba(74,124,63,0.25);
+  --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
+  --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
+  --r-md:16px; --r-lg:22px; --pill:50px;
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);line-height:1.85;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(118% 54% at 50% 0%, rgba(212,144,42,0.16) 0%, rgba(212,144,42,0.05) 34%, rgba(244,241,234,0) 62%);
+  background-attachment:fixed;}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.g1{position:absolute;width:min(60vw,680px);height:min(60vw,680px);border-radius:50%;background:radial-gradient(circle, rgba(212,144,42,0.13), rgba(212,144,42,0));top:-18%;right:-14%;filter:blur(20px);}
+.g2{position:absolute;width:min(50vw,560px);height:min(50vw,560px);border-radius:50%;background:radial-gradient(circle, rgba(212,178,120,0.12), rgba(212,178,120,0));bottom:-14%;left:-12%;filter:blur(22px);}
+.wrap{max-width:720px;margin:0 auto;position:relative;}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+a{color:var(--gold-tx);text-decoration:none;}
+.g{color:var(--gold-tx);}
+
+/* ═════ ① 懸浮按鈕：電腦版掛右側、手機版浮在底部；滑到研究所介紹時自動收起 ═════ */
+.float-cta{position:fixed;z-index:40;transition:opacity .3s ease,transform .3s ease;}
+.float-cta.hide{opacity:0;pointer-events:none;}
+.fc-card{display:none;}
+.fc-pill{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1406;font-weight:900;font-size:15px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 10px 28px rgba(120,80,20,0.32);white-space:nowrap;}
+.fc-pill .ar{transition:transform .2s;}
+.fc-pill:hover .ar{transform:translateX(3px);}
+/* 手機／平板：底部置中 */
+@media(max-width:1119px){
+  .float-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);}
+  .float-cta.hide{transform:translate(-50%,20px);}
+  body{padding-bottom:84px;}
+}
+/* 電腦：右側卡片 */
+@media(min-width:1120px){
+  .float-cta{top:120px;right:max(24px,calc((100vw - 720px)/2 - 272px));width:240px;}
+  .float-cta.hide{transform:translateX(16px);}
+  .fc-pill{display:none;}
+  .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
+  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
+  .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
+  .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
+  .fc-card a:hover{transform:translateY(-2px);}
+}
+
+/* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
+.hero{position:relative;z-index:1;padding:60px 30px 36px;}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
+.hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
+/* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
+.nw{display:inline-block;}
+.hero-sub,.sec>p,.ch-body p,.tipline{text-wrap:pretty;}
+.hero .h-sub{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-tx);margin-bottom:14px;}
+.hero-sub{font-size:15px;color:var(--dim);line-height:1.85;margin-bottom:24px;}
+/* 這頁有什麼：數字跟單位寫在一起，點了直接跳到那一段 */
+.toc{margin-bottom:24px;}
+.toc .tt{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0.05em;margin-bottom:8px;}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+.toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
+.toc a:hover{border-color:var(--gold);}
+.toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+/* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
+.mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
+.mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
+
+.mid-intro .who{display:flex;align-items:center;gap:14px;}
+.mid-intro .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.mid-intro .nm{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);}
+.mid-intro .tt2{font-size:12px;color:var(--dim);line-height:1.4;}
+.mid-intro .proof{display:flex;align-items:flex-end;gap:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:11px;}
+.mid-intro .num{flex-shrink:0;line-height:1.2;}
+.mid-intro .num .d{font-size:11px;color:var(--dim);}
+.mid-intro .num .v{font-family:"Inter";font-weight:800;font-size:18px;color:var(--gold-hd);white-space:nowrap;}
+.mid-intro .txt{font-size:14.5px;line-height:1.6;color:var(--text);padding-left:14px;border-left:1px solid var(--line);}
+.mid-intro .txt b{color:var(--ink);}
+.m-br{display:none;}
+
+/* ═════ ② 乾貨區 ═════ */
+.sec{position:relative;z-index:1;padding:38px 30px;border-top:1px solid var(--line);}
+.sec-tag{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:14px;color:var(--ink);}
+.sec>p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:14px;}
+.tipline{font-size:13.5px;color:var(--dim);line-height:1.75;border-left:2px solid var(--gold-dim);padding-left:14px;margin:13px 0 2px;}
+.tipline b{color:var(--gold-tx);}
+
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{background:rgba(212,144,42,0.12);color:var(--gold-tx);font-weight:700;text-align:left;padding:10px 13px;border-bottom:2px solid var(--gold-dim);white-space:nowrap;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;}
+.tbl td:first-child{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.tbl td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+.tbl tr:last-child td{border-bottom:none;}
+
+.acc{display:flex;flex-direction:column;gap:10px;}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
+details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
+details.ch summary::-webkit-details-marker{display:none;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
+.ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
+.ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
+.ch-mk::before,.ch-mk::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s ease,opacity .25s;}
+.ch-mk::before{top:10px;left:4px;width:14px;height:2px;}
+.ch-mk::after{top:4px;left:10px;width:2px;height:14px;}
+details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
+.ch-body{padding:6px 18px 18px;border-top:1px solid var(--line);}
+.ch-body p{font-size:14px;line-height:1.82;margin:10px 0;}
+.pos{background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin:10px 0 2px;font-size:13.6px;line-height:1.72;}
+.pos b{color:var(--gold-tx);}
+.judge{border-radius:12px;padding:11px 14px;margin:7px 0;font-size:13.6px;line-height:1.72;}
+.judge.no{background:var(--no-bg);border:1px solid var(--no-line);color:#7a3320;}
+.judge.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.judge .jl{font-weight:700;font-size:12.5px;letter-spacing:0.05em;display:block;margin-bottom:2px;}
+.judge.no .jl{color:var(--no);}
+.judge.ok .jl{color:var(--ok);}
+
+.cp{background:var(--code);border:2px solid var(--gold);border-radius:var(--r-md);padding:16px;margin:12px 0 2px;position:relative;box-shadow:0 10px 34px rgba(120,90,30,0.16);}
+.cp .pl{min-height:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.08em;color:var(--gold-bright);margin-bottom:11px;max-width:calc(100% - 96px);}
+.cp pre{font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--code-tx);white-space:pre-wrap;word-break:break-word;}
+.cp .ph{color:var(--gold-bright);}
+.copy-btn{position:absolute;top:8px;right:8px;min-height:44px;background:var(--gold);border:1px solid var(--gold);color:#1a1406;font-family:var(--sans);font-size:13.5px;font-weight:700;padding:0 18px;border-radius:50px;cursor:pointer;}
+
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dashed var(--line);}
+.ck:last-of-type{border-bottom:none;}
+.ck input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:19px;height:19px;margin-top:4px;border:2px solid var(--gold-dim);border-radius:5px;background:var(--bg2);cursor:pointer;position:relative;transition:all .18s;}
+.ck input:checked{background:var(--gold);border-color:var(--gold);}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #1a1406;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ck span{font-size:14.5px;line-height:1.7;}
+.ck input:checked + span{color:var(--faint);text-decoration:line-through;}
+.cklist{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:8px 18px;}
+
+/* ═════ ③ 研究所介紹：跟上面同一套米色＋白卡，不另外換成深色 ═════ */
+.inst{position:relative;z-index:1;padding:44px 30px 40px;border-top:1px solid var(--line);}
+.inst .kk{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.inst h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:16px;color:var(--ink);}
+.inst h2 .g{color:var(--gold-hd);}
+.inst .lead{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.7;color:var(--ink);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--gold);}
+.founder{margin-bottom:24px;}
+.founder p{font-size:14.5px;line-height:1.9;color:var(--text);margin-bottom:10px;}
+.founder p b{color:var(--gold-tx);}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px;}
+.big .b{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 10px;text-align:center;}
+.big .bn{font-family:"Inter";font-weight:800;font-size:24px;color:var(--gold-hd);line-height:1.1;}
+.big .bl{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.inst h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:6px 0 14px;color:var(--ink);}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;}
+.tool.main{grid-column:1 / -1;border-color:var(--gold-dim);border-left:3px solid var(--gold);background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);}
+.tool .tn{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.tool .tn em{font-style:normal;font-size:11px;font-weight:700;color:#1a1406;background:var(--gold);border-radius:50px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+.tool .tn em.soon{background:rgba(0,0,0,0.08);color:var(--dim);}
+.tool .td{font-size:13px;color:var(--dim);line-height:1.7;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:30px;}
+.qa .q{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:14px 0 4px;}
+.qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
+.qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
+.fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
+.fit .f::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:10px;color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
+.skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
+.skbtn:hover{transform:translateY(-3px);}
+.btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
+
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
+.footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
+
+/* ── 手機版 ── */
+@media(max-width:600px){
+  .hero{padding:40px 20px 28px;}
+  .hero h1{font-size:28px;}
+  .sec{padding:32px 20px;}
+  .sec h2{font-size:21px;}
+  .mid-intro .proof{flex-direction:column;align-items:flex-start;gap:6px;}
+  .mid-intro .num{display:flex;align-items:baseline;gap:8px;}
+  .mid-intro .num .d{font-size:13px;}
+  .mid-intro .txt{padding-left:0;border-left:none;}
+  .m-br{display:inline;}
+  .tbl{font-size:13px;}
+  .tbl th,.tbl td{padding:10px 10px;}
+  details.ch summary{padding:15px 16px;align-items:flex-start;}
+  .ch-t .en{display:block;margin-top:3px;}
+  .ch-mk{margin-top:4px;}
+  .inst{padding:34px 20px 32px;}
+  .inst h2{font-size:21px;}
+  .founder p{font-size:min(14.5px,calc((100vw - 40px) / 26.5));}
+  .big .bn{font-size:20px;}
+  .tools{grid-template-columns:1fr;}
+  .skbtn{font-size:16px;padding:15px 26px;white-space:nowrap;}
+  .footer{padding:20px 20px 36px;}
+}
+
+/* 手機開了「減少動態效果」：不淡入、不閃光、不平滑捲動（2026-10-15） */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .fade{opacity:1;transform:none;transition:none;}
+  .skbtn::after{animation:none;}
+}
+
+/* ── 產生器補充：Notion 內容常見的格式 ── */
+.sec p{font-size:15px;line-height:1.9;margin:0 0 12px;}
+.sec .sub-h{font-size:16.5px;}
+.sub-h{font-family:var(--serif);font-weight:700;color:var(--gold-tx);margin:22px 0 8px;line-height:1.5;}
+.h4{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:18px 0 6px;}
+.sec ul.bul,.ch-body ul.bul{margin:6px 0 12px;}
+.bul li ul.bul,.steps li ul.bul{margin:6px 0 2px;}
+ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
+ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
+.bul li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.pos p{margin:0 0 6px;font-size:13.8px;}
+.pos p:last-child{margin-bottom:0;}
+.tipline p{margin:0;}
+code{font-family:var(--mono);font-size:.9em;background:rgba(212,144,42,0.12);border-radius:4px;padding:1px 5px;}
+.cp{padding-top:58px;}
+.cp{margin:10px 0 14px;box-shadow:none;border-width:1px;}
+.tbl.gen td:first-child{font-family:inherit;font-weight:700;color:var(--ink);}
+.tbl.gen td:nth-child(2){white-space:normal;font-weight:400;color:var(--text);}
+.tbl.gen th{white-space:normal;}
+details.mini{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;}
+details.mini summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;}
+.mini-body{padding:0 14px 12px;}
+.cklist{margin:8px 0 12px;}
+a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:11px 20px;border-radius:var(--pill);margin:4px 0 14px;box-shadow:0 6px 18px rgba(212,144,42,0.26);}
+@media(max-width:600px){
+  .sec p{font-size:14.5px;}
+  .tblwrap{overflow:visible;border:none;background:none;}
+  .tbl.gen thead{display:none;}
+  .tbl.gen,.tbl.gen tbody,.tbl.gen tr,.tbl.gen td{display:block;width:100%;}
+  .tbl.gen tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+  .tbl.gen td{border:none;padding:2px 0;font-size:13.5px;}
+  .tbl.gen td:first-child{font-size:14.5px;margin-bottom:2px;}
+  .tbl.gen td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);color:var(--dim);font-size:12px;}
+}
+
+/* ── 預覽頁補充（2026-11-27 對標批次）：長網址、長指令在手機上自己換行；行內指令旁邊的小複製鈕；待補標記 ── */
+.sec a{overflow-wrap:anywhere;}
+code{overflow-wrap:anywhere;}
+.tbl.gen td{overflow-wrap:anywhere;}
+.copy-mini{display:inline-flex;align-items:center;vertical-align:1px;margin-left:4px;min-height:26px;padding:0 10px;border-radius:50px;border:1px solid var(--gold-dim);background:var(--bg2);color:var(--gold-tx);font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;}
+.copy-mini.ok{background:var(--gold);border-color:var(--gold);color:#1a1406;}
+mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;padding:0 4px;}
+.sub-h[id]{scroll-margin-top:16px;}
+
+/* ── v2 補充（2026-11-28）：Q 版頭像不用圓框裁切；長清單的程式碼框字小一點 ── */
+.mid-intro .who img{object-fit:contain;background:var(--bg2);}
+.ch-body .cp pre{font-size:12.5px;}
+</style>
+
+
+<style>
+/* ── 這次補的（2026-12-15 財商乾貨範例） ── */
+/* 待本人提供：黃底標籤，一眼看得出哪裡還沒填 */
+mark.todo{display:inline;background:#FFE14D;color:#5a2a00;font-weight:700;border:1px dashed #c98a00;border-radius:5px;padding:1px 6px;font-size:.92em;line-height:1.9;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.todo-line{margin-top:8px;font-size:13px;line-height:1.7;}
+/* 速查表：寬限期前後對照 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px;}
+.vs .c{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold-dim);border-radius:var(--r-md);padding:14px 14px 12px;}
+.vs .c.hot{border-top-color:var(--no);}
+.vs .lb{font-size:13px;color:var(--dim);font-weight:700;line-height:1.5;}
+.vs .v{font-family:"Inter";font-weight:800;font-size:26px;color:var(--ink);line-height:1.25;margin:6px 0 2px;}
+.vs .c.hot .v{color:var(--no);}
+.vs .u{font-size:13px;color:var(--dim);line-height:1.5;}
+.mine{list-style:none;margin:10px 0 4px;}
+.mine li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:8px;}
+.mine .n{font-family:"Inter";font-weight:800;color:var(--gold-tx);font-size:15px;line-height:1.6;}
+.mine .t{font-weight:700;color:var(--ink);font-size:15px;line-height:1.6;}
+.mine .w{grid-column:2;font-size:13.8px;color:var(--text);line-height:1.7;}
+.bridge{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.75;color:var(--ink);margin-top:22px;padding-left:14px;border-left:3px solid var(--gold);}
+/* 末段：我在做的事 → 免費一次 → 按鈕 */
+.offer{background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:18px 18px 8px;margin:4px 0 0;}
+.offer h3{margin:0 0 10px !important;}
+.offer p{font-size:14.5px;line-height:1.85;color:var(--text);margin-bottom:10px;}
+.offer p b{color:var(--gold-tx);}
+.skbtn{max-width:100%;justify-content:center;text-align:center;flex-wrap:wrap;column-gap:0;}
+.skbtn .nw{flex:none;}
+@media(max-width:600px){
+  .skbtn{white-space:normal !important;font-size:min(16px,4.4vw) !important;padding:15px 16px !important;line-height:1.45;}
+  .vs .v{font-size:min(26px,7vw);}
+  .mid-intro .slogan{white-space:normal;}
+}
+.ch-body .src{font-size:12.5px;color:var(--dim);}
+</style>
+
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<div class="glow"><div class="g1"></div><div class="g2"></div></div>
+
+<!-- ═════ 懸浮按鈕：跟最下面那顆指同一個官方 LINE（一頁只導一個地方） ═════ -->
+<div class="float-cta" id="float-cta">
+  <a class="fc-pill" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener">加 LINE 領免費現金流健檢 <span class="ar">→</span></a>
+  <div class="fc-card">
+    <div class="k">NEXT STEP</div>
+    <h4>檢查表看完了<br><span class="g">算算你自己的</span></h4>
+    <p>加官方 LINE，我免費幫你做一次現金流健檢，看你每個月的錢卡在哪裡。</p>
+    <a href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener">加 LINE 領一次免費現金流健檢</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═════ 一、自介卡 ═════ -->
+  <header class="hero fade">
+    <h1>焦慮時<br><span class="g">做決定檢查表</span></h1>
+    <p class="hero-sub">缺錢的煩惱會把腦袋的「頻寬」塞滿。買房、借錢、投資、換工作這種大決定，做之前先打勾一遍。</p>
+    <div class="mid-intro">
+      <div class="who">
+        <img alt="Vincent（陳博誌）" src="vincent-avatar.jpg">
+        <div><div class="nm">Vincent（陳博誌）</div><div class="tt2">現金流與資產配置｜@vincent781022</div></div>
+      </div>
+      <div class="slogan">幫有房貸壓力、想做資產配置的人，<br><span class="g">解決現金流與財務焦慮。</span></div>
+      <div class="todo-line"><mark class="todo">【待 Vincent 確認：承諾句沿用這句，或給他自己的說法】</mark></div>
+      <div class="proof">
+        <div class="num"><div class="d">我在做的事</div><div class="v">排現金流</div></div>
+        <div class="txt"><b>先把每個月的現金流排出來，</b><br class="m-br">再用現金流去付你想買的東西。<div class="todo-line"><mark class="todo">【待 Vincent 提供：要放資歷的話，金融業幾年、做什麼的確切說法】</mark></div></div>
+      </div>
+    </div>
+    <nav class="toc">
+      <div class="tt">這頁有</div>
+      <ul>
+        <li><a href="#s3"><b>6</b> 題做決定檢查表<i>↓</i></a></li>
+        <li><a href="#s4">先替自己留頻寬<i>↓</i></a></li>
+        <li><a href="#s2">書裡的研究<i>↓</i></a></li>
+        <li><a href="#cta">免費現金流健檢<i>↓</i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═════ 二、乾貨 ═════ -->
+
+<section class="sec fade" id="s1"><span class="sec-tag">先看重點</span><h2>同一個人，<br>是兩個不同的決策者</h2>
+<p>《匱乏經濟學》把腦袋能用的注意力叫「頻寬」，缺錢的煩惱會先把它佔滿。</p>
+<div class="vs">
+  <div class="c hot"><div class="lb"><span class="nw">缺錢的時候</span></div><div class="v">−13</div><div class="u"><span class="nw">分 IQ 左右，</span><span class="nw">只看得到眼前</span></div></div>
+  <div class="c"><div class="lb"><span class="nw">有餘裕的時候</span></div><div class="v">看得到以後</div><div class="u"><span class="nw">同一個人，</span><span class="nw">判斷力就不一樣</span></div></div>
+</div>
+<div class="pos"><p>不是你不夠聰明，是<b>腦袋被缺錢的事塞滿了</b>。有餘裕的時候，你才做得出好決定。</p></div>
+</section>
+
+<section class="sec fade" id="s2"><span class="sec-tag">書裡的研究</span><h2>為什麼缺錢的時候，<br>判斷會變差</h2>
+<div class="acc">
+  <details class="ch" open><summary><span class="ch-n">01</span><span class="ch-t"><span class="nw">想到修車費，</span><span class="nw">分數就掉了</span></span><span class="ch-mk"></span></summary>
+    <div class="ch-body"><p>研究請人先想一筆大額修車費，再做測驗。收入低的人分數明顯掉，差距約等於 13 分 IQ。</p><p class="src">出處：《匱乏經濟學》；Mani 等，2013，《Science》</p></div></details>
+  <details class="ch"><summary><span class="ch-n">02</span><span class="ch-t">不是人笨，是處境</span><span class="ch-mk"></span></summary>
+    <div class="ch-body"><p>同一批印度蔗農，收成前（缺錢）做測驗，分數比收成後（有錢）低。人沒變，變的是手上的錢。</p></div></details>
+  <details class="ch"><summary><span class="ch-n">03</span><span class="ch-t">眼前的錢，會讓你看不見以後</span><span class="ch-mk"></span></summary>
+    <div class="ch-body"><p>書裡叫「隧道效應」：只看得到眼前最急的那件事。</p><p>存錢、保險、資產配置、退休規劃，這些不急但重要的事，最先被月底的帳單擠出腦袋。越缺錢越只顧眼前，越只顧眼前就越缺錢。</p></div></details>
+</div>
+</section>
+
+<section class="sec fade" id="s3"><span class="sec-tag">做決定前</span><h2>做大決定前，<br>先問自己 6 題</h2>
+<p>複製到備忘錄，每次要做大決定前照著問。有一題答不出來，就先不要決定。</p>
+<p class="todo-line"><mark class="todo">【待 Vincent 對過：第 4～6 題是從輪播第 5、7 張整理的，他點頭才上線】</mark></p>
+<div class="cp"><div class="pl">焦慮時做決定 6 題</div><button class="copy-btn" type="button">複製</button><pre>1. 我現在是被不安推著走嗎？
+2. 這個決定能等一晚嗎？
+3. 最壞的情況，我扛得住嗎？
+4. 我是不是只看到眼前最急的那件事？
+5. 做完這個決定，我還留得下 3～6 個月的預備金嗎？
+6. 我是在固定的時間好好想，還是在月底最緊的時候決定？</pre></div>
+</section>
+
+<section class="sec fade" id="s4"><span class="sec-tag">平常就做</span><h2>先替自己<br>留頻寬的 3 件事</h2>
+<p>與其靠意志力撐，不如讓自己不要一直處在缺錢的狀態。</p>
+<div class="cklist">
+  <label class="ck"><input type="checkbox"><span><b>存 3～6 個月的緊急預備金</b></span></label>
+  <label class="ck"><input type="checkbox"><span><b>發薪日自動扣款</b>，先把要存的錢存起來</span></label>
+  <label class="ck"><input type="checkbox"><span><b>大筆的決定，固定一個時間再做</b></span></label>
+</div>
+<p class="bridge">檢查表大家都能用，但你現在的頻寬被哪幾筆錢佔掉，要看你自己的數字。</p>
+</section>
+
+
+  <!-- ═════ 三、末段：我在做的事 → 免費幫你做一次 → 加官方 LINE ═════ -->
+  <section class="inst" id="cta">
+    <div class="kk">我在做的事</div>
+    <h2>幫上班族和小家庭，<br><span class="g">把每個月的現金流重新排過</span></h2>
+    <p class="lead">薪水不算少、錢卻總是不夠用，或是房貸、車貸、卡費壓得喘不過氣的人，我最常幫的就是這一段。</p>
+    <div class="offer">
+      <h3><span class="nw">免費幫你做一次</span><span class="nw">「現金流健檢」</span></h3>
+      <p>看你的收入、固定支出和每月要繳的貸款，幫你找出錢卡在哪裡、哪幾個地方現在就能先調。</p>
+      <p>看完那天起，你會清楚知道每個月的錢要怎麼排，<b>不用再每到月底就緊張。</b></p>
+    </div>
+    <div class="btn-wrap">
+      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener"><span class="nw">加 LINE 領一次</span><span class="nw">免費現金流健檢 →</span></a>
+      <div class="btn-note">官方 LINE ID：@bvf8998v</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fa">Vincent（陳博誌）@vincent781022</div>
+    <div class="fc">Instagram：@vincent781022<br>※ 研究內容出自《匱乏經濟學》（Mullainathan、Shafir 著）；Mani 等，2013，《Science》</div>
+  </footer>
+
+</div>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var txt = btn.parentElement.querySelector('pre').innerText;
+    function done(){ btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製'; }, 1800); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done, fallback); } else { fallback(); }
+  });
+});
+// 頁內跳轉：不靠網址的 #，直接捲過去
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if(!target) return;
+    e.preventDefault();
+    if(target.tagName==='DETAILS') target.open = true;
+    target.classList.add('vis');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+// 懸浮按鈕：滑到最下面那段（同一顆按鈕）時收起，畫面上不會同時出現兩顆
+var fc = document.getElementById('float-cta');
+var cta = document.getElementById('cta');
+if(fc && cta && 'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){ fc.classList.toggle('hide', es[0].isIntersecting); }, {threshold:0.05}).observe(cta);
+}
+function reveal(){
+  var vh = window.innerHeight;
+  document.querySelectorAll('.fade:not(.vis)').forEach(function(el){ if(el.getBoundingClientRect().top < vh) el.classList.add('vis'); });
+}
+window.addEventListener('scroll', reveal, {passive:true});
+window.addEventListener('load', reveal);
+reveal();
+setTimeout(function(){ document.querySelectorAll('.fade').forEach(function(el){ el.classList.add('vis'); }); }, 2500);
+</script>
+</body>
+</html>
